@@ -278,8 +278,9 @@ $('ebody').onclick = function (e) {
 /* ================= chi tiết ================= */
 var mini = null;
 function credits(p) {
-  if (!hasPhoto(p)) return '<p class="note" style="padding:0 16px">Chưa có ảnh thật cho địa điểm này, đang dùng hình minh hoạ.</p>';
-  return '<p class="note" style="padding:0 16px">Ảnh: ' + p.photos.map(function (x, i) { return '<a href="' + x.src + '" target="_blank" rel="noopener" style="text-decoration:underline">' + (i + 1) + '. ' + esc(x.by) + ' (' + esc(x.lic) + ')</a>'; }).join('; ') + ' · qua Wikimedia Commons.</p>';
+  if (!hasPhoto(p)) return '';
+  var area = p.photos[0].area ? 'Ảnh chụp khu vực lân cận (chưa có ảnh riêng của địa điểm). ' : '';
+  return '<p class="note" style="padding:0 16px">' + area + 'Ảnh: ' + p.photos.map(function (x, i) { var f = x.src.indexOf('flickr') > -1 ? 'Flickr' : 'Wikimedia Commons'; return '<a href="' + x.src + '" target="_blank" rel="noopener" style="text-decoration:underline">' + (i + 1) + '. ' + esc(x.by) + ' (' + esc(x.lic) + ', ' + f + ')</a>'; }).join('; ') + '.</p>';
 }
 function openPlace(id) {
   var r = getRec(), n = BY[id].name; r = [n].concat(r.filter(function (x) { return x !== n; })).slice(0, 5); setRec(r);
@@ -290,7 +291,7 @@ function renderDetail(id) {
   var p = BY[id], d = $('detail');
   d.innerHTML =
     '<div class="dscroll nb"><div class="cover" style="background:' + art(p, 0, true) + '"><div class="shade"></div>' +
-    '<button class="rb" style="left:16px" id="dBack" aria-label="Quay lại">' + ico('back', 22) + '</button><button class="rb" style="right:16px" id="dShare" aria-label="Chia sẻ">' + ico('share', 20) + '</button><span class="cnt">' + (hasPhoto(p) ? 'Ảnh thật · 1 / ' + p.photos.length : 'Ảnh minh hoạ') + '</span></div>' +
+    '<button class="rb" style="left:16px" id="dBack" aria-label="Quay lại">' + ico('back', 22) + '</button><button class="rb" style="right:16px" id="dShare" aria-label="Chia sẻ">' + ico('share', 20) + '</button><span class="cnt">' + (hasPhoto(p) ? '' + (p.photos[0].area ? 'Ảnh khu vực' : 'Ảnh thật') + ' · 1 / ' + p.photos.length : '') + '</span></div>' +
     '<div class="dbody"><div style="display:flex;gap:8px;align-items:center"><span class="tag">' + p.catLabel + '</span><span class="sub">' + esc(p.sub) + '</span></div><h1>' + esc(p.name) + '</h1>' +
     '<div class="rate" style="font-size:14px;margin-top:6px">' + (p.rating ? star(16) + '<b>' + fmtR(p.rating) + '</b><span class="sub">(' + p.reviews.toLocaleString('vi-VN') + ' đánh giá)</span><span class="sub">·</span>' : '') + '<span class="dist">' + kmTxt(km(p)) + ' ' + fromTxt() + '</span></div>' +
     '<div class="dl"><div>' + ico('pin', 18) + '<span>' + esc(p.addr) + ', Đặc khu Phú Quốc</span></div><div>' + ico('phone', 18) + '<span>' + esc(p.phone) + '</span></div><div>' + ico('tag', 18) + '<span><b>Giá tham khảo:</b> ' + esc(p.price) + '</span></div></div>' +
