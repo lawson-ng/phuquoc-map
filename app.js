@@ -52,13 +52,16 @@ var PAL = {
   fun: ['#7FD1E8', '#E3F6D5', '#4BAE5B', '#7CCB6A', '#3C8D4B', '#2F7A3F'], rent: ['#9AD3F0', '#E8F5FB', '#2A8FC0', '#4DAEDB', '#8A8F96', '#6C7178'],
   util: ['#B6D4E6', '#E9F2F8', '#5B8DB0', '#7FA9C6', '#C5CFD6', '#A9B6BF']
 };
-function art(p, k) {
-  if (p.photo && !k) return 'center/cover url(' + p.photo + ')';
+function art(p, k, big) {
   var c = PAL[p.cat], i = p.idx + (k || 0);
   var sx = [72, 24, 58, 38, 80, 18][i % 6], sy = [26, 30, 22, 34, 28, 24][i % 6];
-  return 'radial-gradient(circle at ' + sx + '% ' + sy + '%,#FFF1C2 0 7%,rgba(255,241,194,.35) 8% 13%,rgba(255,241,194,0) 14%),linear-gradient(180deg,' +
+  var g = 'radial-gradient(circle at ' + sx + '% ' + sy + '%,#FFF1C2 0 7%,rgba(255,241,194,.35) 8% 13%,rgba(255,241,194,0) 14%),linear-gradient(180deg,' +
     c[0] + ' 0%,' + c[1] + ' 50%,' + c[2] + ' 50%,' + c[3] + ' 68%,' + c[4] + ' 68%,' + c[5] + ' 100%)';
+  var ph = p.photos && p.photos[k ? k % p.photos.length : 0];
+  if (ph) return 'url(' + (big ? ph.u : ph.t) + ') center/cover no-repeat,' + g;
+  return g;
 }
+function hasPhoto(p) { return !!(p.photos && p.photos.length); }
 
 /* vị trí: mặc định trung tâm Dương Đông, chỉ xin quyền khi người dùng bấm nút định vị */
 var me = { lat: 10.2145, lon: 103.9625, real: false };
@@ -242,17 +245,17 @@ var AREAS = [
 ];
 function renderExplore() {
   var f = function (ids) { return ids.map(function (i) { return BY[i]; }).filter(Boolean); };
-  var big = f(['v1', 'h2', 'b1', 'h1', 'v3']), foods = f(['f1', 'f5', 'f3', 'f4']), beaches = f(['b1', 'b5', 'b2', 'b3', 'b4']), funs = f(['v1', 'v2', 'v3', 'v4']);
+  var big = f(['v1', 'h2', 'b1', 'h1', 'v3']), foods = f(['f3', 'f5', 'f1', 'f4']), beaches = f(['b1', 'b5', 'b2', 'b3', 'b4']), funs = f(['v1', 'v2', 'v3', 'v4']);
   $('esub').textContent = P.length + ' địa điểm trên đảo ngọc, chọn một nơi để bắt đầu.';
   $('ebody').innerHTML =
     '<h2 class="eh">Địa điểm nổi bật</h2><div class="hs nb">' + big.map(function (p) {
-      return '<button class="big" data-open="' + p.id + '" style="background:' + art(p) + '"><div class="ov"></div><span class="bchip">' + p.catLabel + '</span><div class="t"><b>' + esc(p.name) + '</b><div>' + esc(p.sub) + ' · ' + fmtR(p.rating) + ' ★</div></div></button>';
+      return '<button class="big" data-open="' + p.id + '" style="background:' + art(p, 0, true) + '"><div class="ov"></div><span class="bchip">' + p.catLabel + '</span><div class="t"><b>' + esc(p.name) + '</b><div>' + esc(p.sub) + ' · ' + fmtR(p.rating) + ' ★</div></div></button>';
     }).join('') + '</div>' +
     '<h2 class="eh">Nhà hàng được quan tâm</h2><div class="hs nb">' + foods.map(function (p) {
-      return '<button class="fc" data-open="' + p.id + '"><div class="im" style="background:' + art(p) + '"></div><div class="tx"><b class="ell">' + esc(p.name) + '</b><span class="sub">' + esc(p.sub) + '</span><div class="rate">' + star(13) + '<b>' + fmtR(p.rating) + '</b><span class="sub">· ' + esc(p.price) + '</span></div></div></button>';
+      return '<button class="fc" data-open="' + p.id + '"><div class="im" style="background:' + art(p, 0, true) + '"></div><div class="tx"><b class="ell">' + esc(p.name) + '</b><span class="sub">' + esc(p.sub) + '</span><div class="rate">' + star(13) + '<b>' + fmtR(p.rating) + '</b><span class="sub">· ' + esc(p.price) + '</span></div></div></button>';
     }).join('') + '</div>' +
     '<h2 class="eh">Những bãi biển đẹp</h2><div class="hs nb">' + beaches.map(function (p) {
-      return '<button class="tall" data-open="' + p.id + '" style="background:' + art(p) + '"><div class="ov"></div><div class="t"><b>' + esc(p.name) + '</b><div>' + fmtR(p.rating) + ' ★ · ' + esc(p.area) + '</div></div></button>';
+      return '<button class="tall" data-open="' + p.id + '" style="background:' + art(p, 0, true) + '"><div class="ov"></div><div class="t"><b>' + esc(p.name) + '</b><div>' + fmtR(p.rating) + ' ★ · ' + esc(p.area) + '</div></div></button>';
     }).join('') + '</div>' +
     '<h2 class="eh">Địa điểm vui chơi</h2><div class="g2">' + funs.map(function (p) {
       return '<button class="gc" data-open="' + p.id + '"><div class="im" style="background:' + art(p) + '"></div><div class="tx"><b>' + esc(p.name) + '</b><span class="sub">' + esc(p.price) + '</span></div></button>';
@@ -274,6 +277,10 @@ $('ebody').onclick = function (e) {
 
 /* ================= chi tiết ================= */
 var mini = null;
+function credits(p) {
+  if (!hasPhoto(p)) return '<p class="note" style="padding:0 16px">Chưa có ảnh thật cho địa điểm này, đang dùng hình minh hoạ.</p>';
+  return '<p class="note" style="padding:0 16px">Ảnh: ' + p.photos.map(function (x, i) { return '<a href="' + x.src + '" target="_blank" rel="noopener" style="text-decoration:underline">' + (i + 1) + '. ' + esc(x.by) + ' (' + esc(x.lic) + ')</a>'; }).join('; ') + ' · qua Wikimedia Commons.</p>';
+}
 function openPlace(id) {
   var r = getRec(), n = BY[id].name; r = [n].concat(r.filter(function (x) { return x !== n; })).slice(0, 5); setRec(r);
   st.pushed = true; location.hash = '#/place/' + id;
@@ -282,13 +289,13 @@ function closeDetail() { if (st.pushed) { st.pushed = false; history.back(); } e
 function renderDetail(id) {
   var p = BY[id], d = $('detail');
   d.innerHTML =
-    '<div class="dscroll nb"><div class="cover" style="background:' + art(p) + '"><div class="shade"></div>' +
-    '<button class="rb" style="left:16px" id="dBack" aria-label="Quay lại">' + ico('back', 22) + '</button><button class="rb" style="right:16px" id="dShare" aria-label="Chia sẻ">' + ico('share', 20) + '</button><span class="cnt">1 / 4</span></div>' +
+    '<div class="dscroll nb"><div class="cover" style="background:' + art(p, 0, true) + '"><div class="shade"></div>' +
+    '<button class="rb" style="left:16px" id="dBack" aria-label="Quay lại">' + ico('back', 22) + '</button><button class="rb" style="right:16px" id="dShare" aria-label="Chia sẻ">' + ico('share', 20) + '</button><span class="cnt">' + (hasPhoto(p) ? 'Ảnh thật · 1 / ' + p.photos.length : 'Ảnh minh hoạ') + '</span></div>' +
     '<div class="dbody"><div style="display:flex;gap:8px;align-items:center"><span class="tag">' + p.catLabel + '</span><span class="sub">' + esc(p.sub) + '</span></div><h1>' + esc(p.name) + '</h1>' +
     '<div class="rate" style="font-size:14px;margin-top:6px">' + (p.rating ? star(16) + '<b>' + fmtR(p.rating) + '</b><span class="sub">(' + p.reviews.toLocaleString('vi-VN') + ' đánh giá)</span><span class="sub">·</span>' : '') + '<span class="dist">' + kmTxt(km(p)) + ' ' + fromTxt() + '</span></div>' +
     '<div class="dl"><div>' + ico('pin', 18) + '<span>' + esc(p.addr) + ', Đặc khu Phú Quốc</span></div><div>' + ico('phone', 18) + '<span>' + esc(p.phone) + '</span></div><div>' + ico('tag', 18) + '<span><b>Giá tham khảo:</b> ' + esc(p.price) + '</span></div></div>' +
     '<div class="dh">Giới thiệu</div><p>' + esc(p.desc) + '</p></div>' +
-    '<div class="dh" style="padding:0 16px;margin:22px 0 10px">Hình ảnh</div><div class="album nb">' + [0, 1, 2, 3].map(function (k) { return '<div style="background:' + art(p, 1 + k * 2) + '"></div>'; }).join('') + '</div>' +
+    '<div class="dh" style="padding:0 16px;margin:22px 0 10px">Hình ảnh</div><div class="album nb">' + (hasPhoto(p) ? p.photos : [0, 1, 2, 3]).map(function (x, k) { return '<div style="background:' + (hasPhoto(p) ? art(p, k, true) : art(p, 1 + k * 2)) + '"></div>'; }).join('') + '</div>' + credits(p) +
     '<div style="padding:0 16px"><div class="dh" style="margin-top:22px">Giờ hoạt động</div>' + p.hours.map(function (h) { return '<div class="hr"><span>' + esc(h.d) + '</span><b>' + esc(h.t) + '</b></div>'; }).join('') +
     '<div class="dh">Vị trí</div><div class="mini" id="miniMap"><button class="ml" id="dOnMap">' + ico('map', 16) + 'Mở trên bản đồ</button></div>' +
     '<p class="note">Thông tin mang tính tham khảo, dữ liệu mẫu cho bản MVP. Vui lòng gọi điện xác nhận trước khi đến.</p><div style="height:20px"></div></div></div>' +
