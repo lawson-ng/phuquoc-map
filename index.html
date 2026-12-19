@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khám phá Phú Quốc – Bản đồ số dịch vụ</title>
+<meta name="description" content="Bản đồ số dịch vụ Đặc khu Phú Quốc: tìm khách sạn, nhà hàng, cà phê, bãi biển, thuê xe và tiện ích ngay trên bản đồ.">
+<meta name="theme-color" content="#0E7C86">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E7C86'/%3E%3Cpath d='M6 19c3 0 3-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2M6 24c3 0 3-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2M16 7v6' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- MÀN 01 · BẢN ĐỒ -->
+  <section id="v-map" class="view">
+    <div id="map" aria-label="Bản đồ Đặc khu Phú Quốc"></div>
+    <div class="top">
+      <div class="brand"><span class="logo" id="logo"></span><b>KHÁM PHÁ PHÚ QUỐC</b></div>
+      <button class="searchbar" id="goSearch" aria-label="Mở tìm kiếm"><span data-i="search" data-s="20"></span><span class="ph">Tìm khách sạn, nhà hàng, bãi biển…</span></button>
+      <div class="chips nb" id="chips" role="group" aria-label="Danh mục dịch vụ"></div>
+    </div>
+    <div class="ctrls">
+      <button class="fab" id="locate" aria-label="Vị trí của tôi"><span data-i="locate" data-s="22"></span></button>
+      <div class="zoom"><button id="zin" aria-label="Phóng to"><span data-i="plus" data-s="20"></span></button><button id="zout" aria-label="Thu nhỏ"><span data-i="minus" data-s="20"></span></button></div>
+    </div>
+    <div id="near" class="near"></div>
+    <div id="sheet" class="sheet" aria-live="polite">
+      <div id="grab" class="grab" role="separator" aria-label="Kéo để mở rộng hoặc thu gọn"><i></i></div>
+      <div id="sheetBody" class="sheetbody"></div>
+    </div>
+  </section>
+
+  <!-- MÀN 02 · TÌM KIẾM -->
+  <section id="v-search" class="view page" hidden>
+    <header class="shead">
+      <div class="kicker">KHÁM PHÁ PHÚ QUỐC</div>
+      <label class="sinput"><span data-i="search" data-s="20"></span>
+        <input id="q" type="search" placeholder="Tìm địa điểm, dịch vụ, khu vực…" autocomplete="off" aria-label="Tìm kiếm địa điểm">
+        <button id="qclear" class="qclear" aria-label="Xoá từ khoá" hidden><span data-i="close" data-s="18"></span></button>
+      </label>
+      <div class="chips2 nb" id="schips" role="group" aria-label="Lọc theo danh mục"></div>
+      <div class="chips2 nb"><span class="lbl">Khoảng cách</span><span id="sdist" class="row"></span></div>
+    </header>
+    <div class="sbody nb" id="sbody"></div>
+  </section>
+
+  <!-- MÀN 04 · KHÁM PHÁ -->
+  <section id="v-explore" class="view page nb" hidden>
+    <div class="ehead"><div class="kicker">KHÁM PHÁ PHÚ QUỐC</div><h1>Hôm nay đi đâu?</h1><p id="esub"></p></div>
+    <div id="ebody"></div>
+  </section>
+
+  <nav id="nav" aria-label="Điều hướng chính">
+    <button data-tab="map"><span class="ni" data-i="map" data-s="22"></span>Bản đồ</button>
+    <button data-tab="search"><span class="ni" data-i="search" data-s="22"></span>Tìm kiếm</button>
+    <button data-tab="explore"><span class="ni" data-i="compass" data-s="22"></span>Khám phá</button>
+  </nav>
+
+  <!-- MÀN 03 · CHI TIẾT -->
+  <section id="detail" class="detail" hidden aria-label="Chi tiết địa điểm"></section>
+  <div id="toast" role="status" hidden></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
