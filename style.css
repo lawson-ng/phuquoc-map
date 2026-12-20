@@ -191,3 +191,6 @@ svg{display:block}
 .nc.h{min-height:150px}.nc.h b.tt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .nback{display:inline-flex;align-items:center;gap:4px;height:36px;color:var(--p);font-weight:600;font-size:14px;margin:0 0 6px -6px}
 #ntabs{padding-left:16px;padding-right:16px}#v-news .ehead{padding-bottom:4px}
+/* ô tìm kiếm: bỏ viền cam của input, hiển thị focus ở khung ngoài */
+.sinput input:focus,.sinput input:focus-visible{outline:none}
+.sinput:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(242,92,60,.18),0 4px 14px rgba(14,124,134,.16)}
