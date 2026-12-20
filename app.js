@@ -261,9 +261,9 @@ function newsThumb(n) {
   if (!x) return '<div class="th"></div>';
   return '<div class="th">' + timg(x, 'Ảnh minh họa: ' + p.name) + '<span class="cr">Ảnh minh họa: ' + esc(x.by) + ' · ' + esc(x.lic) + '</span></div>';
 }
-function newsRow(n) {
+function newsRow(n, sum) {
   var p = BY[n.img], x = p && p.photos && p.photos[0];
-  return '<a class="nr" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer"><span class="nth">' + (x ? timg(x, 'Ảnh minh họa: ' + p.name) : '') + '</span><span class="nb2"><span class="tg">' + esc(kind(n)) + '</span><b>' + esc(n.title) + '</b><small>' + metaTxt(n) + ' ↗</small>' + (x ? '<small class="cr2">Ảnh minh họa: ' + esc(x.by) + ' · ' + esc(x.lic) + '</small>' : '') + '</span></a>';
+  return '<a class="nr" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer"><span class="nth">' + (x ? timg(x, 'Ảnh minh họa: ' + p.name) : '') + '</span><span class="nb2"><span class="tg">' + esc(kind(n)) + '</span><b>' + esc(n.title) + '</b>' + (sum && n.sum ? '<span class="nsum">' + esc(n.sum) + '</span>' : '') + '<small>' + metaTxt(n) + ' ↗</small>' + (x ? '<small class="cr2">Ảnh minh họa: ' + esc(x.by) + ' · ' + esc(x.lic) + '</small>' : '') + '</span></a>';
 }
 function newsCard(n, h, lead) {
   return '<a class="nw ' + n.type + (h ? ' h' : '') + (lead ? ' lead' : '') + '" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">' + newsThumb(n) + '<div class="bd"><span class="tg">' + esc(kind(n)) + '</span><b class="tt">' + esc(n.title) + '</b>' +
@@ -275,7 +275,9 @@ function renderNews() {
   var T = [['all', 'Tất cả'], ['Tin tức', 'Tin tức'], ['Cẩm nang', 'Cẩm nang'], ['Lịch trình', 'Lịch trình']];
   $('ntabs').innerHTML = T.map(function (t) { return '<button class="chip2' + (ntab === t[0] ? ' on' : '') + '" data-nt="' + t[0] + '" aria-pressed="' + (ntab === t[0]) + '">' + t[1] + '</button>'; }).join('');
   var l = NEWS.filter(function (n) { return ntab === 'all' || kind(n) === ntab; }).sort(function (a, b) { return (b.date || '0').localeCompare(a.date || '0'); });
-  $('nbody').innerHTML = l.map(function (n) { return newsCard(n); }).join('') + '<p class="note">Nội dung thuộc về các trang báo và đơn vị đã nêu. Ứng dụng chỉ dẫn link, không sao chép bài viết.</p>';
+  var latest = NEWS.map(function (n) { return n.date || ''; }).sort().pop();
+  $('nsub').textContent = 'Tin báo chí và cẩm nang du lịch Phú Quốc. Tin mới nhất trong kho: ' + fmtD(latest) + '. Giá, giờ và lịch trình có thể đã thay đổi, hãy kiểm tra ở bài gốc.';
+  $('nbody').innerHTML = (l.length ? newsCard(l[0], false, true) : '') + '<div class="nrows">' + l.slice(1).map(function (n) { return newsRow(n, true); }).join('') + '</div><p class="note">Nội dung thuộc về các trang báo và đơn vị đã nêu. Ứng dụng chỉ dẫn link, không sao chép bài viết.</p>';
 }
 $('ntabs').onclick = function (e) { var t = e.target.closest('[data-nt]'); if (t) { ntab = t.dataset.nt; renderNews(); } };
 $('newsBack').onclick = function () { go('home'); };
