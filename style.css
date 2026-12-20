@@ -226,3 +226,5 @@ svg{display:block}
 .favl .fi{flex:none;width:52px;height:52px;border-radius:10px;background-size:cover!important}
 .favl b{display:block;font-size:14px}.favl small{color:var(--mut);font-size:12px}
 .apri,.asec{display:flex;align-items:center;justify-content:center;text-align:center}
+
+#nav #acct.open{color:var(--p)}

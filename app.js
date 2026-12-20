@@ -30,6 +30,7 @@ var IC = {
   plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', close: 'M6 6l12 12M18 6L6 18', back: 'M15 18l-6-6 6-6', next: 'M9 18l6-6-6-6',
   phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
   nav: 'M3 11l18-8-8 18-2-8z',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
   heart: 'M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z',
   share: 'M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14',
   clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
@@ -389,7 +390,7 @@ function renderAuth() {
       '<button class="asec" id="aout">Đăng xuất</button><p class="note" style="margin:10px 0 0">Danh sách đã lưu được giữ trên thiết bị này.</p>';
   }
 }
-function updAcctBtn() { var u = curUser(); $('acct').textContent = u ? maskPhone(u.phone) : 'Đăng nhập'; $('acct').classList.toggle('on', !!u); }
+function updAcctBtn() { var u = curUser(); $('acctl').textContent = u ? 'Tài khoản' : 'Đăng nhập'; $('acct').setAttribute('aria-label', u ? 'Tài khoản ' + maskPhone(u.phone) : 'Đăng nhập'); }
 document.addEventListener('pqauth', function () { PA = window.PQAuth; updAcctBtn(); if (!$('authm').hidden && (au.step === 'acct' || au.step === 'phone' && curUser())) { au.step = curUser() ? 'acct' : 'phone'; renderAuth(); } if (st.detail) { var fb = $('dFav'); if (fb) fb.innerHTML = ico('heart', 22, isFav(st.detail) ? '#F25C3C' : 'none'); } });
 $('acct').onclick = function () { openAuth(); };
 $('amx').onclick = closeAuth;
@@ -419,7 +420,7 @@ $('amb').addEventListener('click', function (e) {
 
 /* ================= điều hướng ================= */
 function go(tab) { location.hash = tab === 'map' ? '#/' : '#/' + tab; }
-document.querySelectorAll('#nav button').forEach(function (b) { b.onclick = function () { st.pushed = false; go(b.dataset.tab); }; });
+document.querySelectorAll('#nav button[data-tab]').forEach(function (b) { b.onclick = function () { st.pushed = false; go(b.dataset.tab); }; });
 $('goSearch').onclick = function () { go('search'); };
 document.addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b && !$('sbody').contains(b) && !$('ebody').contains(b)) openPlace(b.dataset.open); });
 
@@ -429,7 +430,7 @@ function route() {
   st.detail = null; $('detail').hidden = true;
   st.tab = h === 'search' || h === 'explore' || h === 'news' ? h : 'map';
   ['map', 'search', 'explore', 'news'].forEach(function (t) { $('v-' + t).hidden = t !== st.tab; });
-  document.querySelectorAll('#nav button').forEach(function (b) { var on = b.dataset.tab === (st.tab === 'news' ? 'explore' : st.tab); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  document.querySelectorAll('#nav button[data-tab]').forEach(function (b) { var on = b.dataset.tab === (st.tab === 'news' ? 'explore' : st.tab); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (st.tab === 'map') { map.invalidateSize(); renderNear(); }
   if (st.tab === 'news') { renderNews(); $('v-news').scrollTop = 0; }
   if (st.tab === 'search') { renderSearch(); setTimeout(function () { if (!st.q) $('q').focus(); }, 50); }
