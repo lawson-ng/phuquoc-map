@@ -16,7 +16,7 @@ svg{display:block}
 #app{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg);box-shadow:0 0 60px rgba(0,0,0,.12)}
 .view{position:absolute;inset:0}
 .page{background:var(--bg);bottom:var(--nav);inset-block-end:var(--nav)}
-#v-explore{overflow-y:auto;padding-bottom:24px}
+#v-home{overflow-y:auto;padding-bottom:24px}
 
 /* ---- bản đồ ---- */
 #map{position:absolute;inset:0;background:var(--sea);z-index:0}
@@ -228,3 +228,39 @@ svg{display:block}
 .apri,.asec{display:flex;align-items:center;justify-content:center;text-align:center}
 
 #nav #acct.open{color:var(--p)}
+
+/* ===== trang chủ ===== */
+.hhd{display:flex;align-items:center;justify-content:space-between;height:52px;padding:env(safe-area-inset-top) 16px 0;margin-top:0}
+.brand2{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.4px;color:var(--pd)}
+.hero{position:relative;margin:0 16px;height:262px;border-radius:26px;background-size:cover;background-position:center;color:#fff;padding:20px 18px 16px;display:flex;flex-direction:column;overflow:hidden}
+.hero h1{margin:0;font-size:32px;line-height:36px;font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.hero p{margin:6px 0 0;font-size:14px;line-height:20px;opacity:.95}
+.hsearch{margin-top:auto;display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:26px;background:#fff;color:var(--p);box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.hsearch span{flex:1;text-align:left;color:var(--mut);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmap{display:flex;align-items:center;gap:6px;align-self:flex-start;height:40px;margin-top:8px;padding:0 4px;color:#fff;font-weight:700;font-size:14px}
+.hmap span{margin-left:2px}
+.hcr{position:absolute;right:12px;top:10px;font-size:10px;line-height:14px;color:#fff;background:rgba(0,0,0,.4);border-radius:8px;padding:1px 6px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qcs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:16px 16px 0}
+.qcs button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink);min-height:44px}
+.qcs .qi{width:56px;height:56px;border-radius:18px;background:#fff;box-shadow:0 2px 8px var(--sh);display:flex;align-items:center;justify-content:center;color:var(--p)}
+.hsec{display:flex;align-items:baseline;justify-content:space-between;padding:28px 16px 12px}
+.hsec h2{margin:0;font-size:20px;line-height:26px;font-weight:800}
+.hsec button{font-size:14px;font-weight:700;color:var(--p);height:32px}
+.fp{flex:none;position:relative;width:268px;height:188px;border-radius:22px;overflow:hidden;color:#fff;text-align:left;background-size:cover;background-position:center;background-color:#CFE3E5}
+.fp .bchip,.need .bchip{position:absolute;left:12px;top:12px;font-size:12px;font-weight:700;color:var(--pd);background:rgba(255,255,255,.92);border-radius:12px;padding:3px 10px}
+.fp .t,.nd .t{position:absolute;left:14px;right:14px;bottom:12px;display:block}
+.fp .t b{display:block;font-size:17px;line-height:22px}
+.fp .t small,.nd .t small{display:block;font-size:12px;opacity:.92;margin-top:1px}
+.hnews{display:flex;flex-direction:column;gap:12px;padding:0 16px}
+.nw.lead .th{height:176px}
+.nw.lead b.tt{font-size:18px;line-height:24px}
+.nr{display:flex;gap:12px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 2px 8px rgba(14,60,66,.08);text-decoration:none;color:inherit}
+.nr .nth{flex:none;width:84px;height:84px;border-radius:12px;background-size:cover;background-position:center;background-color:#DCE9EA}
+.nr .nb2{min-width:0;display:flex;flex-direction:column;gap:3px;justify-content:center}
+.nr .tg{align-self:flex-start;font-size:11px;font-weight:700;color:#9A3412;background:#FDE7DD;border-radius:9px;padding:2px 8px}
+.nr b{font-size:14px;line-height:19px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nr small{font-size:11px;color:var(--mut)}
+.need .nd{position:relative;height:112px;border-radius:18px;overflow:hidden;color:#fff;text-align:left;background-size:cover;background-position:center;background-color:#CFE3E5}
+.need .nd b{display:block;font-size:16px}
+.hft{margin:30px 16px 0;padding:18px 0 4px;border-top:1px solid var(--line);color:var(--mut);font-size:12px;line-height:18px}
+.hft b{color:var(--ink);font-size:14px}.hft p{margin:6px 0 0}.hft a{color:var(--p);text-decoration:underline}

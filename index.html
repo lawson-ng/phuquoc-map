@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <div id="app">
@@ -49,24 +49,21 @@
     <div class="sbody nb" id="sbody"></div>
   </section>
 
-  <!-- MÀN 04 · KHÁM PHÁ -->
-  <section id="v-explore" class="view page nb" hidden>
-    <div class="ehead"><div class="kicker">KHÁM PHÁ PHÚ QUỐC</div><h1>Hôm nay đi đâu?</h1><p id="esub"></p></div>
-    <div id="ebody"></div>
-  </section>
+  <!-- TRANG CHỦ -->
+  <section id="v-home" class="view page nb" hidden><div id="hbody"></div></section>
 
   <!-- TIN TỨC & BÀI VIẾT -->
   <section id="v-news" class="view page nb" hidden>
-    <div class="ehead"><button class="nback" id="newsBack" aria-label="Quay lại"><span data-i="back" data-s="20"></span> Khám phá</button><div class="kicker">TIN TỨC &amp; BÀI VIẾT</div><h1>Phú Quốc đang có gì mới?</h1><p>Bài báo và cẩm nang từ các nguồn bên ngoài. Bấm để đọc ở trang gốc.</p></div>
+    <div class="ehead"><button class="nback" id="newsBack" aria-label="Quay lại"><span data-i="back" data-s="20"></span> Trang chủ</button><div class="kicker">TIN TỨC &amp; BÀI VIẾT</div><h1>Phú Quốc đang có gì mới?</h1><p>Bài báo và cẩm nang từ các nguồn bên ngoài. Bấm để đọc ở trang gốc.</p></div>
     <div class="chips2 nb" id="ntabs" role="group" aria-label="Lọc bài viết"></div>
     <div id="nbody" class="nlist"></div>
   </section>
 
   <nav id="nav" aria-label="Điều hướng chính">
+    <button data-tab="home"><span class="ni" data-i="home" data-s="22"></span>Trang chủ</button>
     <button data-tab="map"><span class="ni" data-i="map" data-s="22"></span>Bản đồ</button>
     <button data-tab="search"><span class="ni" data-i="search" data-s="22"></span>Tìm kiếm</button>
-    <button data-tab="explore"><span class="ni" data-i="compass" data-s="22"></span>Khám phá</button>
-    <button id="acct" aria-haspopup="dialog"><span class="ni" data-i="user" data-s="22"></span><span id="acctl">Đăng nhập</span></button>
+    <button id="acct" aria-haspopup="dialog"><span class="ni" data-i="user" data-s="22"></span><span id="acctl">Cá nhân</span></button>
   </nav>
 
   <!-- MÀN 03 · CHI TIẾT -->
@@ -76,10 +73,10 @@
   <div id="toast" role="status" hidden></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=9"></script>
-<script src="news.js?v=9"></script>
-<script src="firebase-config.js?v=9"></script>
-<script type="module" src="auth.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="data.js?v=10"></script>
+<script src="news.js?v=10"></script>
+<script src="firebase-config.js?v=10"></script>
+<script type="module" src="auth.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
