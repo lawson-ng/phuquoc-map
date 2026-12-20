@@ -174,7 +174,7 @@ function renderSheet() {
     '<div class="rate">' + (p.rating ? star(14) + '<b>' + fmtR(p.rating) + '</b><span class="sub">(' + p.reviews.toLocaleString('vi-VN') + ')</span><span class="sub">·</span>' : '') + '<span class="sub">' + kmTxt(km(p)) + ' ' + fromTxt() + '</span></div></div></div>' +
     '<button class="btn" id="sMore">Xem chi tiết ' + ico('next', 18) + '</button>' +
     '<div style="margin-top:12px"><div class="irow">' + ico('phone', 18) + '<span style="color:var(--p)">' + esc(p.phone) + '</span></div><div class="irow">' + ico('clock', 18) + 'Hôm nay · ' + esc(p.hours[0].t) + '</div></div>' +
-    '<div class="acts"><a class="abtn" href="tel:' + p.phone.replace(/\s/g, '') + '">' + ico('phone', 18) + 'Gọi điện</a><a class="abtn" target="_blank" rel="noopener" href="' + dirUrl(p) + '">' + ico('nav', 18) + 'Chỉ đường</a></div>';
+    '<div class="acts">' + callBtn(p, 'abtn', 18) + '<a class="abtn" target="_blank" rel="noopener" href="' + dirUrl(p) + '">' + ico('nav', 18) + 'Chỉ đường</a></div>';
   $('sMore').onclick = function () { openPlace(p.id); };
 }
 function dirUrl(p) { return 'https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lon; }
@@ -244,7 +244,13 @@ $('sbody').onclick = function (e) {
 /* ================= tin tức ================= */
 var NEWS = window.NEWS || [];
 function fmtD(d) { return d ? d.split('-').reverse().join('/') : ''; }
-function kind(n) { return n.type === 'news' ? 'Tin tức' : n.tag; }
+function toTop(el) { var y0 = el.scrollTop, t0 = performance.now(); (function f(t) { var k = Math.min(1, (t - t0) / 280); el.scrollTop = y0 * (1 - k * (2 - k)); if (k < 1) requestAnimationFrame(f); })(t0); }
+function callBtn(p, cls, sz) {
+  if (p.verified === true) return '<a class="' + cls + '" href="tel:' + p.phone.replace(/\s/g, '') + '">' + ico('phone', sz) + 'Gọi điện</a>';
+  return '<button class="' + cls + ' demo-call" data-demo-call="1" aria-label="Số liên hệ mẫu, chưa xác minh">' + ico('phone', sz) + 'Liên hệ (mẫu)</button>';
+}
+document.addEventListener('click', function (e) { if (e.target.closest('[data-demo-call]')) toast('Số điện thoại là dữ liệu mẫu, chưa xác minh nên chưa thể gọi.'); });
+function kind(n) { if (n.type === 'news') return 'Tin tức'; return n.tag === 'Lịch trình' ? 'Lịch trình' : 'Cẩm nang'; }
 function metaTxt(n) { return esc(n.src) + ' · ' + (n.date ? fmtD(n.date) : 'Chưa rõ ngày đăng') + ' · ' + (n.lang === 'en' ? 'Tiếng Anh' : 'Tiếng Việt'); }
 function timg(x, alt) { return '<img src="' + x.t + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" width="500" height="334">'; }
 function newsThumb(n) {
@@ -254,7 +260,7 @@ function newsThumb(n) {
 }
 function newsRow(n) {
   var p = BY[n.img], x = p && p.photos && p.photos[0];
-  return '<a class="nr" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer"><span class="nth">' + (x ? timg(x, 'Ảnh minh họa: ' + p.name) : '') + '</span><span class="nb2"><span class="tg">' + esc(kind(n)) + '</span><b>' + esc(n.title) + '</b><small>' + metaTxt(n) + ' ↗</small></span></a>';
+  return '<a class="nr" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer"><span class="nth">' + (x ? timg(x, 'Ảnh minh họa: ' + p.name) : '') + '</span><span class="nb2"><span class="tg">' + esc(kind(n)) + '</span><b>' + esc(n.title) + '</b><small>' + metaTxt(n) + ' ↗</small>' + (x ? '<small class="cr2">Ảnh minh họa: ' + esc(x.by) + ' · ' + esc(x.lic) + '</small>' : '') + '</span></a>';
 }
 function newsCard(n, h, lead) {
   return '<a class="nw ' + n.type + (h ? ' h' : '') + (lead ? ' lead' : '') + '" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">' + newsThumb(n) + '<div class="bd"><span class="tg">' + esc(kind(n)) + '</span><b class="tt">' + esc(n.title) + '</b>' +
@@ -263,9 +269,9 @@ function newsCard(n, h, lead) {
 }
 var ntab = 'all';
 function renderNews() {
-  var T = [['all', 'Tất cả'], ['news', 'Tin tức'], ['guide', 'Cẩm nang']];
+  var T = [['all', 'Tất cả'], ['Tin tức', 'Tin tức'], ['Cẩm nang', 'Cẩm nang'], ['Lịch trình', 'Lịch trình']];
   $('ntabs').innerHTML = T.map(function (t) { return '<button class="chip2' + (ntab === t[0] ? ' on' : '') + '" data-nt="' + t[0] + '" aria-pressed="' + (ntab === t[0]) + '">' + t[1] + '</button>'; }).join('');
-  var l = NEWS.filter(function (n) { return ntab === 'all' || n.type === ntab; }).sort(function (a, b) { return (b.date || '0').localeCompare(a.date || '0'); });
+  var l = NEWS.filter(function (n) { return ntab === 'all' || kind(n) === ntab; }).sort(function (a, b) { return (b.date || '0').localeCompare(a.date || '0'); });
   $('nbody').innerHTML = l.map(function (n) { return newsCard(n); }).join('') + '<p class="note">Nội dung thuộc về các trang báo và đơn vị đã nêu. Ứng dụng chỉ dẫn link, không sao chép bài viết.</p>';
 }
 $('ntabs').onclick = function (e) { var t = e.target.closest('[data-nt]'); if (t) { ntab = t.dataset.nt; renderNews(); } };
@@ -332,6 +338,7 @@ function credits(p) {
 }
 function openPlace(id) {
   var r = getRec(), n = BY[id].name; r = [n].concat(r.filter(function (x) { return x !== n; })).slice(0, 5); setRec(r);
+  if (st.tab === 'home') st.homeY = $('v-home').scrollTop;
   st.pushed = true; location.hash = '#/place/' + id;
 }
 function closeDetail() { if (st.pushed) { st.pushed = false; history.back(); } else location.hash = st.tab === 'home' ? '#/' : '#/' + st.tab; }
@@ -342,13 +349,13 @@ function renderDetail(id) {
     '<button class="rb" style="left:16px" id="dBack" aria-label="Quay lại">' + ico('back', 22) + '</button><button class="rb" style="right:68px" id="dFav" aria-label="Lưu địa điểm">' + ico('heart', 22, isFav(id) ? '#F25C3C' : 'none') + '</button><button class="rb" style="right:16px" id="dShare" aria-label="Chia sẻ">' + ico('share', 20) + '</button><span class="cnt">' + (hasPhoto(p) ? '' + (p.photos[0].area ? 'Ảnh khu vực' : 'Ảnh thật') + ' · 1 / ' + p.photos.length : '') + '</span></div>' +
     '<div class="dbody"><div style="display:flex;gap:8px;align-items:center"><span class="tag">' + p.catLabel + '</span><span class="sub">' + esc(p.sub) + '</span><span class="demo">Dữ liệu mẫu</span></div><h1>' + esc(p.name) + '</h1>' +
     '<div class="rate" style="font-size:14px;margin-top:6px">' + (p.rating ? star(16) + '<b>' + fmtR(p.rating) + '</b><span class="sub">(' + p.reviews.toLocaleString('vi-VN') + ' đánh giá)</span><span class="sub">·</span>' : '') + '<span class="dist">' + kmTxt(km(p)) + ' ' + fromTxt() + '</span></div>' +
-    '<div class="dl"><div>' + ico('pin', 18) + '<span>' + esc(p.addr) + ', Đặc khu Phú Quốc</span></div><div>' + ico('phone', 18) + '<span>' + esc(p.phone) + '</span></div><div>' + ico('tag', 18) + '<span><b>Giá tham khảo:</b> ' + esc(p.price) + '</span></div></div>' +
+    '<div class="dl"><div>' + ico('pin', 18) + '<span>' + esc(p.addr) + ', Đặc khu Phú Quốc</span></div><div>' + ico('phone', 18) + '<span>' + esc(p.phone) + ' <em class="mau">(số mẫu)</em></span></div><div>' + ico('tag', 18) + '<span><b>Giá tham khảo (mẫu):</b> ' + esc(p.price) + '</span></div></div>' +
     '<div class="dh">Giới thiệu</div><p>' + esc(p.desc) + '</p></div>' +
     '<div class="dh" style="padding:0 16px;margin:22px 0 10px">Hình ảnh</div><div class="album nb">' + (hasPhoto(p) ? p.photos : [0, 1, 2, 3]).map(function (x, k) { return '<div style="background:' + (hasPhoto(p) ? art(p, k, true) : art(p, 1 + k * 2)) + '"></div>'; }).join('') + '</div>' + credits(p) +
-    '<div style="padding:0 16px"><div class="dh" style="margin-top:22px">Giờ hoạt động</div>' + p.hours.map(function (h) { return '<div class="hr"><span>' + esc(h.d) + '</span><b>' + esc(h.t) + '</b></div>'; }).join('') +
+    '<div style="padding:0 16px"><div class="dh" style="margin-top:22px">Giờ hoạt động (mẫu)</div>' + p.hours.map(function (h) { return '<div class="hr"><span>' + esc(h.d) + '</span><b>' + esc(h.t) + '</b></div>'; }).join('') +
     '<div class="dh">Vị trí</div><div class="mini" id="miniMap"><button class="ml" id="dOnMap">' + ico('map', 16) + 'Mở trên bản đồ</button></div>' +
     '<p class="note">Thông tin mang tính tham khảo, dữ liệu mẫu cho bản MVP. Vui lòng gọi điện xác nhận trước khi đến.</p><div style="height:20px"></div></div></div>' +
-    '<div class="dbar"><a class="sec2" href="tel:' + p.phone.replace(/\s/g, '') + '">' + ico('phone', 19) + 'Gọi điện</a><a class="pri" target="_blank" rel="noopener" href="' + dirUrl(p) + '">' + ico('nav', 19) + 'Chỉ đường</a><button class="ter" id="dShare2">' + ico('share', 19) + 'Chia sẻ</button></div>';
+    '<div class="dbar">' + callBtn(p, 'sec2', 19) + '<a class="pri" target="_blank" rel="noopener" href="' + dirUrl(p) + '">' + ico('nav', 19) + 'Chỉ đường</a><button class="ter" id="dShare2">' + ico('share', 19) + 'Chia sẻ</button></div>';
   d.hidden = false; d.querySelector('.dscroll').scrollTop = 0;
   $('dBack').onclick = closeDetail;
   $('dFav').onclick = function () { if (toggleFav(id)) $('dFav').innerHTML = ico('heart', 22, isFav(id) ? '#F25C3C' : 'none'); };
@@ -441,7 +448,7 @@ $('amb').addEventListener('click', function (e) {
 
 /* ================= điều hướng ================= */
 function go(tab) { location.hash = tab === 'home' ? '#/' : '#/' + tab; }
-document.querySelectorAll('#nav button[data-tab]').forEach(function (b) { b.onclick = function () { st.pushed = false; if (b.dataset.tab === 'home') st.homeReset = true; go(b.dataset.tab); }; });
+document.querySelectorAll('#nav button[data-tab]').forEach(function (b) { b.onclick = function () { st.pushed = false; if (b.dataset.tab === 'home') { st.homeReset = true; if (st.tab === 'home' && !st.detail) { toTop($('v-home')); st.homeReset = false; } } go(b.dataset.tab); }; });
 $('goSearch').onclick = function () { go('search'); };
 document.addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b && !$('sbody').contains(b) && !$('hbody').contains(b)) openPlace(b.dataset.open); });
 
