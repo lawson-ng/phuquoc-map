@@ -242,10 +242,15 @@ $('sbody').onclick = function (e) {
 /* ================= tin tức ================= */
 var NEWS = window.NEWS || [];
 function fmtD(d) { return d ? d.split('-').reverse().join('/') : ''; }
+function newsThumb(n) {
+  var p = BY[n.img], x = p && p.photos && p.photos[0];
+  if (!x) return '<div class="th"></div>';
+  return '<div class="th" role="img" aria-label="' + esc(p.name) + '" style="background:url(\'' + x.t + '\')"><span class="cr">Ảnh: ' + esc(x.by) + ' · ' + esc(x.lic) + '</span></div>';
+}
 function newsCard(n, h) {
-  return '<a class="nc ' + n.type + (h ? ' h' : '') + '" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer"><span class="tg">' + esc(n.tag) + '</span><b class="tt">' + esc(n.title) + '</b>' +
+  return '<a class="nw ' + n.type + (h ? ' h' : '') + '" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">' + newsThumb(n) + '<div class="bd"><span class="tg">' + esc(n.tag) + '</span><b class="tt">' + esc(n.title) + '</b>' +
     (n.sum && !h ? '<p class="sm">' + esc(n.sum) + '</p>' : '') +
-    '<div class="ft"><span>' + esc(n.src) + '</span>' + (n.date ? '<span>· ' + fmtD(n.date) + '</span>' : '') + (n.lang === 'en' ? '<i>Tiếng Anh</i>' : '') + '<span>↗</span></div></a>';
+    '<div class="ft"><span>' + esc(n.src) + '</span>' + (n.date ? '<span>· ' + fmtD(n.date) + '</span>' : '') + (n.lang === 'en' ? '<i>Tiếng Anh</i>' : '') + '<span>↗</span></div></div></a>';
 }
 var ntab = 'all';
 function renderNews() {

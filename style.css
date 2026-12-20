@@ -179,16 +179,20 @@ svg{display:block}
 @media (min-width:520px){#app{margin-block:0}}
 
 /* tin tức */
-.nlist{padding:4px 16px 24px;display:flex;flex-direction:column;gap:12px}
-.nc{display:block;text-align:left;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 2px 10px rgba(14,60,66,.08);text-decoration:none;color:inherit}
-.nc .tg{display:inline-block;font-size:12px;font-weight:700;color:var(--pd);background:var(--pl);border-radius:10px;padding:3px 9px}
-.nc.guide .tg{color:#9A3412;background:#FDE7DD}
-.nc b.tt{display:block;font-size:16px;line-height:22px;margin:8px 0 4px}
-.nc .sm{font-size:13px;line-height:19px;color:var(--mut);margin:0 0 6px}
-.nc .ft{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
-.nc .ft i{font-style:normal;background:#EEF2F2;border-radius:8px;padding:1px 6px}
-.hs .nc{flex:none;width:260px}
-.nc.h{min-height:150px}.nc.h b.tt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nlist{padding:4px 16px 24px;display:flex;flex-direction:column;gap:14px}
+.nw{display:block;text-align:left;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(14,60,66,.08);text-decoration:none;color:inherit}
+.nw .th{position:relative;height:150px;background-size:cover!important;background-position:center!important;background-color:#DCE9EA}
+.nw .th .cr{position:absolute;right:8px;bottom:6px;max-width:80%;font-size:10px;line-height:14px;color:#fff;background:rgba(0,0,0,.45);border-radius:8px;padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nw .bd{padding:12px 16px 14px}
+.nw .tg{display:inline-block;font-size:12px;font-weight:700;color:var(--pd);background:var(--pl);border-radius:10px;padding:3px 9px}
+.nw.guide .tg{color:#9A3412;background:#FDE7DD}
+.nw b.tt{display:block;font-size:16px;line-height:22px;margin:8px 0 4px}
+.nw .sm{font-size:13px;line-height:19px;color:var(--mut);margin:0 0 6px}
+.nw .ft{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.nw .ft i{font-style:normal;background:#EEF2F2;border-radius:8px;padding:1px 6px}
+.hs .nw{flex:none;width:260px}
+.nw.h .th{height:112px}
+.nw.h b.tt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:21px}
 .nback{display:inline-flex;align-items:center;gap:4px;height:36px;color:var(--p);font-weight:600;font-size:14px;margin:0 0 6px -6px}
 #ntabs{padding-left:16px;padding-right:16px}#v-news .ehead{padding-bottom:4px}
 /* ô tìm kiếm: bỏ viền cam của input, hiển thị focus ở khung ngoài */
