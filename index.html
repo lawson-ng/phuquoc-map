@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div id="app">
@@ -51,7 +51,7 @@
 
   <!-- MÀN 04 · KHÁM PHÁ -->
   <section id="v-explore" class="view page nb" hidden>
-    <div class="ehead"><div class="kicker">KHÁM PHÁ PHÚ QUỐC</div><h1>Hôm nay đi đâu?</h1><p id="esub"></p></div>
+    <div class="ehead"><button class="acct" id="acct" aria-label="Tài khoản">Đăng nhập</button><div class="kicker">KHÁM PHÁ PHÚ QUỐC</div><h1>Hôm nay đi đâu?</h1><p id="esub"></p></div>
     <div id="ebody"></div>
   </section>
 
@@ -70,11 +70,15 @@
 
   <!-- MÀN 03 · CHI TIẾT -->
   <section id="detail" class="detail" hidden aria-label="Chi tiết địa điểm"></section>
+  <div id="authm" class="am" hidden><div class="ams" role="dialog" aria-modal="true" aria-labelledby="amt"><button class="amx" id="amx" aria-label="Đóng"><span data-i="close" data-s="20"></span></button><h2 id="amt"></h2><div id="amb"></div></div></div>
+  <div id="recaptcha-container"></div>
   <div id="toast" role="status" hidden></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js"></script>
-<script src="news.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=6"></script>
+<script src="news.js?v=6"></script>
+<script src="firebase-config.js?v=6"></script>
+<script type="module" src="auth.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

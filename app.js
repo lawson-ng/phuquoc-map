@@ -30,6 +30,7 @@ var IC = {
   plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', close: 'M6 6l12 12M18 6L6 18', back: 'M15 18l-6-6 6-6', next: 'M9 18l6-6-6-6',
   phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
   nav: 'M3 11l18-8-8 18-2-8z',
+  heart: 'M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z',
   share: 'M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14',
   clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
   tag: 'M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01',
@@ -311,7 +312,7 @@ function renderDetail(id) {
   var p = BY[id], d = $('detail');
   d.innerHTML =
     '<div class="dscroll nb"><div class="cover" style="background:' + art(p, 0, true) + '"><div class="shade"></div>' +
-    '<button class="rb" style="left:16px" id="dBack" aria-label="Quay lại">' + ico('back', 22) + '</button><button class="rb" style="right:16px" id="dShare" aria-label="Chia sẻ">' + ico('share', 20) + '</button><span class="cnt">' + (hasPhoto(p) ? '' + (p.photos[0].area ? 'Ảnh khu vực' : 'Ảnh thật') + ' · 1 / ' + p.photos.length : '') + '</span></div>' +
+    '<button class="rb" style="left:16px" id="dBack" aria-label="Quay lại">' + ico('back', 22) + '</button><button class="rb" style="right:68px" id="dFav" aria-label="Lưu địa điểm">' + ico('heart', 22, isFav(id) ? '#F25C3C' : 'none') + '</button><button class="rb" style="right:16px" id="dShare" aria-label="Chia sẻ">' + ico('share', 20) + '</button><span class="cnt">' + (hasPhoto(p) ? '' + (p.photos[0].area ? 'Ảnh khu vực' : 'Ảnh thật') + ' · 1 / ' + p.photos.length : '') + '</span></div>' +
     '<div class="dbody"><div style="display:flex;gap:8px;align-items:center"><span class="tag">' + p.catLabel + '</span><span class="sub">' + esc(p.sub) + '</span></div><h1>' + esc(p.name) + '</h1>' +
     '<div class="rate" style="font-size:14px;margin-top:6px">' + (p.rating ? star(16) + '<b>' + fmtR(p.rating) + '</b><span class="sub">(' + p.reviews.toLocaleString('vi-VN') + ' đánh giá)</span><span class="sub">·</span>' : '') + '<span class="dist">' + kmTxt(km(p)) + ' ' + fromTxt() + '</span></div>' +
     '<div class="dl"><div>' + ico('pin', 18) + '<span>' + esc(p.addr) + ', Đặc khu Phú Quốc</span></div><div>' + ico('phone', 18) + '<span>' + esc(p.phone) + '</span></div><div>' + ico('tag', 18) + '<span><b>Giá tham khảo:</b> ' + esc(p.price) + '</span></div></div>' +
@@ -323,6 +324,7 @@ function renderDetail(id) {
     '<div class="dbar"><a class="sec2" href="tel:' + p.phone.replace(/\s/g, '') + '">' + ico('phone', 19) + 'Gọi điện</a><a class="pri" target="_blank" rel="noopener" href="' + dirUrl(p) + '">' + ico('nav', 19) + 'Chỉ đường</a><button class="ter" id="dShare2">' + ico('share', 19) + 'Chia sẻ</button></div>';
   d.hidden = false; d.querySelector('.dscroll').scrollTop = 0;
   $('dBack').onclick = closeDetail;
+  $('dFav').onclick = function () { if (toggleFav(id)) $('dFav').innerHTML = ico('heart', 22, isFav(id) ? '#F25C3C' : 'none'); };
   $('dShare').onclick = $('dShare2').onclick = function () { share(p); };
   $('dOnMap').onclick = function () { st.cat = 'all'; $('chips').innerHTML = chipsHTML('map'); closeDetail(); setTimeout(function () { go('map'); selectPlace(p.id); }, 80); };
   if (mini) { mini.remove(); mini = null; }
@@ -337,6 +339,78 @@ function share(p) {
   else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Đã sao chép liên kết chia sẻ'); }, function () { toast(url); });
   else toast(url);
 }
+
+/* ================= tài khoản (đăng nhập số điện thoại) ================= */
+var PA = window.PQAuth || { enabled: false, user: null }, au = { step: 'phone', phone: '', err: '', busy: false, left: 0 }, auT = null;
+function curUser() { return window.PQAuth && window.PQAuth.user; }
+function favKey() { return 'pq_fav_' + (curUser() ? curUser().uid : ''); }
+function getFav() { try { return JSON.parse(localStorage.getItem(favKey())) || []; } catch (e) { return []; } }
+function isFav(id) { return !!curUser() && getFav().indexOf(id) > -1; }
+function toggleFav(id) {
+  if (!curUser()) { openAuth('Đăng nhập để lưu địa điểm yêu thích'); return false; }
+  var f = getFav(), i = f.indexOf(id); if (i > -1) f.splice(i, 1); else f.unshift(id);
+  try { localStorage.setItem(favKey(), JSON.stringify(f)); } catch (e) {}
+  toast(i > -1 ? 'Đã bỏ khỏi danh sách đã lưu' : 'Đã lưu địa điểm'); return true;
+}
+function maskPhone(p) { return p ? p.replace('+84', '0').replace(/^(\d{3})\d{4}(\d{3})$/, '$1 ••• •$2') : ''; }
+function authErr(e) {
+  var c = e && e.code || '';
+  return ({ 'auth/invalid-phone-number': 'Số điện thoại chưa đúng. Ví dụ: 0912 345 678.', 'auth/too-many-requests': 'Bạn thử quá nhiều lần. Vui lòng đợi ít phút rồi thử lại.', 'auth/invalid-verification-code': 'Mã xác thực không đúng.', 'auth/code-expired': 'Mã đã hết hạn, hãy gửi lại mã mới.', 'auth/quota-exceeded': 'Hệ thống tạm hết lượt gửi SMS. Vui lòng thử lại sau.', 'auth/network-request-failed': 'Không có kết nối mạng.', 'auth/captcha-check-failed': 'Không xác minh được thiết bị. Hãy tải lại trang.', 'auth/billing-not-enabled': 'Dự án Firebase chưa bật thanh toán (gói Blaze).', 'auth/operation-not-allowed': 'Đăng nhập bằng điện thoại chưa được bật trong Firebase.', 'auth/unauthorized-domain': 'Tên miền này chưa được cho phép trong Firebase.' })[c] || 'Có lỗi xảy ra, vui lòng thử lại.';
+}
+function openAuth(msg) {
+  $('authm').hidden = false; au.err = ''; au.busy = false; au.msg = msg || '';
+  au.step = curUser() ? 'acct' : 'phone'; renderAuth();
+  setTimeout(function () { var i = $('amb').querySelector('input'); if (i) i.focus(); }, 60);
+}
+function closeAuth() { $('authm').hidden = true; clearInterval(auT); }
+function startCount() { clearInterval(auT); au.left = 45; auT = setInterval(function () { au.left--; var b = $('resend'); if (b) { b.disabled = au.left > 0; b.textContent = au.left > 0 ? 'Gửi lại mã (' + au.left + ' giây)' : 'Gửi lại mã'; } if (au.left <= 0) clearInterval(auT); }, 1000); }
+function renderAuth() {
+  var b = $('amb'), t = $('amt'), err = au.err ? '<p class="aerr" role="alert">' + esc(au.err) + '</p>' : '';
+  if (!PA.enabled) { t.textContent = 'Đăng nhập'; b.innerHTML = '<p class="note">Tính năng đăng nhập chưa được cấu hình. Chủ trang cần điền thông tin Firebase vào <b>firebase-config.js</b>.</p>'; return; }
+  if (au.step === 'phone') {
+    t.textContent = 'Đăng nhập bằng số điện thoại';
+    b.innerHTML = (au.msg ? '<p class="amsg">' + esc(au.msg) + '</p>' : '<p class="amsg">Lưu địa điểm yêu thích và xem lại bất cứ lúc nào.</p>') +
+      '<label class="alb" for="aph">Số điện thoại</label><div class="aph"><span>+84</span><input id="aph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="912 345 678" value="' + esc(au.phone) + '"></div>' + err +
+      '<button class="apri" id="asend"' + (au.busy ? ' disabled' : '') + '>' + (au.busy ? 'Đang gửi…' : 'Nhận mã xác thực') + '</button><p class="note" style="margin:12px 0 0">Mã gồm 6 số được gửi qua SMS. Có thể phát sinh cước tin nhắn theo nhà mạng. Bằng việc tiếp tục, bạn đồng ý để chúng tôi dùng số điện thoại chỉ để đăng nhập.</p>';
+  } else if (au.step === 'otp') {
+    t.textContent = 'Nhập mã xác thực';
+    b.innerHTML = '<p class="amsg">Mã đã gửi tới <b>' + esc(maskPhone(au.e164)) + '</b>.</p><label class="alb" for="aotp">Mã 6 số</label><input class="aotp" id="aotp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">' + err +
+      '<button class="apri" id="averify"' + (au.busy ? ' disabled' : '') + '>' + (au.busy ? 'Đang kiểm tra…' : 'Xác nhận') + '</button><div class="arow"><button class="alink" id="aback">Đổi số</button><button class="alink" id="resend" disabled>Gửi lại mã (' + au.left + ' giây)</button></div>';
+  } else {
+    var f = getFav().map(function (i) { return BY[i]; }).filter(Boolean);
+    t.textContent = 'Tài khoản';
+    b.innerHTML = '<p class="amsg">Đã đăng nhập: <b>' + esc(maskPhone(curUser().phone)) + '</b></p><div class="dh" style="margin:14px 0 8px">Địa điểm đã lưu (' + f.length + ')</div>' +
+      (f.length ? '<div class="favl">' + f.map(function (p) { return '<button data-favopen="' + p.id + '"><span class="fi" style="background:' + art(p) + '"></span><span><b>' + esc(p.name) + '</b><small>' + esc(p.catLabel) + ' · ' + esc(p.area) + '</small></span></button>'; }).join('') + '</div>' : '<p class="note" style="margin:0">Chưa có địa điểm nào. Bấm biểu tượng trái tim ở trang chi tiết để lưu.</p>') +
+      '<button class="asec" id="aout">Đăng xuất</button><p class="note" style="margin:10px 0 0">Danh sách đã lưu được giữ trên thiết bị này.</p>';
+  }
+}
+function updAcctBtn() { var u = curUser(); $('acct').textContent = u ? maskPhone(u.phone) : 'Đăng nhập'; $('acct').classList.toggle('on', !!u); }
+document.addEventListener('pqauth', function () { PA = window.PQAuth; updAcctBtn(); if (!$('authm').hidden && (au.step === 'acct' || au.step === 'phone' && curUser())) { au.step = curUser() ? 'acct' : 'phone'; renderAuth(); } if (st.detail) { var fb = $('dFav'); if (fb) fb.innerHTML = ico('heart', 22, isFav(st.detail) ? '#F25C3C' : 'none'); } });
+$('acct').onclick = function () { openAuth(); };
+$('amx').onclick = closeAuth;
+$('authm').addEventListener('click', function (e) { if (e.target === $('authm')) closeAuth(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('authm').hidden) closeAuth(); });
+$('amb').addEventListener('input', function (e) { if (e.target.id === 'aph') au.phone = e.target.value; });
+$('amb').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var b = $('asend') || $('averify'); if (b && !b.disabled) b.click(); } });
+function send() {
+  var e164 = PA.toE164(au.phone); if (!e164) { au.err = 'Số điện thoại chưa đúng. Ví dụ: 0912 345 678.'; return renderAuth(); }
+  au.busy = true; au.err = ''; au.e164 = e164; renderAuth();
+  PA.sendCode(e164).then(function () { au.busy = false; au.step = 'otp'; startCount(); renderAuth(); setTimeout(function () { var i = $('aotp'); if (i) i.focus(); }, 50); },
+    function (e) { au.busy = false; au.err = authErr(e); au.step = 'phone'; renderAuth(); });
+}
+$('amb').addEventListener('click', function (e) {
+  var t;
+  if (e.target.closest('#asend')) return send();
+  if (e.target.closest('#resend')) { au.step = 'phone'; return send(); }
+  if (e.target.closest('#aback')) { au.step = 'phone'; au.err = ''; clearInterval(auT); return renderAuth(); }
+  if (e.target.closest('#averify')) {
+    var code = ($('aotp').value || '').replace(/\D/g, ''); if (code.length !== 6) { au.err = 'Vui lòng nhập đủ 6 số.'; return renderAuth(); }
+    au.busy = true; au.err = ''; renderAuth();
+    return PA.confirm(code).then(function () { au.busy = false; closeAuth(); toast('Đăng nhập thành công'); }, function (er) { au.busy = false; au.err = authErr(er); renderAuth(); var i = $('aotp'); if (i) i.focus(); });
+  }
+  if (e.target.closest('#aout')) return PA.signOut().then(function () { closeAuth(); toast('Đã đăng xuất'); });
+  if ((t = e.target.closest('[data-favopen]'))) { closeAuth(); openPlace(t.dataset.favopen); }
+});
 
 /* ================= điều hướng ================= */
 function go(tab) { location.hash = tab === 'map' ? '#/' : '#/' + tab; }
@@ -362,6 +436,6 @@ window.addEventListener('hashchange', route);
 document.querySelectorAll('[data-i]').forEach(function (el) { el.innerHTML = ico(el.dataset.i, +el.dataset.s || 20); });
 $('logo').innerHTML = ico('wave', 15);
 $('chips').innerHTML = chipsHTML('map'); $('schips').innerHTML = chipsHTML('s');
-drawMarkers(); applySheet(); renderNear(); renderExplore(); route();
+drawMarkers(); applySheet(); renderNear(); renderExplore(); route(); updAcctBtn();
 if (location.hash.indexOf('#/place/') === 0) { st.tab = 'map'; ['search', 'explore', 'news'].forEach(function (t) { $('v-' + t).hidden = true; }); $('v-map').hidden = false; }
 })();
