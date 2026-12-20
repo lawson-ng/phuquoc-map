@@ -1,6 +1,7 @@
 :root{
-  --p:#0E7C86;--pd:#0A5C64;--pl:#E3F4F2;--bg:#FBF7F0;--ink:#0F2A3D;--mut:#5B7083;--line:#EBE4D6;
-  --acc:#F25C3C;--tag:#FFE3DA;--tagi:#9A2F14;--sea:#CDE9E7;--sh:rgba(10,92,100,.18);
+  --p:#147D78;--pd:#123F46;--pl:#E4F1EC;--bg:#F6EFE3;--ink:#19363A;--mut:#6C7D7C;--line:#E6DED0;
+  --acc:#E66A4E;--tag:#FBE6DE;--tagi:#9A3A22;--sea:#D5E7E2;--sh:rgba(18,63,70,.14);
+  --shell:#FFFCF7;--sun:#D9A85F;--serif:'Fraunces',Georgia,serif;
   --nav:68px;
 }
 *{box-sizing:border-box}
@@ -294,3 +295,47 @@ button.demo-call{opacity:.85}
 .atag{display:inline-block;align-self:flex-start;font-size:10px;font-weight:600;color:#6B5B3A;background:#F3E9D2;border-radius:8px;padding:1px 7px;margin-top:2px}
 .fp .atag.a2{position:absolute;right:12px;top:12px;margin:0;color:#fff;background:rgba(0,0,0,.45);z-index:1}
 .nc .tx em{font-style:normal;font-size:10px;color:#6B5B3A}
+
+/* ===== v17: Island Field Journal ===== */
+.hero h1,.hsec h2,.dbody h1,.dh,.dtitle,.eh,.nhead h1,#v-news h1,.nw .tt,.nr b{font-family:var(--serif);letter-spacing:-.01em}
+.hero h1{font-size:36px;line-height:40px;font-weight:700}
+.hsec h2{font-size:22px;font-weight:700}
+.nr b{font-weight:600}
+.nw,.nr,.qcs .qi,.gc,.rc,.nc{background:var(--shell)}
+
+/* --- trang chi tiết --- */
+#detail .dscroll{background:var(--bg)}
+.cover{height:380px;background:var(--pd)}
+.cover .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .shade{background:linear-gradient(180deg,rgba(10,30,34,.45) 0%,rgba(10,30,34,0) 28%,rgba(10,30,34,.2) 52%,rgba(10,30,34,.82) 100%)}
+.rb{background:rgba(255,252,247,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(0,0,0,.18);color:var(--pd)}
+.cover .ttl{position:absolute;left:16px;right:16px;bottom:44px;color:#fff;z-index:2}
+.cover .kick{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#FBE9C9}
+.cover .ttl h1{margin:6px 0 0;font-family:var(--serif);font-size:31px;line-height:36px;font-weight:700;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.cnt{z-index:2;bottom:14px;background:rgba(255,252,247,.9);color:var(--pd)}
+.dbody{margin-top:-22px;background:var(--bg);border-radius:24px 24px 0 0;padding:18px 16px 4px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fact{background:var(--shell);border-radius:16px;padding:10px 12px;border:1px solid var(--line)}
+.fact small{display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
+.fact b{display:block;font-size:13px;line-height:18px;color:var(--ink)}
+.fact i{font-style:normal;font-size:10px;color:#9A3A22}
+.dbody .demo{margin:12px 0 0;display:inline-block}
+.dh{font-size:20px;line-height:26px;font-weight:700;margin:26px 0 10px}
+.dbody p{color:#35504F}
+.gal{display:grid;gap:8px;padding:0 16px;grid-template-columns:2fr 1fr;grid-template-rows:118px 118px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:16px;background:var(--sea)}
+.gal img:first-child{grid-row:1/3}
+.gal.g2{grid-template-columns:1fr 1fr;grid-template-rows:150px}
+.gal.g1{grid-template-columns:1fr;grid-template-rows:190px}
+.dh.pad{padding:0 16px}
+.info{background:var(--shell);border:1px solid var(--line);border-radius:18px;padding:4px 14px}
+.info .row{display:flex;gap:12px;padding:12px 0;font-size:14px;line-height:21px;border-bottom:1px solid var(--line)}
+.info .row:last-child{border:0}.info .row svg{flex:none;margin-top:2px;color:var(--p)}
+.info .row .k{display:block;font-size:11px;color:var(--mut)}
+.hr{background:none}
+.mini{height:196px;border-radius:20px}
+.dbar{background:var(--shell);gap:10px}
+.dbar>*{border-radius:16px;height:50px}
+.dbar .pri{flex:2;background:var(--pd)}
+.dbar .ter{flex:1;border:1.5px solid var(--line);color:var(--pd)}
+.dbar .sec2{flex:1;border-color:var(--pd);color:var(--pd)}

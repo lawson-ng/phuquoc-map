@@ -346,22 +346,32 @@ function openPlace(id) {
 }
 function closeDetail() { if (st.pushed) { st.pushed = false; history.back(); } else location.hash = st.tab === 'home' ? '#/' : '#/' + st.tab; }
 function renderDetail(id) {
-  var p = BY[id], d = $('detail');
+  var p = BY[id], d = $('detail'), ph = hasPhoto(p) ? p.photos : [], today = p.hours && p.hours[0] ? p.hours[0].t : '—';
+  var gal = ph.slice(1, 4);
+  var gcls = gal.length >= 2 ? '' : gal.length === 1 ? ' g2' : ' g1';
+  if (gal.length === 0 && ph.length) gal = [ph[0]];
   d.innerHTML =
-    '<div class="dscroll nb"><div class="cover" style="background:' + art(p, 0, true) + '"><div class="shade"></div>' +
-    '<button class="rb" style="left:16px" id="dBack" aria-label="Quay lại">' + ico('back', 22) + '</button><button class="rb" style="right:68px" id="dFav" aria-label="Lưu địa điểm">' + ico('heart', 22, isFav(id) ? '#F25C3C' : 'none') + '</button><button class="rb" style="right:16px" id="dShare" aria-label="Chia sẻ">' + ico('share', 20) + '</button><span class="cnt">' + (hasPhoto(p) ? '' + (p.photos[0].area ? 'Ảnh khu vực' : 'Ảnh thật') + ' · 1 / ' + p.photos.length : '') + '</span></div>' +
-    '<div class="dbody"><div style="display:flex;gap:8px;align-items:center"><span class="tag">' + p.catLabel + '</span><span class="sub">' + esc(p.sub) + '</span><span class="demo">Dữ liệu mẫu</span></div><h1>' + esc(p.name) + '</h1>' +
-    '<div class="rate" style="font-size:14px;margin-top:6px">' + (hasRate(p) ? star(16) + '<b>' + fmtR(p.rating) + '</b><span class="sub">(' + p.reviews.toLocaleString('vi-VN') + ' đánh giá)</span><span class="sub">·</span>' : '') + '<span class="dist">' + kmTxt(km(p)) + ' ' + fromTxt() + '</span></div>' +
-    '<div class="dl"><div>' + ico('pin', 18) + '<span>' + esc(p.addr) + ', Đặc khu Phú Quốc</span></div><div>' + ico('phone', 18) + '<span>' + esc(p.phone) + ' <em class="mau">(số mẫu)</em></span></div><div>' + ico('tag', 18) + '<span><b>Giá tham khảo (mẫu):</b> ' + esc(p.price) + '</span></div></div>' +
-    '<div class="dh">Giới thiệu</div><p>' + esc(p.desc) + '</p></div>' +
-    '<div class="dh" style="padding:0 16px;margin:22px 0 10px">Hình ảnh</div><div class="album nb">' + (hasPhoto(p) ? p.photos : [0, 1, 2, 3]).map(function (x, k) { return '<div style="background:' + (hasPhoto(p) ? art(p, k, true) : art(p, 1 + k * 2)) + '"></div>'; }).join('') + '</div>' + credits(p) +
-    '<div style="padding:0 16px"><div class="dh" style="margin-top:22px">Giờ hoạt động (mẫu)</div>' + p.hours.map(function (h) { return '<div class="hr"><span>' + esc(h.d) + '</span><b>' + esc(h.t) + '</b></div>'; }).join('') +
+    '<div class="dscroll nb"><div class="cover" style="background:' + (ph.length ? '' : art(p, 0, true)) + '">' + (ph.length ? '<img class="cimg" src="' + ph[0].u + '" alt="' + esc(p.name) + '" fetchpriority="high" decoding="async">' : '') + '<div class="shade"></div>' +
+    '<button class="rb" style="left:16px" id="dBack" aria-label="Quay lại">' + ico('back', 22) + '</button><button class="rb" style="right:68px" id="dFav" aria-label="Lưu địa điểm" aria-pressed="' + isFav(id) + '">' + ico('heart', 22, isFav(id) ? '#E66A4E' : 'none') + '</button><button class="rb" style="right:16px" id="dShare" aria-label="Chia sẻ">' + ico('share', 20) + '</button>' +
+    '<div class="ttl"><div class="kick">' + esc(p.catLabel) + ' · ' + esc(p.area) + '</div><h1>' + esc(p.name) + '</h1></div>' +
+    '<span class="cnt">' + (ph.length ? (ph[0].area ? 'Ảnh khu vực' : 'Ảnh thật') + ' · ' + ph.length + ' ảnh' : '') + '</span></div>' +
+    '<div class="dbody"><div class="facts"><div class="fact"><small>Khoảng cách</small><b>' + kmTxt(km(p)) + '</b><i>' + (me.real ? 'từ bạn' : 'từ Dương Đông') + '</i></div>' +
+    '<div class="fact"><small>Giá tham khảo</small><b>' + esc(p.price) + '</b><i>dữ liệu mẫu</i></div>' +
+    '<div class="fact"><small>Hôm nay</small><b>' + esc(today) + '</b><i>giờ mẫu</i></div></div>' +
+    '<span class="demo">Dữ liệu mẫu · chưa xác minh</span>' +
+    '<div class="dh">Giới thiệu</div><p style="margin:0">' + esc(p.desc) + '</p>' +
+    (hasRate(p) ? '<div class="rate" style="margin-top:10px">' + star(16) + '<b>' + fmtR(p.rating) + '</b><span class="sub">(' + p.reviews.toLocaleString('vi-VN') + ' đánh giá)</span></div>' : '') + '</div>' +
+    (ph.length ? '<div class="dh pad">Hình ảnh</div><div class="gal' + gcls + '">' + (gal.length >= 2 ? gal : gal).map(function (x, k) { return '<img src="' + (k === 0 && gal.length >= 2 ? x.u : x.t) + '" alt="' + esc(p.name) + ' – ảnh ' + (k + 2) + '" loading="lazy" decoding="async">'; }).join('') + '</div>' + credits(p) : '') +
+    '<div style="padding:0 16px"><div class="dh">Thông tin liên hệ</div><div class="info">' +
+    '<div class="row">' + ico('pin', 18) + '<span><span class="k">Địa chỉ</span>' + esc(p.addr) + ', Đặc khu Phú Quốc</span></div>' +
+    '<div class="row">' + ico('phone', 18) + '<span><span class="k">Điện thoại · chưa xác minh</span>' + esc(p.phone) + ' <em class="mau">(số mẫu)</em></span></div></div>' +
+    '<div class="dh">Giờ hoạt động <em class="mau">(mẫu)</em></div>' + p.hours.map(function (h) { return '<div class="hr"><span>' + esc(h.d) + '</span><b>' + esc(h.t) + '</b></div>'; }).join('') +
     '<div class="dh">Vị trí</div><div class="mini" id="miniMap"><button class="ml" id="dOnMap">' + ico('map', 16) + 'Mở trên bản đồ</button></div>' +
-    '<p class="note">Thông tin mang tính tham khảo, dữ liệu mẫu cho bản MVP. Vui lòng gọi điện xác nhận trước khi đến.</p><div style="height:20px"></div></div></div>' +
-    '<div class="dbar">' + callBtn(p, 'sec2', 19) + '<a class="pri" target="_blank" rel="noopener" href="' + dirUrl(p) + '">' + ico('nav', 19) + 'Chỉ đường</a><button class="ter" id="dShare2">' + ico('share', 19) + 'Chia sẻ</button></div>';
+    '<p class="note">Thông tin mang tính tham khảo, dữ liệu mẫu cho bản MVP. Vui lòng xác nhận trước khi đến.</p><div style="height:20px"></div></div></div>' +
+    '<div class="dbar"><a class="pri" target="_blank" rel="noopener" href="' + dirUrl(p) + '">' + ico('nav', 19) + 'Chỉ đường</a>' + (p.verified === true ? callBtn(p, 'sec2', 19) : '') + '<button class="ter" id="dShare2">' + ico('share', 19) + 'Chia sẻ</button></div>';
   d.hidden = false; d.querySelector('.dscroll').scrollTop = 0;
   $('dBack').onclick = closeDetail;
-  $('dFav').onclick = function () { if (toggleFav(id)) $('dFav').innerHTML = ico('heart', 22, isFav(id) ? '#F25C3C' : 'none'); };
+  $('dFav').onclick = function () { if (toggleFav(id)) $('dFav').innerHTML = ico('heart', 22, isFav(id) ? '#E66A4E' : 'none'); $('dFav').setAttribute('aria-pressed', isFav(id)); };
   $('dShare').onclick = $('dShare2').onclick = function () { share(p); };
   $('dOnMap').onclick = function () { st.cat = 'all'; $('chips').innerHTML = chipsHTML('map'); closeDetail(); setTimeout(function () { go('map'); selectPlace(p.id); }, 80); };
   if (mini) { mini.remove(); mini = null; }
