@@ -407,38 +407,34 @@ function authErr(e) {
   return ({ 'auth/invalid-phone-number': 'Số điện thoại chưa đúng. Ví dụ: 0912 345 678.', 'auth/too-many-requests': 'Bạn thử quá nhiều lần. Vui lòng đợi ít phút rồi thử lại.', 'auth/invalid-verification-code': 'Mã xác thực không đúng.', 'auth/code-expired': 'Mã đã hết hạn, hãy gửi lại mã mới.', 'auth/quota-exceeded': 'Hệ thống tạm hết lượt gửi SMS. Vui lòng thử lại sau.', 'auth/network-request-failed': 'Không có kết nối mạng.', 'auth/captcha-check-failed': 'Không xác minh được thiết bị. Hãy tải lại trang.', 'auth/billing-not-enabled': 'Dự án Firebase chưa bật thanh toán (gói Blaze).', 'auth/operation-not-allowed': 'Đăng nhập bằng điện thoại chưa được bật trong Firebase.', 'auth/unauthorized-domain': 'Tên miền này chưa được cho phép trong Firebase.' })[c] || 'Có lỗi xảy ra, vui lòng thử lại.';
 }
 function openAuth(msg) {
-  $('authm').hidden = false; au.err = ''; au.busy = false; au.msg = msg || '';
-  au.step = curUser() ? 'acct' : 'phone'; renderAuth();
-  setTimeout(function () { var i = $('amb').querySelector('input'); if (i) i.focus(); }, 60);
+  au.err = ''; au.busy = false; au.msg = msg || '';
+  au.step = curUser() ? 'acct' : 'phone';
+  if (st.tab === 'me') renderAuth(); else go('me');
 }
-function closeAuth() { $('authm').hidden = true; clearInterval(auT); }
+function closeAuth() { clearInterval(auT); }
 function startCount() { clearInterval(auT); au.left = 45; auT = setInterval(function () { au.left--; var b = $('resend'); if (b) { b.disabled = au.left > 0; b.textContent = au.left > 0 ? 'Gửi lại mã (' + au.left + ' giây)' : 'Gửi lại mã'; } if (au.left <= 0) clearInterval(auT); }, 1000); }
 function renderAuth() {
   var b = $('amb'), t = $('amt'), err = au.err ? '<p class="aerr" role="alert">' + esc(au.err) + '</p>' : '';
   if (!PA.enabled) { t.textContent = 'Đăng nhập'; b.innerHTML = '<p class="note">Tính năng đăng nhập chưa được cấu hình. Chủ trang cần điền thông tin Firebase vào <b>firebase-config.js</b>.</p>'; return; }
   if (au.step === 'phone') {
-    t.textContent = 'Đăng nhập bằng số điện thoại';
-    b.innerHTML = (au.msg ? '<p class="amsg">' + esc(au.msg) + '</p>' : '<p class="amsg">Lưu địa điểm yêu thích và xem lại bất cứ lúc nào.</p>') +
+    t.textContent = 'Lưu những nơi bạn muốn đến';
+    b.innerHTML = (au.msg ? '<p class="amsg warn">' + esc(au.msg) + '</p>' : '') + '<ul class="perks"><li>' + ico('heart', 18) + 'Lưu địa điểm yêu thích bằng một chạm</li><li>' + ico('pin', 18) + 'Xem lại danh sách trên cùng thiết bị này</li><li>' + ico('phone', 18) + 'Chỉ cần số điện thoại, không cần mật khẩu</li></ul><div class="mecard">' +
       '<label class="alb" for="aph">Số điện thoại</label><div class="aph"><span>+84</span><input id="aph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="912 345 678" value="' + esc(au.phone) + '"></div>' + err +
-      '<button class="apri" id="asend"' + (au.busy ? ' disabled' : '') + '>' + (au.busy ? 'Đang gửi…' : 'Nhận mã xác thực') + '</button><p class="note" style="margin:12px 0 0">Mã gồm 6 số được gửi qua SMS. Có thể phát sinh cước tin nhắn theo nhà mạng. Bằng việc tiếp tục, bạn đồng ý để chúng tôi dùng số điện thoại chỉ để đăng nhập.</p>';
+      '<button class="apri" id="asend"' + (au.busy ? ' disabled' : '') + '>' + (au.busy ? 'Đang gửi…' : 'Nhận mã xác thực') + '</button><p class="note" style="margin:12px 0 0">Mã gồm 6 số được gửi qua SMS. Có thể phát sinh cước tin nhắn theo nhà mạng. Bằng việc tiếp tục, bạn đồng ý để chúng tôi dùng số điện thoại chỉ để đăng nhập.</p></div>';
   } else if (au.step === 'otp') {
     t.textContent = 'Nhập mã xác thực';
-    b.innerHTML = '<p class="amsg">Mã đã gửi tới <b>' + esc(maskPhone(au.e164)) + '</b>.</p><label class="alb" for="aotp">Mã 6 số</label><input class="aotp" id="aotp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">' + err +
-      '<button class="apri" id="averify"' + (au.busy ? ' disabled' : '') + '>' + (au.busy ? 'Đang kiểm tra…' : 'Xác nhận') + '</button><div class="arow"><button class="alink" id="aback">Đổi số</button><button class="alink" id="resend" disabled>Gửi lại mã (' + au.left + ' giây)</button></div>';
+    b.innerHTML = '<div class="mecard"><p class="amsg">Mã đã gửi tới <b>' + esc(maskPhone(au.e164)) + '</b>.</p><label class="alb" for="aotp">Mã 6 số</label><input class="aotp" id="aotp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">' + err +
+      '<button class="apri" id="averify"' + (au.busy ? ' disabled' : '') + '>' + (au.busy ? 'Đang kiểm tra…' : 'Xác nhận') + '</button><div class="arow"><button class="alink" id="aback">Đổi số</button><button class="alink" id="resend" disabled>Gửi lại mã (' + au.left + ' giây)</button></div></div>';
   } else {
     var f = getFav().map(function (i) { return BY[i]; }).filter(Boolean);
-    t.textContent = 'Tài khoản';
-    b.innerHTML = '<p class="amsg">Đã đăng nhập: <b>' + esc(maskPhone(curUser().phone)) + '</b></p><div class="dh" style="margin:14px 0 8px">Địa điểm đã lưu (' + f.length + ')</div>' +
-      (f.length ? '<div class="favl">' + f.map(function (p) { return '<button data-favopen="' + p.id + '"><span class="fi" style="background:' + art(p) + '"></span><span><b>' + esc(p.name) + '</b><small>' + esc(p.catLabel) + ' · ' + esc(p.area) + '</small></span></button>'; }).join('') + '</div>' : '<p class="note" style="margin:0">Chưa có địa điểm nào. Bấm biểu tượng trái tim ở trang chi tiết để lưu.</p>') +
-      '<button class="asec" id="aout">Đăng xuất</button><p class="note" style="margin:10px 0 0">Danh sách đã lưu được giữ trên thiết bị này.</p>';
+    t.textContent = 'Xin chào';
+    b.innerHTML = '<div class="mecard prof"><span class="av">' + ico('user', 24) + '</span><span><b>' + esc(maskPhone(curUser().phone)) + '</b><small>' + f.length + ' địa điểm đã lưu</small></span></div><div class="dh" style="margin:22px 0 10px">Địa điểm đã lưu</div>' +
+      (f.length ? '<div class="favl">' + f.map(function (p) { return '<button data-favopen="' + p.id + '"><span class="fi">' + (hasPhoto(p) ? '<img src="' + p.photos[0].t + '" alt="" loading="lazy" decoding="async">' : '') + '</span><span><b>' + esc(p.name) + '</b><small>' + esc(p.catLabel) + ' · ' + esc(p.area) + '</small></span></button>'; }).join('') + '</div>' : '<p class="note" style="margin:0">Chưa có địa điểm nào. Bấm biểu tượng trái tim ở trang chi tiết để lưu.</p>') +
+      '<button class="asec" id="aout">Đăng xuất</button><p class="note" style="margin:10px 0 0">Danh sách đã lưu được giữ trên thiết bị này, không đồng bộ giữa các máy. Số điện thoại chỉ dùng để đăng nhập.</p>';
   }
 }
 function updAcctBtn() { var u = curUser(); $('acctl').textContent = 'Cá nhân'; $('acct').setAttribute('aria-label', u ? 'Cá nhân, ' + maskPhone(u.phone) : 'Cá nhân, đăng nhập'); }
-document.addEventListener('pqauth', function () { PA = window.PQAuth; updAcctBtn(); if (!$('authm').hidden && (au.step === 'acct' || au.step === 'phone' && curUser())) { au.step = curUser() ? 'acct' : 'phone'; renderAuth(); } if (st.detail) { var fb = $('dFav'); if (fb) fb.innerHTML = ico('heart', 22, isFav(st.detail) ? '#F25C3C' : 'none'); } });
-$('acct').onclick = function () { openAuth(); };
-$('amx').onclick = closeAuth;
-$('authm').addEventListener('click', function (e) { if (e.target === $('authm')) closeAuth(); });
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('authm').hidden) closeAuth(); });
+document.addEventListener('pqauth', function () { PA = window.PQAuth; updAcctBtn(); if (st.tab === 'me' && au.step !== 'otp') { au.step = curUser() ? 'acct' : 'phone'; renderAuth(); } if (st.detail) { var fb = $('dFav'); if (fb) fb.innerHTML = ico('heart', 22, isFav(st.detail) ? '#E66A4E' : 'none'); } });
 $('amb').addEventListener('input', function (e) { if (e.target.id === 'aph') au.phone = e.target.value; });
 $('amb').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var b = $('asend') || $('averify'); if (b && !b.disabled) b.click(); } });
 function send() {
@@ -455,9 +451,9 @@ $('amb').addEventListener('click', function (e) {
   if (e.target.closest('#averify')) {
     var code = ($('aotp').value || '').replace(/\D/g, ''); if (code.length !== 6) { au.err = 'Vui lòng nhập đủ 6 số.'; return renderAuth(); }
     au.busy = true; au.err = ''; renderAuth();
-    return PA.confirm(code).then(function () { au.busy = false; closeAuth(); toast('Đăng nhập thành công'); }, function (er) { au.busy = false; au.err = authErr(er); renderAuth(); var i = $('aotp'); if (i) i.focus(); });
+    return PA.confirm(code).then(function () { au.busy = false; closeAuth(); au.step = 'acct'; renderAuth(); toast('Đăng nhập thành công'); }, function (er) { au.busy = false; au.err = authErr(er); renderAuth(); var i = $('aotp'); if (i) i.focus(); });
   }
-  if (e.target.closest('#aout')) return PA.signOut().then(function () { closeAuth(); toast('Đã đăng xuất'); });
+  if (e.target.closest('#aout')) return PA.signOut().then(function () { closeAuth(); au.step = 'phone'; au.msg = ''; renderAuth(); toast('Đã đăng xuất'); });
   if ((t = e.target.closest('[data-favopen]'))) { closeAuth(); openPlace(t.dataset.favopen); }
 });
 
@@ -472,15 +468,16 @@ function route() {
   if (m && BY[m[1]]) { renderDetail(m[1]); st.detail = m[1]; return; }
   st.detail = null; $('detail').hidden = true;
   if (st.tab === 'home') st.homeY = $('v-home').scrollTop;
-  st.tab = h === 'search' || h === 'news' || h === 'map' ? h : 'home';
-  ['map', 'search', 'home', 'news'].forEach(function (t) { $('v-' + t).hidden = t !== st.tab; });
+  st.tab = h === 'search' || h === 'news' || h === 'map' || h === 'me' ? h : 'home';
+  ['map', 'search', 'home', 'news', 'me'].forEach(function (t) { $('v-' + t).hidden = t !== st.tab; });
   document.querySelectorAll('#nav button[data-tab]').forEach(function (b) { var on = b.dataset.tab === (st.tab === 'news' ? 'home' : st.tab); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (st.tab === 'map') { map.invalidateSize(); renderNear(); }
+  if (st.tab === 'me') { au.step = curUser() ? 'acct' : (au.step === 'otp' ? 'otp' : 'phone'); renderAuth(); $('v-me').scrollTop = 0; }
   if (st.tab === 'home') $('v-home').scrollTop = st.homeReset ? 0 : (st.homeY || 0);
   st.homeReset = false;
   if (st.tab === 'news') { renderNews(); $('v-news').scrollTop = 0; }
   if (st.tab === 'search') { renderSearch(); setTimeout(function () { if (!st.q) $('q').focus(); }, 50); }
-  document.title = 'Khám phá Phú Quốc – ' + { map: 'Bản đồ số dịch vụ', search: 'Tìm kiếm', home: 'Trang chủ', news: 'Tin tức & bài viết' }[st.tab];
+  document.title = 'Khám phá Phú Quốc – ' + { map: 'Bản đồ số dịch vụ', search: 'Tìm kiếm', home: 'Trang chủ', me: 'Cá nhân', news: 'Tin tức & bài viết' }[st.tab];
 }
 window.addEventListener('hashchange', route);
 
@@ -489,5 +486,5 @@ document.querySelectorAll('[data-i]').forEach(function (el) { el.innerHTML = ico
 $('logo').innerHTML = ico('wave', 15);
 $('chips').innerHTML = chipsHTML('map'); $('schips').innerHTML = chipsHTML('s');
 drawMarkers(); applySheet(); renderNear(); renderHome(); route(); updAcctBtn();
-if (location.hash.indexOf('#/place/') === 0) { st.tab = 'map'; ['search', 'home', 'news'].forEach(function (t) { $('v-' + t).hidden = true; }); $('v-map').hidden = false; }
+if (location.hash.indexOf('#/place/') === 0) { st.tab = 'map'; ['search', 'home', 'news', 'me'].forEach(function (t) { $('v-' + t).hidden = true; }); $('v-map').hidden = false; }
 })();
