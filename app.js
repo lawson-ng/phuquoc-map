@@ -45,6 +45,9 @@ function ico(n, s, extra) {
 function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function $(id) { return document.getElementById(id); }
 function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
+/* rating/reviews hiện là dữ liệu mẫu: chỉ hiển thị khi p.ratingVerified === true */
+function hasRate(p) { return !!(p.rating && p.ratingVerified === true); }
+function areaTag(p) { return p.photos && p.photos[0] && p.photos[0].area ? 'Ảnh khu vực' : ''; }
 function fmtR(r) { return r.toFixed(1).replace('.', ','); }
 function star(s) { return ico('star', s, '#F59E0B').replace('stroke="currentColor"', 'stroke="#F59E0B"'); }
 
@@ -80,7 +83,7 @@ function toast(t) { var el = $('toast'); el.textContent = t; el.hidden = false; 
 /* ================= trạng thái ================= */
 var st = { tab: 'map', detail: null, sel: null, sheet: 'hidden', cat: 'all', q: '', dist: 0, pushed: false };
 var RECK = 'pq_recents';
-function getRec() { try { return JSON.parse(localStorage.getItem(RECK)) || ['Bãi Sao', 'Hải sản', 'Thuê xe máy']; } catch (e) { return ['Bãi Sao', 'Hải sản', 'Thuê xe máy']; } }
+function getRec() { try { return JSON.parse(localStorage.getItem(RECK)) || []; } catch (e) { return []; } }
 function setRec(a) { try { localStorage.setItem(RECK, JSON.stringify(a)); } catch (e) {} }
 
 /* ================= bản đồ ================= */
@@ -91,7 +94,7 @@ var markers = {}, layer = L.layerGroup().addTo(map), meMarker = null;
 
 function pinIcon(p, sel) {
   var c = CM[p.cat];
-  return L.divIcon({ className: 'pinwrap', iconSize: [0, 0], html: '<div class="pin' + (sel ? ' sel' : '') + (p.rating ? '' : ' nr') + '">' + ico(c.ic, sel ? 16 : 15) + (p.rating ? '<b>' + fmtR(p.rating) + '</b>' : '') + '</div>' });
+  return L.divIcon({ className: 'pinwrap', iconSize: [0, 0], html: '<div class="pin' + (sel ? ' sel' : '') + (hasRate(p) ? '' : ' nr') + '">' + ico(c.ic, sel ? 16 : 15) + (hasRate(p) ? '<b>' + fmtR(p.rating) + '</b>' : '') + '</div>' });
 }
 /* gom cụm đơn giản theo khoảng cách màn hình */
 function drawMarkers() {
@@ -171,7 +174,7 @@ function renderSheet() {
   $('sheetBody').innerHTML =
     '<div class="scard"><div class="im" style="background:' + art(p) + '"></div><div class="tx"><span class="tag">' + p.catLabel + '</span>' +
     '<h3 class="ell">' + esc(p.name) + '</h3><div class="sub ell">' + esc(p.addr) + '</div>' +
-    '<div class="rate">' + (p.rating ? star(14) + '<b>' + fmtR(p.rating) + '</b><span class="sub">(' + p.reviews.toLocaleString('vi-VN') + ')</span><span class="sub">·</span>' : '') + '<span class="sub">' + kmTxt(km(p)) + ' ' + fromTxt() + '</span></div></div></div>' +
+    '<div class="rate">' + (hasRate(p) ? star(14) + '<b>' + fmtR(p.rating) + '</b><span class="sub">(' + p.reviews.toLocaleString('vi-VN') + ')</span><span class="sub">·</span>' : '') + '<span class="sub">' + kmTxt(km(p)) + ' ' + fromTxt() + '</span></div></div></div>' +
     '<button class="btn" id="sMore">Xem chi tiết ' + ico('next', 18) + '</button>' +
     '<div style="margin-top:12px"><div class="irow">' + ico('phone', 18) + '<span style="color:var(--p)">' + esc(p.phone) + ' <em class="mau">(số mẫu)</em></span></div><div class="irow">' + ico('clock', 18) + 'Hôm nay · ' + esc(p.hours[0].t) + ' <em class="mau">(giờ mẫu)</em></div></div>' +
     '<div class="acts">' + callBtn(p, 'abtn', 18) + '<a class="abtn" target="_blank" rel="noopener" href="' + dirUrl(p) + '">' + ico('nav', 18) + 'Chỉ đường</a></div>';
@@ -199,7 +202,7 @@ function renderNear() {
   var l = P.filter(function (p) { return st.cat === 'all' || p.cat === st.cat; }).map(function (p) { return { p: p, d: km(p) }; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 6);
   el.hidden = false;
   el.innerHTML = '<h2>' + (me.real ? 'Gần bạn' : 'Quanh trung tâm Dương Đông') + ' · ' + (st.cat === 'all' ? 'Mọi danh mục' : CM[st.cat].label) + '</h2><div class="row nb">' + l.map(function (x) {
-    return '<button class="nc" data-id="' + x.p.id + '"><div class="im" style="background:' + art(x.p) + '"></div><div class="tx"><b class="ell">' + esc(x.p.name) + '</b><small class="ell">' + x.p.catLabel + ' · ' + kmTxt(x.d) + '</small><em>' + esc(x.p.price) + '</em></div></button>';
+    return '<button class="nc" data-id="' + x.p.id + '"><div class="im" style="background:' + art(x.p) + '"></div><div class="tx"><b class="ell">' + esc(x.p.name) + '</b><small class="ell">' + x.p.catLabel + ' · ' + kmTxt(x.d) + '</small>' + (areaTag(x.p) ? '<em>' + areaTag(x.p) + '</em>' : '') + '</div></button>';
   }).join('') + '</div>';
 }
 $('near').onclick = function (e) { var b = e.target.closest('[data-id]'); if (b) selectPlace(b.dataset.id); };
@@ -208,8 +211,8 @@ $('near').onclick = function (e) { var b = e.target.closest('[data-id]'); if (b)
 function card(p) { return { p: p, d: km(p) }; }
 function resultHTML(x) {
   var p = x.p;
-  return '<button class="rc" data-open="' + p.id + '"><div class="im" style="background:' + art(p) + '"></div><div class="tx"><b class="ell">' + esc(p.name) + '</b><span class="sub ell">' + p.catLabel + ' · ' + esc(p.sub) + '</span><span class="sub ell">' + esc(p.addr) + '</span>' +
-    '<span class="rate">' + (p.rating ? star(13) + '<b>' + fmtR(p.rating) + '</b><span class="sub">·</span>' : '') + '<span class="dist">' + kmTxt(x.d) + '</span></span></div></button>';
+  return '<button class="rc" data-open="' + p.id + '"><div class="im" style="background:' + art(p) + '"></div><div class="tx"><b class="ell">' + esc(p.name) + '</b><span class="sub ell">' + p.catLabel + ' · ' + esc(p.sub) + '</span><span class="sub ell">' + esc(p.addr) + '</span>' + (areaTag(p) ? '<span class="atag">' + areaTag(p) + '</span>' : '') +
+    '<span class="rate">' + (hasRate(p) ? star(13) + '<b>' + fmtR(p.rating) + '</b><span class="sub">·</span>' : '') + '<span class="dist">' + kmTxt(x.d) + '</span></span></div></button>';
 }
 function renderSearch() {
   var nq = norm(st.q.trim()), dl = [0, 1, 3, 5, 10][st.dist];
@@ -222,7 +225,7 @@ function renderSearch() {
       (l.length ? '<div class="res">' + l.map(resultHTML).join('') + '</div>' : '<div class="empty"><b>Không tìm thấy địa điểm phù hợp</b>Thử đổi từ khoá, danh mục hoặc nới rộng khoảng cách.</div>');
   } else {
     var rec = getRec();
-    b.innerHTML = (rec.length ? '<div class="sec"><b>Tìm kiếm gần đây</b><button id="recClear">Xoá tất cả</button></div><div class="rec">' + rec.map(function (t, i) {
+    b.innerHTML = (rec.length ? '<div class="sec"><b>Đã xem gần đây</b><button id="recClear">Xoá tất cả</button></div><div class="rec">' + rec.map(function (t, i) {
       return '<div><button class="go" data-q="' + esc(t) + '">' + ico('clock', 18) + esc(t) + '</button><button class="del" data-del="' + i + '" aria-label="Xoá">' + ico('close', 16) + '</button></div>';
     }).join('') + '</div>' : '') +
       '<div class="h2">Gợi ý cho bạn</div><div class="sug">' + ['Bãi Sao', 'Hải sản', 'Thuê xe máy', 'Resort ven biển', 'Cáp treo Hòn Thơm', 'Chợ đêm'].map(function (t) { return '<button data-q="' + t + '"><span style="color:var(--acc)">' + ico('trend', 14) + '</span>' + t + '</button>'; }).join('') + '</div>' +
@@ -308,7 +311,7 @@ function renderHome() {
     '<span class="hcr">Ảnh: ' + esc(hx.by) + ' · ' + esc(hx.lic) + '</span></section>' +
     '<div class="qcs">' + QC.map(function (q) { return '<button data-mapcat="' + q[0] + '"><span class="qi">' + ico(q[2], 22) + '</span>' + q[1] + '</button>'; }).join('') + '</div>' +
     '<div class="hsec"><h2>Điểm đến nổi bật</h2><button data-go="search">Xem tất cả</button></div>' +
-    '<div class="hs nb">' + feat.map(function (p) { return '<button class="fp" data-open="' + p.id + '">' + (hasPhoto(p) ? timg2(p.photos[0]) : '') + '<span class="bchip">' + esc(p.catLabel) + ' · ' + esc(p.area) + '</span><span class="t"><b>' + esc(p.name) + '</b><small>' + esc(short(p.desc)) + '</small></span></button>'; }).join('') + '</div>' +
+    '<div class="hs nb">' + feat.map(function (p) { return '<button class="fp" data-open="' + p.id + '">' + (hasPhoto(p) ? timg2(p.photos[0]) : '') + '<span class="bchip">' + esc(p.catLabel) + ' · ' + esc(p.area) + '</span>' + (areaTag(p) ? '<span class="atag a2">' + areaTag(p) + '</span>' : '') + '<span class="t"><b>' + esc(p.name) + '</b><small>' + esc(short(p.desc)) + '</small></span></button>'; }).join('') + '</div>' +
     '<div class="hsec"><h2>Tin tức &amp; cẩm nang</h2><button data-go="news">Xem tất cả</button></div>' +
     '<div class="hnews">' + newsCard(news, false, true) + smalls.map(function (n) { return newsRow(n); }).join('') + '</div>' +
     '<div class="hsec"><div><h2>Khám phá thêm</h2><p class="hsub">Dịch vụ tiện ích và khu vực khác</p></div></div>' +
@@ -348,7 +351,7 @@ function renderDetail(id) {
     '<div class="dscroll nb"><div class="cover" style="background:' + art(p, 0, true) + '"><div class="shade"></div>' +
     '<button class="rb" style="left:16px" id="dBack" aria-label="Quay lại">' + ico('back', 22) + '</button><button class="rb" style="right:68px" id="dFav" aria-label="Lưu địa điểm">' + ico('heart', 22, isFav(id) ? '#F25C3C' : 'none') + '</button><button class="rb" style="right:16px" id="dShare" aria-label="Chia sẻ">' + ico('share', 20) + '</button><span class="cnt">' + (hasPhoto(p) ? '' + (p.photos[0].area ? 'Ảnh khu vực' : 'Ảnh thật') + ' · 1 / ' + p.photos.length : '') + '</span></div>' +
     '<div class="dbody"><div style="display:flex;gap:8px;align-items:center"><span class="tag">' + p.catLabel + '</span><span class="sub">' + esc(p.sub) + '</span><span class="demo">Dữ liệu mẫu</span></div><h1>' + esc(p.name) + '</h1>' +
-    '<div class="rate" style="font-size:14px;margin-top:6px">' + (p.rating ? star(16) + '<b>' + fmtR(p.rating) + '</b><span class="sub">(' + p.reviews.toLocaleString('vi-VN') + ' đánh giá)</span><span class="sub">·</span>' : '') + '<span class="dist">' + kmTxt(km(p)) + ' ' + fromTxt() + '</span></div>' +
+    '<div class="rate" style="font-size:14px;margin-top:6px">' + (hasRate(p) ? star(16) + '<b>' + fmtR(p.rating) + '</b><span class="sub">(' + p.reviews.toLocaleString('vi-VN') + ' đánh giá)</span><span class="sub">·</span>' : '') + '<span class="dist">' + kmTxt(km(p)) + ' ' + fromTxt() + '</span></div>' +
     '<div class="dl"><div>' + ico('pin', 18) + '<span>' + esc(p.addr) + ', Đặc khu Phú Quốc</span></div><div>' + ico('phone', 18) + '<span>' + esc(p.phone) + ' <em class="mau">(số mẫu)</em></span></div><div>' + ico('tag', 18) + '<span><b>Giá tham khảo (mẫu):</b> ' + esc(p.price) + '</span></div></div>' +
     '<div class="dh">Giới thiệu</div><p>' + esc(p.desc) + '</p></div>' +
     '<div class="dh" style="padding:0 16px;margin:22px 0 10px">Hình ảnh</div><div class="album nb">' + (hasPhoto(p) ? p.photos : [0, 1, 2, 3]).map(function (x, k) { return '<div style="background:' + (hasPhoto(p) ? art(p, k, true) : art(p, 1 + k * 2)) + '"></div>'; }).join('') + '</div>' + credits(p) +
