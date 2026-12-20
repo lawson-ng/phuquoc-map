@@ -89,12 +89,12 @@ function setRec(a) { try { localStorage.setItem(RECK, JSON.stringify(a)); } catc
 /* ================= bản đồ ================= */
 var map = L.map('map', { zoomControl: false, minZoom: 10, maxZoom: 18, maxBounds: [[9.7, 103.7], [10.55, 104.2]], maxBoundsViscosity: .8, tap: true });
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
-map.fitBounds([[9.92, 103.84], [10.42, 104.06]], { paddingTopLeft: [10, 250], paddingBottomRight: [10, 160] });
+map.fitBounds([[9.92, 103.84], [10.42, 104.06]], { paddingTopLeft: [10, 170], paddingBottomRight: [10, 160] });
 var markers = {}, layer = L.layerGroup().addTo(map), meMarker = null;
 
 function pinIcon(p, sel) {
   var c = CM[p.cat];
-  return L.divIcon({ className: 'pinwrap', iconSize: [0, 0], html: '<div class="pin' + (sel ? ' sel' : '') + (hasRate(p) ? '' : ' nr') + '">' + ico(c.ic, sel ? 16 : 15) + (hasRate(p) ? '<b>' + fmtR(p.rating) + '</b>' : '') + '</div>' });
+  return L.divIcon({ className: 'pinwrap', iconSize: [0, 0], html: '<div class="pin c-' + p.cat + (sel ? ' sel' : '') + (hasRate(p) ? '' : ' nr') + '">' + ico(c.ic, sel ? 16 : 15) + (hasRate(p) ? '<b>' + fmtR(p.rating) + '</b>' : '') + '</div>' });
 }
 /* gom cụm đơn giản theo khoảng cách màn hình */
 function drawMarkers() {
@@ -289,12 +289,12 @@ function cnt(f) { return P.filter(f).length; }
 function ph(p, w) { var x = hasPhoto(p) && p.photos[0]; return x ? "url('" + (w === 'u' ? x.u : x.t) + "')" : 'none'; }
 function openMapCat(cat) {
   st.sel = null; st.sheet = 'hidden'; setCat(cat); go('map'); toast('Đang lọc: ' + CM[cat].label);
-  setTimeout(function () { applySheet(); renderNear(); var l = P.filter(function (p) { return p.cat === cat; }); if (l.length > 1) map.flyToBounds(L.latLngBounds(l.map(function (p) { return [p.lat, p.lon]; })), { paddingTopLeft: [30, 250], paddingBottomRight: [30, 200], maxZoom: 14, duration: .6 }); drawMarkers(); }, 60);
+  setTimeout(function () { applySheet(); renderNear(); var l = P.filter(function (p) { return p.cat === cat; }); if (l.length > 1) map.flyToBounds(L.latLngBounds(l.map(function (p) { return [p.lat, p.lon]; })), { paddingTopLeft: [30, 170], paddingBottomRight: [30, 200], maxZoom: 14, duration: .6 }); drawMarkers(); }, 60);
 }
 function openMapArea(name) {
   var l = P.filter(function (p) { return p.area === name; });
   st.sel = null; st.sheet = 'hidden'; setCat('all'); go('map'); toast('Khu vực: ' + name);
-  setTimeout(function () { applySheet(); renderNear(); if (l.length > 1) map.flyToBounds(L.latLngBounds(l.map(function (p) { return [p.lat, p.lon]; })), { paddingTopLeft: [30, 250], paddingBottomRight: [30, 200], maxZoom: 15, duration: .6 }); else if (l.length) flyToOffset(l[0].lat, l[0].lon, 14, 0); drawMarkers(); }, 60);
+  setTimeout(function () { applySheet(); renderNear(); if (l.length > 1) map.flyToBounds(L.latLngBounds(l.map(function (p) { return [p.lat, p.lon]; })), { paddingTopLeft: [30, 170], paddingBottomRight: [30, 200], maxZoom: 15, duration: .6 }); else if (l.length) flyToOffset(l[0].lat, l[0].lon, 14, 0); drawMarkers(); }, 60);
 }
 function renderHome() {
   var hero = BY.b1, hx = hero.photos[0];
