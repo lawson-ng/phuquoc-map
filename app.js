@@ -173,7 +173,7 @@ function renderSheet() {
     '<h3 class="ell">' + esc(p.name) + '</h3><div class="sub ell">' + esc(p.addr) + '</div>' +
     '<div class="rate">' + (p.rating ? star(14) + '<b>' + fmtR(p.rating) + '</b><span class="sub">(' + p.reviews.toLocaleString('vi-VN') + ')</span><span class="sub">·</span>' : '') + '<span class="sub">' + kmTxt(km(p)) + ' ' + fromTxt() + '</span></div></div></div>' +
     '<button class="btn" id="sMore">Xem chi tiết ' + ico('next', 18) + '</button>' +
-    '<div style="margin-top:12px"><div class="irow">' + ico('phone', 18) + '<span style="color:var(--p)">' + esc(p.phone) + '</span></div><div class="irow">' + ico('clock', 18) + 'Hôm nay · ' + esc(p.hours[0].t) + '</div></div>' +
+    '<div style="margin-top:12px"><div class="irow">' + ico('phone', 18) + '<span style="color:var(--p)">' + esc(p.phone) + ' <em class="mau">(số mẫu)</em></span></div><div class="irow">' + ico('clock', 18) + 'Hôm nay · ' + esc(p.hours[0].t) + ' <em class="mau">(giờ mẫu)</em></div></div>' +
     '<div class="acts">' + callBtn(p, 'abtn', 18) + '<a class="abtn" target="_blank" rel="noopener" href="' + dirUrl(p) + '">' + ico('nav', 18) + 'Chỉ đường</a></div>';
   $('sMore').onclick = function () { openPlace(p.id); };
 }
@@ -244,7 +244,7 @@ $('sbody').onclick = function (e) {
 /* ================= tin tức ================= */
 var NEWS = window.NEWS || [];
 function fmtD(d) { return d ? d.split('-').reverse().join('/') : ''; }
-function toTop(el) { var y0 = el.scrollTop, t0 = performance.now(); (function f(t) { var k = Math.min(1, (t - t0) / 280); el.scrollTop = y0 * (1 - k * (2 - k)); if (k < 1) requestAnimationFrame(f); })(t0); }
+function toTop(el) { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { el.scrollTop = 0; return; } var y0 = el.scrollTop, t0 = performance.now(); (function f(t) { var k = Math.min(1, (t - t0) / 280); el.scrollTop = y0 * (1 - k * (2 - k)); if (k < 1) requestAnimationFrame(f); })(t0); }
 function callBtn(p, cls, sz) {
   if (p.verified === true) return '<a class="' + cls + '" href="tel:' + p.phone.replace(/\s/g, '') + '">' + ico('phone', sz) + 'Gọi điện</a>';
   return '<button class="' + cls + ' demo-call" data-demo-call="1" aria-label="Số liên hệ mẫu, chưa xác minh">' + ico('phone', sz) + 'Liên hệ (mẫu)</button>';
