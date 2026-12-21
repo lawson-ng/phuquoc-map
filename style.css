@@ -480,3 +480,7 @@ button.demo-call{opacity:.85}
 .langseg{display:flex;gap:8px;flex-wrap:wrap}
 .langseg button{flex:1;min-width:110px;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--shell);color:var(--ink);font:600 14px/1 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
 .langseg button.on{background:var(--sea);border-color:var(--p);color:var(--pd)}
+
+.langbtn{position:relative}
+.langbtn select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--pd);font:700 12px/1 'Be Vietnam Pro',system-ui,sans-serif;letter-spacing:.6px;padding:0 2px;cursor:pointer;outline:none}
+.langbtn:focus-within{outline:2px solid var(--p);outline-offset:2px}

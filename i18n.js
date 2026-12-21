@@ -1,4 +1,4 @@
-/* Đa ngôn ngữ: vi (gốc) + en. Thêm ngôn ngữ mới = thêm một khối trong D, LANGS, và (tuỳ chọn) bản dịch dữ liệu trong DATA.
+/* Đa ngôn ngữ: vi (gốc) + en trong file này; ngôn ngữ khác đăng ký qua I18N.register (xem i18n-ru.js, i18n-ko.js).
    Thiếu khoá → rơi về tiếng Anh rồi tiếng Việt. */
 (function () {
 'use strict';
@@ -197,46 +197,57 @@ var EN_NEWS = {
 var EN_NSUM = { g1: 'A roundup of sights, food, stays and getting around.', g2: 'Short-trip itinerary ideas for first-time visitors.', g3: 'Itineraries by number of days, pick what fits your schedule.', g4: 'Best time to go, transport, costs and things to note. Article from 2023, so check prices again.' };
 var EN_NTAG = { 'Du lịch': 'Travel', 'Hạ tầng': 'Infrastructure', 'Cẩm nang': 'Guide', 'Lịch trình': 'Itinerary' };
 
+var DATA = {
+  en: { name: EN_NAME, sub: EN_SUB, desc: EN_DESC, area: EN_AREA, hd: EN_HD, ht: EN_HT, addr: EN_ADDR, news: EN_NEWS, nsum: EN_NSUM, ntag: EN_NTAG,
+    price: function (s) { return money(s.replace(/^Miễn phí$/, 'Free').replace(/^Từ (.+)\/đêm$/, 'From $1/night').replace(/^Từ (.+)\/ngày$/, 'From $1/day').replace(/^Ô tô từ (.+)\/ngày$/, 'Car from $1/day').replace(/^Vé từ (.+)$/, 'Tickets from $1').replace(/^Vé (.+)$/, 'Ticket $1').replace(/\/người$/, '/person'), ',', ' VND'); },
+    months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], date: function (x, m) { return m[+x[1] - 1] + ' ' + +x[2] + ', ' + x[0]; }, dec: '.' }
+};
+function money(s, sep, cur) { return String(s).replace(/(\d{1,3}(?:\.\d{3})+)\s?đ/g, function (m, n) { return n.replace(/\./g, sep) + cur; }).replace(/(\d{1,3}(?:\.\d{3})+)/g, function (n) { return n.replace(/\./g, sep); }); }
+
 var lang = 'vi';
-try { var sv = localStorage.getItem('pq_lang'); if (sv && D[sv]) lang = sv; else if (!/^vi/i.test(navigator.language || 'vi')) lang = 'en'; } catch (e) { if (!/^vi/i.test(navigator.language || 'vi')) lang = 'en'; }
+function detect() {
+  var sv = null; try { sv = localStorage.getItem('pq_lang'); } catch (e) {}
+  if (sv && D[sv]) return sv;
+  var nl = (navigator.language || 'vi').slice(0, 2).toLowerCase();
+  return D[nl] ? nl : (nl === 'vi' ? 'vi' : 'en');
+}
+lang = detect();
 function t(k, v) {
   var s = (D[lang] && D[lang][k]); if (s == null) s = D.en[k]; if (s == null) s = D.vi[k]; if (s == null) return k;
   if (v) for (var x in v) s = s.split('{' + x + '}').join(v[x]);
   return s;
 }
-function money(s) { return String(s).replace(/(\d{1,3}(?:\.\d{3})+)\s?đ/g, function (m, n) { return n.replace(/\./g, ',') + ' VND'; }).replace(/(\d{1,3}(?:\.\d{3})+)/g, function (n) { return n.replace(/\./g, ','); }); }
-function price(s) {
-  if (lang !== 'en' || !s) return s;
-  var m = s;
-  m = m.replace(/^Miễn phí$/, 'Free').replace(/^Từ (.+)\/đêm$/, 'From $1/night').replace(/^Từ (.+)\/ngày$/, 'From $1/day').replace(/^Ô tô từ (.+)\/ngày$/, 'Car from $1/day').replace(/^Vé từ (.+)$/, 'Tickets from $1').replace(/^Vé (.+)$/, 'Ticket $1').replace(/\/người$/, '/person');
-  return money(m);
-}
-function addr(s) { if (lang !== 'en') return s; EN_ADDR.forEach(function (r) { s = s.replace(r[0], r[1]); }); return s; }
-function area(a) { return lang === 'en' ? (EN_AREA[a] || a) : a; }
+function X() { return DATA[lang]; }
+function area(a) { var x = X(); return x && x.area[a] || a; }
 function localize(p) {
   if (!p._vi) p._vi = { name: p.name, sub: p.sub, desc: p.desc, addr: p.addr, price: p.price, hours: p.hours };
-  var o = p._vi;
-  if (lang === 'en') {
-    p.name = EN_NAME[p.id] || o.name; p.sub = EN_SUB[o.sub] || o.sub; p.desc = EN_DESC[p.id] || o.desc; p.addr = addr(o.addr); p.price = price(o.price);
-    p.hours = o.hours.map(function (h) { return { d: EN_HD[h.d] || h.d, t: EN_HT[h.t] || h.t }; });
+  var o = p._vi, x = X();
+  if (x) {
+    p.name = x.name[p.id] || o.name; p.sub = x.sub[o.sub] || o.sub; p.desc = x.desc[p.id] || o.desc; p.price = o.price ? x.price(o.price) : o.price;
+    var a = o.addr; x.addr.forEach(function (r) { a = a.replace(r[0], r[1]); }); p.addr = a;
+    p.hours = o.hours.map(function (h) { return { d: x.hd[h.d] || h.d, t: x.ht[h.t] || h.t }; });
   } else { p.name = o.name; p.sub = o.sub; p.desc = o.desc; p.addr = o.addr; p.price = o.price; p.hours = o.hours; }
 }
 function localizeNews(n) {
   if (!n._vi) n._vi = { title: n.title, sum: n.sum };
-  n.title = lang === 'en' && EN_NEWS[n.id] ? EN_NEWS[n.id] : n._vi.title;
-  n.sum = lang === 'en' && EN_NSUM[n.id] ? EN_NSUM[n.id] : n._vi.sum;
+  var x = X();
+  n.title = x && x.news[n.id] ? x.news[n.id] : n._vi.title;
+  n.sum = x && x.nsum[n.id] ? x.nsum[n.id] : n._vi.sum;
 }
-function fmtNum(n) { return Number(n).toLocaleString((LANGS.filter(function (l) { return l.id === lang; })[0] || LANGS[0]).loc); }
+function meta() { return LANGS.filter(function (l) { return l.id === lang; })[0] || LANGS[0]; }
+function fmtNum(n) { return Number(n).toLocaleString(meta().loc); }
 function fmtDate(d) {
   if (!d) return '';
-  if (lang === 'en') { var x = d.split('-'); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+x[1] - 1] + ' ' + +x[2] + ', ' + x[0]; }
+  var x = X(); if (x) return x.date(d.split('-'), x.months);
   return d.split('-').reverse().join('/');
 }
 window.I18N = {
   LANGS: LANGS, get lang() { return lang; }, t: t, localize: localize, localizeNews: localizeNews, area: area, fmtNum: fmtNum, fmtDate: fmtDate,
-  tag: function (g) { return lang === 'en' ? (EN_NTAG[g] || g) : g; },
+  tag: function (g) { var x = X(); return x && x.ntag[g] || g; },
   set: function (l) { if (!D[l]) return; lang = l; try { localStorage.setItem('pq_lang', l); } catch (e) {} document.documentElement.lang = l; },
-  decimal: function (s) { return lang === 'en' ? s : s.replace('.', ','); }
+  decimal: function (s) { var x = X(); return s.replace('.', x ? x.dec : ','); },
+  register: function (id, m, ui, data) { LANGS.push({ id: id, code: m.code, name: m.name, loc: m.loc }); D[id] = ui; DATA[id] = data; lang = detect(); document.documentElement.lang = lang; },
+  money: money
 };
 document.documentElement.lang = lang;
 })();

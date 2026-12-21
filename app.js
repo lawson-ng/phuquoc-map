@@ -360,7 +360,6 @@ document.addEventListener('error', function (e) { if (e.target.tagName === 'IMG'
 $('hbody').addEventListener('error', function (e) { if (e.target.tagName === 'IMG') e.target.style.display = 'none'; }, true);
 $('hbody').onclick = function (e) {
   var t;
-  if (e.target.closest('[data-lang]')) return cycleLang();
   if ((t = e.target.closest('[data-go]'))) return go(t.dataset.go);
   if ((t = e.target.closest('[data-mapcat]'))) return openMapCat(t.dataset.mapcat);
   if ((t = e.target.closest('[data-maparea]'))) return openMapArea(t.dataset.maparea);
@@ -526,7 +525,7 @@ function route() {
 window.addEventListener('hashchange', route);
 
 /* ================= ngôn ngữ ================= */
-function langBtn() { var L = I.LANGS, cur = I.lang, nx = L[(L.map(function (l) { return l.id; }).indexOf(cur) + 1) % L.length]; return '<button class="langbtn" data-lang="1" aria-label="' + esc(tr('lang.switch') + ': ' + nx.name) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg>' + I.LANGS.map(function (l) { return '<span' + (l.id === cur ? ' class="on"' : '') + '>' + l.code + '</span>'; }).join('') + '</button>'; }
+function langBtn() { return '<label class="langbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><select id="langsel" aria-label="' + esc(tr('lang.switch')) + '">' + I.LANGS.map(function (l) { return '<option value="' + l.id + '"' + (l.id === I.lang ? ' selected' : '') + '>' + l.code + '</option>'; }).join('') + '</select></label>'; }
 function langSeg() { var el = $('langseg'); el.innerHTML = I.LANGS.map(function (l) { return '<button data-setlang="' + l.id + '" class="' + (l.id === I.lang ? 'on' : '') + '" aria-pressed="' + (l.id === I.lang) + '" lang="' + l.id + '">' + l.name + '</button>'; }).join(''); }
 function applyStatic() {
   document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = tr(el.dataset.t); });
@@ -545,6 +544,7 @@ function setLang(l) {
   toast(tr('lang.cur', { n: I.LANGS.filter(function (x) { return x.id === l; })[0].name }));
 }
 function cycleLang() { var L = I.LANGS.map(function (l) { return l.id; }); setLang(L[(L.indexOf(I.lang) + 1) % L.length]); }
+$('hbody').addEventListener('change', function (e) { if (e.target.id === 'langsel') setLang(e.target.value); });
 $('langseg').onclick = function (e) { var b = e.target.closest('[data-setlang]'); if (b) setLang(b.dataset.setlang); };
 
 /* ================= khởi tạo ================= */
