@@ -1,0 +1,242 @@
+/* Đa ngôn ngữ: vi (gốc) + en. Thêm ngôn ngữ mới = thêm một khối trong D, LANGS, và (tuỳ chọn) bản dịch dữ liệu trong DATA.
+   Thiếu khoá → rơi về tiếng Anh rồi tiếng Việt. */
+(function () {
+'use strict';
+var LANGS = [{ id: 'vi', code: 'VI', name: 'Tiếng Việt', loc: 'vi-VN' }, { id: 'en', code: 'EN', name: 'English', loc: 'en-US' }];
+var D = {
+vi: {
+  'cat.all': 'Tất cả', 'cat.hotel': 'Khách sạn', 'cat.food': 'Nhà hàng', 'cat.cafe': 'Cà phê', 'cat.fun': 'Vui chơi', 'cat.beach': 'Bãi biển', 'cat.rent': 'Thuê xe', 'cat.util': 'Tiện ích',
+  'cat1.all': 'Địa điểm', 'cat1.hotel': 'Khách sạn', 'cat1.food': 'Nhà hàng', 'cat1.cafe': 'Cà phê', 'cat1.fun': 'Vui chơi', 'cat1.beach': 'Bãi biển', 'cat1.rent': 'Thuê xe', 'cat1.util': 'Tiện ích',
+  'doc.title': 'Khám phá Phú Quốc – Địa điểm, du lịch và bản đồ',
+  'doc.desc': 'Khám phá địa điểm nổi bật, nhà hàng, bãi biển, cẩm nang du lịch và bản đồ số Đặc khu Phú Quốc.',
+  'doc.map': 'Bản đồ số dịch vụ', 'doc.search': 'Tìm kiếm', 'doc.home': 'Trang chủ', 'doc.me': 'Cá nhân', 'doc.news': 'Tin tức & bài viết',
+  'brand': 'KHÁM PHÁ PHÚ QUỐC', 'brand.name': 'Khám phá Phú Quốc',
+  'map.aria': 'Bản đồ Đặc khu Phú Quốc', 'search.open': 'Mở tìm kiếm', 'search.ph': 'Tìm khách sạn, nhà hàng, bãi biển…', 'chips.aria': 'Danh mục dịch vụ',
+  'locate': 'Vị trí của tôi', 'zin': 'Phóng to', 'zout': 'Thu nhỏ', 'grab': 'Kéo để mở rộng hoặc thu gọn',
+  'search.kicker': 'Bạn muốn khám phá điều gì?', 'search.input': 'Tìm địa điểm, dịch vụ, khu vực…', 'search.input.aria': 'Tìm kiếm địa điểm', 'search.clear': 'Xoá từ khoá',
+  'filter.cat': 'Lọc theo danh mục', 'distance': 'Khoảng cách', 'any': 'Mọi nơi',
+  'nav.home': 'Trang chủ', 'nav.map': 'Bản đồ', 'nav.search': 'Tìm kiếm', 'nav.me': 'Cá nhân', 'nav.aria': 'Điều hướng chính',
+  'nav.meUser': 'Cá nhân, {p}', 'nav.meIn': 'Cá nhân, đăng nhập',
+  'back': 'Quay lại', 'home': 'Trang chủ',
+  'news.kicker': 'TIN TỨC & CẨM NANG', 'news.h1': 'Chuyện trên đảo', 'news.filter': 'Lọc bài viết',
+  'news.kind.news': 'Tin tức', 'news.kind.guide': 'Cẩm nang', 'news.kind.itin': 'Lịch trình', 'news.all': 'Tất cả',
+  'news.nodate': 'Chưa rõ ngày đăng', 'news.langen': 'Tiếng Anh', 'news.langvi': 'Tiếng Việt', 'news.illus': 'Ảnh minh họa: {x}',
+  'news.sub': 'Tin báo chí và cẩm nang du lịch Phú Quốc. Tin mới nhất trong kho: {d}. Ảnh đi kèm chỉ mang tính minh họa. Giá, giờ và lịch trình có thể đã thay đổi, hãy kiểm tra ở bài gốc.',
+  'news.note': 'Nội dung thuộc về các trang báo và đơn vị đã nêu. Ứng dụng chỉ dẫn link, không sao chép bài viết.',
+  'me.kicker': 'CÁ NHÂN', 'priv.sum': 'Quyền riêng tư và dữ liệu',
+  'priv.1': 'Số điện thoại chỉ dùng để đăng nhập qua mã OTP (dịch vụ Firebase Authentication của Google). Chúng tôi không dùng số này để quảng cáo hay chia sẻ cho bên thứ ba.',
+  'priv.2': 'Danh sách địa điểm yêu thích lưu ngay trên thiết bị của bạn (localStorage) và không đồng bộ giữa các máy. Xoá dữ liệu trình duyệt sẽ xoá danh sách này.',
+  'priv.3': 'Vị trí của bạn chỉ được hỏi khi bấm nút định vị và không được lưu lại. Địa điểm, giá, giờ mở cửa và số điện thoại trong ứng dụng hiện là dữ liệu mẫu chưa xác minh.',
+  'priv.4': 'Hỗ trợ hoặc yêu cầu xoá dữ liệu: gửi vấn đề tại <a href="https://github.com/lawson-ng/phuquoc-map/issues" target="_blank" rel="noopener">trang góp ý của dự án</a>.',
+  'lang.t': 'Ngôn ngữ', 'lang.switch': 'Đổi ngôn ngữ', 'lang.cur': 'Ngôn ngữ hiện tại: {n}',
+  'detail.aria': 'Chi tiết địa điểm',
+  'areaPhoto': 'Ảnh khu vực', 'areaAlt': ' (ảnh khu vực)',
+  'from.real': 'từ vị trí của bạn', 'from.center': 'từ trung tâm Dương Đông',
+  'geo.no': 'Trình duyệt không hỗ trợ định vị', 'geo.out': 'Bạn đang ngoài đảo Phú Quốc, khoảng cách tính từ vị trí hiện tại của bạn', 'geo.deny': 'Chưa có quyền vị trí, đang dùng trung tâm Dương Đông',
+  'places': '{n} địa điểm', 'nplaces': '{n} nơi',
+  'more': 'Xem chi tiết', 'sample.phone': '(số mẫu)', 'sample.hours': '(giờ mẫu)', 'hours.ref': 'Giờ tham khảo', 'directions': 'Chỉ đường',
+  'near.you': 'Gần bạn', 'near.center': 'Quanh trung tâm Dương Đông', 'near.all': 'Mọi danh mục',
+  'results': '{n} kết quả', 'results.1': '1 kết quả', 'within': 'Trong {x}', 'clearf': 'Xoá bộ lọc', 'sort': 'Sắp xếp: gần nhất · {f}',
+  'empty.t': 'Chưa có địa điểm phù hợp', 'empty.d': 'Thử tìm “hải sản”, “Bãi Sao” hoặc nới rộng khoảng cách.',
+  'recent': 'Đã xem gần đây', 'clearall': 'Xoá tất cả', 'del.aria': 'Xoá {t} khỏi danh sách', 'sug.t': 'Gợi ý để bắt đầu', 'cats.t': 'Danh mục',
+  'call': 'Gọi điện', 'contact.s': 'Liên hệ (mẫu)', 'contact.aria': 'Số liên hệ mẫu, chưa xác minh', 'contact.toast': 'Số điện thoại là dữ liệu mẫu, chưa xác minh nên chưa thể gọi.',
+  'home.hero1': 'Khám phá<br>Phú Quốc', 'home.hero.sub': 'Đi đâu, ăn gì, chơi gì tại đảo ngọc?', 'home.hero.alt': 'Bãi Sao, Phú Quốc', 'home.map': 'Khám phá trên bản đồ',
+  'photo.by': 'Ảnh: {x}', 'qc.hotel': 'Lưu trú', 'qc.food': 'Ăn uống', 'qc.beach': 'Bãi biển', 'qc.fun': 'Vui chơi',
+  'home.feat': 'Điểm đến nổi bật', 'seeall': 'Xem tất cả',
+  'home.areas': 'Chọn một góc đảo', 'home.areas.sub': 'Xem địa điểm theo khu vực',
+  'home.itin': 'Lịch trình gợi ý', 'home.itin.sub': 'Cách ghép địa điểm theo khu vực, chưa tính giờ mở cửa và thời gian di chuyển',
+  'home.news': 'Tin tức & cẩm nang', 'home.more': 'Khám phá thêm', 'home.more.sub': 'Dịch vụ tiện ích và khu vực khác', 'home.center': 'Khu trung tâm',
+  'foot.1': 'Bản đồ số dịch vụ Đặc khu Phú Quốc: tra cứu địa điểm, tìm đường và đọc tin về đảo ngọc.',
+  'foot.2': 'Nguồn dữ liệu: bản đồ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>; ảnh từ Wikimedia Commons và Flickr theo giấy phép mở (ghi tác giả ở từng ảnh); bài viết thuộc các trang báo nêu tên. Thông tin liên hệ, giá và giờ mở cửa là dữ liệu mẫu, vui lòng xác nhận trước khi đến.',
+  'foot.3': 'Quyền riêng tư: chỉ dùng số điện thoại để đăng nhập và lưu địa điểm yêu thích; vị trí chỉ được hỏi khi bạn bấm nút định vị.',
+  'toast.filter': 'Đang lọc: {x}', 'toast.area': 'Khu vực: {x}',
+  'ar.n': 'Bắc đảo', 'ar.d': 'Dương Đông', 'ar.h': 'Hàm Ninh', 'ar.b': 'Bãi Trường', 'ar.a': 'An Thới',
+  'ar.n.s': 'Giải trí, resort, biển', 'ar.d.s': 'Chợ đêm, cầu tàu, sân bay', 'ar.h.s': 'Làng chài, hải sản', 'ar.b.s': 'Bãi dài, resort ven biển', 'ar.a.s': 'Nam đảo, cảng, bãi Sao',
+  'it.1': 'Một ngày ở Nam đảo', 'it.1.s': 'Biển, cáp treo, lịch sử', 'it.2': 'Hoàng hôn Dương Đông', 'it.2.s': 'Chiều tối quanh trung tâm', 'it.3': 'Buổi sáng ở Hàm Ninh', 'it.3.s': 'Cà phê và hải sản làng chài',
+  'need.cafe': 'Cà phê', 'need.rent': 'Thuê xe', 'need.util': 'Tiện ích',
+  'sug.1': 'Bãi Sao', 'sug.2': 'Hải sản', 'sug.3': 'Thuê xe máy', 'sug.4': 'Resort ven biển', 'sug.5': 'Cáp treo Hòn Thơm', 'sug.6': 'Chợ đêm',
+  'sugq.1': 'Bãi Sao', 'sugq.2': 'Hải sản', 'sugq.3': 'Thuê xe máy', 'sugq.4': 'Resort', 'sugq.5': 'Cáp treo', 'sugq.6': 'Chợ đêm',
+  'd.save': 'Lưu địa điểm', 'd.share': 'Chia sẻ', 'd.real': 'Ảnh thật', 'd.nph': '{n} ảnh', 'd.mixed': ' (có ảnh khu vực)',
+  'd.fromyou': 'tính từ vị trí bạn', 'd.fromdd': 'tính từ Dương Đông', 'd.price': 'Giá tham khảo', 'd.unv': 'mẫu · chưa xác minh', 'd.demo': 'Dữ liệu mẫu · chưa xác minh',
+  'd.about': 'Giới thiệu', 'd.reviews': '({n} đánh giá)', 'd.photos': 'Hình ảnh', 'd.photoN': ' – ảnh {n}', 'd.contact': 'Thông tin liên hệ', 'd.addr': 'Địa chỉ', 'd.zone': ', Đặc khu Phú Quốc',
+  'd.phoneUnv': 'Điện thoại · chưa xác minh', 'd.hours': 'Giờ hoạt động', 'd.sm': '(mẫu)', 'd.loc': 'Vị trí', 'd.onmap': 'Mở trên bản đồ',
+  'd.note': 'Thông tin mang tính tham khảo, dữ liệu mẫu cho bản MVP. Vị trí trên bản đồ và nút Chỉ đường dùng tọa độ chưa được xác minh tại hiện trường; vui lòng xác nhận trước khi đến.',
+  'd.dirTitle': 'Tọa độ tham khảo, chưa xác minh', 'd.areaNote': 'Ảnh chụp khu vực lân cận (chưa có ảnh riêng của địa điểm). ', 'd.credits': 'Ảnh: ',
+  'share.suffix': ' – Khám phá Phú Quốc', 'share.copied': 'Đã sao chép liên kết chia sẻ',
+  'fav.login': 'Đăng nhập để lưu địa điểm yêu thích', 'fav.rm': 'Đã bỏ khỏi danh sách đã lưu', 'fav.add': 'Đã lưu địa điểm',
+  'err.phone': 'Số điện thoại chưa đúng. Ví dụ: 0912 345 678.', 'err.many': 'Bạn thử quá nhiều lần. Vui lòng đợi ít phút rồi thử lại.', 'err.code': 'Mã xác thực không đúng.', 'err.exp': 'Mã đã hết hạn, hãy gửi lại mã mới.',
+  'err.quota': 'Hệ thống tạm hết lượt gửi SMS. Vui lòng thử lại sau.', 'err.net': 'Không có kết nối mạng.', 'err.captcha': 'Không xác minh được thiết bị. Hãy tải lại trang.',
+  'err.bill': 'Dự án Firebase chưa bật thanh toán (gói Blaze).', 'err.op': 'Đăng nhập bằng điện thoại chưa được bật trong Firebase.', 'err.dom': 'Tên miền này chưa được cho phép trong Firebase.', 'err.gen': 'Có lỗi xảy ra, vui lòng thử lại.',
+  'err.six': 'Vui lòng nhập đủ 6 số.',
+  'a.resend': 'Gửi lại mã ({n} giây)', 'a.resend0': 'Gửi lại mã',
+  'a.login': 'Đăng nhập', 'a.maint': 'Tính năng đăng nhập đang được bảo trì. Bạn vẫn có thể xem bản đồ, tìm kiếm và đọc bài viết bình thường; vui lòng quay lại sau để lưu địa điểm yêu thích.',
+  'a.t.phone': 'Lưu những nơi bạn muốn đến', 'a.perk1': 'Lưu địa điểm yêu thích bằng một chạm', 'a.perk2': 'Xem lại danh sách trên cùng thiết bị này', 'a.perk3': 'Chỉ cần số điện thoại, không cần mật khẩu',
+  'a.phone': 'Số điện thoại', 'a.sending': 'Đang gửi…', 'a.get': 'Nhận mã xác thực', 'a.sms': 'Mã gồm 6 số được gửi qua SMS. Có thể phát sinh cước tin nhắn theo nhà mạng. Bằng việc tiếp tục, bạn đồng ý để chúng tôi dùng số điện thoại chỉ để đăng nhập.',
+  'a.t.otp': 'Nhập mã xác thực', 'a.sent': 'Mã đã gửi tới <b>{p}</b>.', 'a.code6': 'Mã 6 số', 'a.checking': 'Đang kiểm tra…', 'a.confirm': 'Xác nhận', 'a.change': 'Đổi số',
+  'a.hello': 'Xin chào', 'a.saved': '{n} địa điểm đã lưu', 'a.savedT': 'Địa điểm đã lưu', 'a.unsave': 'Bỏ lưu {n}', 'a.noneT': 'Chưa lưu địa điểm nào', 'a.noneD': 'Bấm biểu tượng trái tim ở trang chi tiết để lưu nơi bạn muốn đến.', 'a.explore': 'Khám phá địa điểm',
+  'a.out': 'Đăng xuất', 'a.keep': 'Danh sách đã lưu được giữ trên thiết bị này, không đồng bộ giữa các máy. Số điện thoại chỉ dùng để đăng nhập.',
+  'a.ok': 'Đăng nhập thành công', 'a.outok': 'Đã đăng xuất'
+},
+en: {
+  'cat.all': 'All', 'cat.hotel': 'Hotels', 'cat.food': 'Restaurants', 'cat.cafe': 'Cafés', 'cat.fun': 'Attractions', 'cat.beach': 'Beaches', 'cat.rent': 'Rentals', 'cat.util': 'Services',
+  'cat1.all': 'Place', 'cat1.hotel': 'Hotel', 'cat1.food': 'Restaurant', 'cat1.cafe': 'Café', 'cat1.fun': 'Attraction', 'cat1.beach': 'Beach', 'cat1.rent': 'Rental', 'cat1.util': 'Service',
+  'doc.title': 'Discover Phú Quốc – Places, travel and map',
+  'doc.desc': 'Discover top places, restaurants, beaches, travel guides and the digital map of Phú Quốc Special Zone.',
+  'doc.map': 'Service map', 'doc.search': 'Search', 'doc.home': 'Home', 'doc.me': 'Profile', 'doc.news': 'News & articles',
+  'brand': 'DISCOVER PHÚ QUỐC', 'brand.name': 'Discover Phú Quốc',
+  'map.aria': 'Map of Phú Quốc Special Zone', 'search.open': 'Open search', 'search.ph': 'Search hotels, restaurants, beaches…', 'chips.aria': 'Service categories',
+  'locate': 'My location', 'zin': 'Zoom in', 'zout': 'Zoom out', 'grab': 'Drag to expand or collapse',
+  'search.kicker': 'What would you like to discover?', 'search.input': 'Search places, services, areas…', 'search.input.aria': 'Search places', 'search.clear': 'Clear search',
+  'filter.cat': 'Filter by category', 'distance': 'Distance', 'any': 'Anywhere',
+  'nav.home': 'Home', 'nav.map': 'Map', 'nav.search': 'Search', 'nav.me': 'Profile', 'nav.aria': 'Main navigation',
+  'nav.meUser': 'Profile, {p}', 'nav.meIn': 'Profile, sign in',
+  'back': 'Back', 'home': 'Home',
+  'news.kicker': 'NEWS & GUIDES', 'news.h1': 'Island stories', 'news.filter': 'Filter articles',
+  'news.kind.news': 'News', 'news.kind.guide': 'Guide', 'news.kind.itin': 'Itinerary', 'news.all': 'All',
+  'news.nodate': 'Date unknown', 'news.langen': 'English', 'news.langvi': 'Vietnamese', 'news.illus': 'Illustrative photo: {x}',
+  'news.sub': 'Press coverage and travel guides about Phú Quốc. Latest item in the archive: {d}. Photos are illustrative only. Prices, hours and itineraries may have changed, so check the original article.',
+  'news.note': 'Content belongs to the publishers named. This app only links to articles and does not copy them.',
+  'me.kicker': 'PROFILE', 'priv.sum': 'Privacy and data',
+  'priv.1': 'Your phone number is used only to sign in with a one-time code (Google Firebase Authentication). We do not use it for advertising or share it with third parties.',
+  'priv.2': 'Your saved places are stored on this device (localStorage) and are not synced between devices. Clearing browser data removes the list.',
+  'priv.3': 'Your location is requested only when you tap the locate button and is not stored. Places, prices, opening hours and phone numbers in the app are currently unverified sample data.',
+  'priv.4': 'Support or data deletion requests: open an issue on the <a href="https://github.com/lawson-ng/phuquoc-map/issues" target="_blank" rel="noopener">project feedback page</a>.',
+  'lang.t': 'Language', 'lang.switch': 'Change language', 'lang.cur': 'Current language: {n}',
+  'detail.aria': 'Place details',
+  'areaPhoto': 'Area photo', 'areaAlt': ' (area photo)',
+  'from.real': 'from your location', 'from.center': 'from central Dương Đông',
+  'geo.no': 'Your browser does not support geolocation', 'geo.out': 'You are outside Phú Quốc island; distances are measured from your current location', 'geo.deny': 'Location permission not granted, using central Dương Đông',
+  'places': '{n} places', 'nplaces': '{n} places',
+  'more': 'View details', 'sample.phone': '(sample number)', 'sample.hours': '(sample hours)', 'hours.ref': 'Reference hours', 'directions': 'Directions',
+  'near.you': 'Near you', 'near.center': 'Around central Dương Đông', 'near.all': 'All categories',
+  'results': '{n} results', 'results.1': '1 result', 'within': 'Within {x}', 'clearf': 'Clear filters', 'sort': 'Sorted by nearest · {f}',
+  'empty.t': 'No matching places', 'empty.d': 'Try “seafood”, “Sao Beach” or widen the distance.',
+  'recent': 'Recently viewed', 'clearall': 'Clear all', 'del.aria': 'Remove {t} from the list', 'sug.t': 'Ideas to get started', 'cats.t': 'Categories',
+  'call': 'Call', 'contact.s': 'Contact (sample)', 'contact.aria': 'Sample contact number, unverified', 'contact.toast': 'This phone number is unverified sample data, so calling is disabled.',
+  'home.hero1': 'Discover<br>Phú Quốc', 'home.hero.sub': 'Where to go, what to eat and do on the Pearl Island?', 'home.hero.alt': 'Sao Beach, Phú Quốc', 'home.map': 'Explore on the map',
+  'photo.by': 'Photo: {x}', 'qc.hotel': 'Stay', 'qc.food': 'Eat', 'qc.beach': 'Beaches', 'qc.fun': 'Fun',
+  'home.feat': 'Top places', 'seeall': 'See all',
+  'home.areas': 'Pick a corner of the island', 'home.areas.sub': 'Browse places by area',
+  'home.itin': 'Suggested itineraries', 'home.itin.sub': 'Ways to combine places by area; opening hours and travel time are not accounted for',
+  'home.news': 'News & guides', 'home.more': 'Explore more', 'home.more.sub': 'Useful services and other areas', 'home.center': 'Town centre',
+  'foot.1': 'A digital service map of Phú Quốc Special Zone: look up places, get directions and read news about the island.',
+  'foot.2': 'Data sources: map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>; photos from Wikimedia Commons and Flickr under open licenses (credited on each photo); articles belong to the publishers named. Contact details, prices and opening hours are sample data, so please confirm before you go.',
+  'foot.3': 'Privacy: your phone number is used only to sign in and save favourites; location is requested only when you tap the locate button.',
+  'toast.filter': 'Filtering: {x}', 'toast.area': 'Area: {x}',
+  'ar.n': 'North Island', 'ar.d': 'Dương Đông', 'ar.h': 'Hàm Ninh', 'ar.b': 'Long Beach', 'ar.a': 'An Thới',
+  'ar.n.s': 'Theme parks, resorts, beaches', 'ar.d.s': 'Night market, pier, airport', 'ar.h.s': 'Fishing village, seafood', 'ar.b.s': 'Long beach, beachfront resorts', 'ar.a.s': 'South island, port, Sao Beach',
+  'it.1': 'A day in the south', 'it.1.s': 'Beach, cable car, history', 'it.2': 'Dương Đông at sunset', 'it.2.s': 'Evening around the town centre', 'it.3': 'A morning in Hàm Ninh', 'it.3.s': 'Coffee and fishing-village seafood',
+  'need.cafe': 'Cafés', 'need.rent': 'Rentals', 'need.util': 'Services',
+  'sug.1': 'Sao Beach', 'sug.2': 'Seafood', 'sug.3': 'Motorbike rental', 'sug.4': 'Beach resorts', 'sug.5': 'Hòn Thơm cable car', 'sug.6': 'Night market',
+  'sugq.1': 'Sao Beach', 'sugq.2': 'Seafood', 'sugq.3': 'Motorbike', 'sugq.4': 'Resort', 'sugq.5': 'Cable car', 'sugq.6': 'Night market',
+  'd.save': 'Save place', 'd.share': 'Share', 'd.real': 'Real photo', 'd.nph': '{n} photos', 'd.mixed': ' (includes area photos)',
+  'd.fromyou': 'from your location', 'd.fromdd': 'from Dương Đông', 'd.price': 'Reference price', 'd.unv': 'sample · unverified', 'd.demo': 'Sample data · unverified',
+  'd.about': 'About', 'd.reviews': '({n} reviews)', 'd.photos': 'Photos', 'd.photoN': ' – photo {n}', 'd.contact': 'Contact', 'd.addr': 'Address', 'd.zone': ', Phú Quốc Special Zone',
+  'd.phoneUnv': 'Phone · unverified', 'd.hours': 'Opening hours', 'd.sm': '(sample)', 'd.loc': 'Location', 'd.onmap': 'Open on map',
+  'd.note': 'Information is for reference only and is sample data for this MVP. The map position and the Directions button use coordinates that have not been verified on site; please confirm before you go.',
+  'd.dirTitle': 'Approximate coordinates, unverified', 'd.areaNote': 'Photo of the surrounding area (no photo of the place itself yet). ', 'd.credits': 'Photos: ',
+  'share.suffix': ' – Discover Phú Quốc', 'share.copied': 'Share link copied',
+  'fav.login': 'Sign in to save your favourite places', 'fav.rm': 'Removed from saved places', 'fav.add': 'Place saved',
+  'err.phone': 'That phone number looks wrong. Example: 0912 345 678.', 'err.many': 'Too many attempts. Please wait a few minutes and try again.', 'err.code': 'The verification code is incorrect.', 'err.exp': 'The code has expired; request a new one.',
+  'err.quota': 'SMS quota is temporarily used up. Please try again later.', 'err.net': 'No network connection.', 'err.captcha': 'Could not verify your device. Please reload the page.',
+  'err.bill': 'The Firebase project has no billing enabled (Blaze plan).', 'err.op': 'Phone sign-in is not enabled in Firebase.', 'err.dom': 'This domain is not authorised in Firebase.', 'err.gen': 'Something went wrong, please try again.',
+  'err.six': 'Please enter all 6 digits.',
+  'a.resend': 'Resend code ({n} s)', 'a.resend0': 'Resend code',
+  'a.login': 'Sign in', 'a.maint': 'Sign-in is under maintenance. You can still use the map, search and read articles; come back later to save favourite places.',
+  'a.t.phone': 'Save the places you want to visit', 'a.perk1': 'Save favourite places with one tap', 'a.perk2': 'See your list again on this device', 'a.perk3': 'Just a phone number, no password',
+  'a.phone': 'Phone number', 'a.sending': 'Sending…', 'a.get': 'Get verification code', 'a.sms': 'A 6-digit code is sent by SMS. Carrier charges may apply. By continuing you agree that we use your phone number only to sign you in.',
+  'a.t.otp': 'Enter verification code', 'a.sent': 'Code sent to <b>{p}</b>.', 'a.code6': '6-digit code', 'a.checking': 'Checking…', 'a.confirm': 'Confirm', 'a.change': 'Change number',
+  'a.hello': 'Hello', 'a.saved': '{n} saved places', 'a.savedT': 'Saved places', 'a.unsave': 'Unsave {n}', 'a.noneT': 'No saved places yet', 'a.noneD': 'Tap the heart on a place page to save somewhere you want to visit.', 'a.explore': 'Explore places',
+  'a.out': 'Sign out', 'a.keep': 'Saved places are kept on this device and not synced between devices. Your phone number is used only to sign in.',
+  'a.ok': 'Signed in', 'a.outok': 'Signed out'
+}
+};
+
+/* ====== bản dịch dữ liệu địa điểm (tiếng Anh) ====== */
+var EN_NAME = { b1: 'Sao Beach (Bãi Sao)', b2: 'Bãi Dài Beach', b4: 'Ông Lang Beach', b5: 'Khem Beach (Bãi Khem)', f1: 'Ra Khơi Seafood Restaurant', f3: 'Phú Quốc Night Market', f4: 'Hương Biển Clay-pot Rice', f5: 'Hàm Ninh Crab Shack', c2: 'Cầu Tàu Pier Café', c4: 'Hàm Ninh View Café', v4: 'Dinh Cậu Temple', v5: 'Phú Quốc Prison', r1: 'Dương Đông Motorbike Rental', r2: 'An Thới E-vehicle Rental', r3: 'Airport Car Rental', u1: 'Phú Quốc International Airport', u2: 'Phú Quốc General Hospital', u3: 'An Thới Port', u4: 'Dương Đông Gas Station', u5: 'Dương Đông ATM Cluster' };
+var EN_SUB = { 'Resort 5 sao': '5-star resort', 'Resort 4 sao': '4-star resort', 'Hải sản · Nướng': 'Seafood · Grill', 'Ẩm thực đường phố': 'Street food', 'Món Việt · Hải sản': 'Vietnamese · Seafood', 'Ghẹ hấp · Hải sản': 'Steamed crab · Seafood', 'Cà phê view biển': 'Seaview café', 'Cà phê bên vịnh': 'Bayside café', 'Công viên chủ đề': 'Theme park', 'Vườn thú bán hoang dã': 'Semi-wild safari park', 'Cáp treo · Công viên nước': 'Cable car · Water park', 'Di tích · Tham quan': 'Temple · Sightseeing', 'Di tích lịch sử': 'Historic site', 'Bãi biển cát trắng': 'White-sand beach', 'Bãi biển hoang sơ': 'Unspoiled beach', 'Bãi biển dài': 'Long beach', 'Bãi biển yên tĩnh': 'Quiet beach', 'Bãi biển cát mịn': 'Fine-sand beach', 'Xe máy · Xe đạp': 'Motorbikes · Bicycles', 'Xe điện · Xe máy điện': 'E-vehicles · E-scooters', 'Ô tô · Xe máy': 'Cars · Motorbikes', 'Sân bay': 'Airport', 'Bệnh viện · Cấp cứu 24/7': 'Hospital · 24/7 emergency', 'Cảng tàu · Phà': 'Port · Ferry', 'Trạm xăng': 'Gas station', 'ATM · Ngân hàng': 'ATM · Banks' };
+var EN_DESC = {
+  h1: 'Beachfront resort on Long Beach with an infinity pool, spa and several restaurants. About 10 minutes by car from the airport.',
+  h2: 'A resort on quiet Khem Beach in the south of the island, with a private beach and many family facilities.',
+  h3: 'A resort complex on Bãi Dài, close to VinWonders and Vinpearl Safari, well suited to families.',
+  h5: '4-star beachfront resort on Long Beach with a pool, kids’ club and airport transfers.',
+  f1: 'Fresh seafood picked from the tank and cooked to order. Airy space near Dương Đông pier.',
+  f3: 'A lively night market with grilled seafood, herring salad, rolled ice cream and souvenirs.',
+  f4: 'Clay-pot rice, caramelised braised fish and home-style Southern dishes, with seating right by the sea.',
+  f5: 'Hàm Ninh crab steamed fresh in the fishing village, served with salt, pepper and lime the island way.',
+  c2: 'A small café near the pier overlooking the Dương Đông river mouth and fishing boats coming home.',
+  c4: 'A quiet café overlooking Hàm Ninh bay, a good place to rest on a busy road trip.',
+  v1: 'Amusement park with many themed zones, shows and an evening spectacle, suitable for the whole family.',
+  v2: 'A large semi-wild safari park, explored by special bus or on foot.',
+  v3: 'Ride the world’s longest sea-crossing cable car from An Thới to Hòn Thơm island, which has a water park.',
+  v4: 'A temple on a rock overlooking the Dương Đông river mouth, worshipped by local fishermen.',
+  v5: 'A national historic site holding artefacts and reconstructed scenes from the war period.',
+  b1: 'Soft white sand and clear, calm water, with sun-lounger rentals and beachside eateries.',
+  b2: 'A long beach on the north-west of the island, quiet and famous for vivid sunsets.',
+  b3: 'A stretch of sand about 20 km long on the west coast, home to many resorts, bars and restaurants.',
+  b4: 'A small, peaceful beach with shallow water, good for families and anyone who wants to unwind.',
+  b5: 'A cream-soft sand beach in the south of the island with blue, gentle water.',
+  r1: 'Motorbike and bicycle rental by the day, with helmets and an island map. Hotel delivery and pickup.',
+  r2: 'E-scooters and electric sightseeing vehicles, handy for the south of the island and Sao Beach.',
+  r3: 'Car rental counter with driver or self-drive, ready as soon as you land.',
+  u1: 'The island’s air gateway, with flights to many domestic and international cities.',
+  u2: 'The Special Zone’s general hospital, accepting emergencies 24/7.',
+  u3: 'Passenger port for the southern An Thới islands and the Hòn Thơm cable car line.',
+  u4: 'Gas station for motorbikes and cars, opens early, close to the centre.',
+  u5: 'Several ATMs from major banks, near Dương Đông market and eateries.'
+};
+var EN_AREA = { 'Bắc đảo': 'North Island', 'Bãi Trường': 'Long Beach' };
+var EN_HD = { 'Lễ tân': 'Reception', 'Nhận / trả phòng': 'Check-in / check-out', 'Thứ 2 – Thứ 6': 'Mon – Fri', 'Thứ 7 – Chủ nhật': 'Sat – Sun', 'Thứ 2 – Chủ nhật': 'Mon – Sun', 'Ngày lễ': 'Public holidays', 'Dịch vụ ghế dù': 'Sun-lounger service', 'Giao xe tận nơi': 'Vehicle delivery', 'Khẩn cấp': 'Emergency' };
+var EN_HT = { '24/24': '24/7', 'Mở cửa cả ngày': 'Open all day' };
+var EN_ADDR = [['Đường Trần Hưng Đạo', 'Trần Hưng Đạo St'], ['Đường Bạch Đằng', 'Bạch Đằng St'], ['Đường 30/4', '30/4 St'], ['Thị trấn An Thới', 'An Thới Town'], ['Sân bay quốc tế Phú Quốc', 'Phú Quốc International Airport'], ['Làng chài Hàm Ninh', 'Hàm Ninh fishing village'], ['Chợ Dương Đông', 'Dương Đông Market'], ['Đảo Hòn Thơm', 'Hòn Thơm Island']];
+var EN_NEWS = {
+  n1: 'Phú Quốc welcomes 2.1 million foreign visitors in 10 months, beating its 2026 target', n2: 'Phú Quốc receives over 1 million foreign visitors in the first four months of the year', n3: 'Phú Quốc hotel occupancy surpasses Bali and Phuket',
+  n4: 'Vietnam positions Phú Quốc as a world-class destination ahead of APEC 2027', n5: 'Phú Quốc tourism gears up for APEC 2027', n6: 'Phú Quốc tourism booms, drawing visitors from Asia to the West', n7: 'Phú Quốc boosts its international appeal ahead of APEC 2027', n8: 'Target of 8.5 million visitors in 2026 after a year of strong growth',
+  g1: 'Phú Quốc travel guide from A to Z', g2: 'Tips for a 3-day, 2-night Phú Quốc trip: eating and having fun', g3: 'Detailed Phú Quốc itineraries for 2, 3, 4 and 5 days', g4: 'Complete, detailed Phú Quốc travel tips'
+};
+var EN_NSUM = { g1: 'A roundup of sights, food, stays and getting around.', g2: 'Short-trip itinerary ideas for first-time visitors.', g3: 'Itineraries by number of days, pick what fits your schedule.', g4: 'Best time to go, transport, costs and things to note. Article from 2023, so check prices again.' };
+var EN_NTAG = { 'Du lịch': 'Travel', 'Hạ tầng': 'Infrastructure', 'Cẩm nang': 'Guide', 'Lịch trình': 'Itinerary' };
+
+var lang = 'vi';
+try { var sv = localStorage.getItem('pq_lang'); if (sv && D[sv]) lang = sv; else if (!/^vi/i.test(navigator.language || 'vi')) lang = 'en'; } catch (e) { if (!/^vi/i.test(navigator.language || 'vi')) lang = 'en'; }
+function t(k, v) {
+  var s = (D[lang] && D[lang][k]); if (s == null) s = D.en[k]; if (s == null) s = D.vi[k]; if (s == null) return k;
+  if (v) for (var x in v) s = s.split('{' + x + '}').join(v[x]);
+  return s;
+}
+function money(s) { return String(s).replace(/(\d{1,3}(?:\.\d{3})+)\s?đ/g, function (m, n) { return n.replace(/\./g, ',') + ' VND'; }).replace(/(\d{1,3}(?:\.\d{3})+)/g, function (n) { return n.replace(/\./g, ','); }); }
+function price(s) {
+  if (lang !== 'en' || !s) return s;
+  var m = s;
+  m = m.replace(/^Miễn phí$/, 'Free').replace(/^Từ (.+)\/đêm$/, 'From $1/night').replace(/^Từ (.+)\/ngày$/, 'From $1/day').replace(/^Ô tô từ (.+)\/ngày$/, 'Car from $1/day').replace(/^Vé từ (.+)$/, 'Tickets from $1').replace(/^Vé (.+)$/, 'Ticket $1').replace(/\/người$/, '/person');
+  return money(m);
+}
+function addr(s) { if (lang !== 'en') return s; EN_ADDR.forEach(function (r) { s = s.replace(r[0], r[1]); }); return s; }
+function area(a) { return lang === 'en' ? (EN_AREA[a] || a) : a; }
+function localize(p) {
+  if (!p._vi) p._vi = { name: p.name, sub: p.sub, desc: p.desc, addr: p.addr, price: p.price, hours: p.hours };
+  var o = p._vi;
+  if (lang === 'en') {
+    p.name = EN_NAME[p.id] || o.name; p.sub = EN_SUB[o.sub] || o.sub; p.desc = EN_DESC[p.id] || o.desc; p.addr = addr(o.addr); p.price = price(o.price);
+    p.hours = o.hours.map(function (h) { return { d: EN_HD[h.d] || h.d, t: EN_HT[h.t] || h.t }; });
+  } else { p.name = o.name; p.sub = o.sub; p.desc = o.desc; p.addr = o.addr; p.price = o.price; p.hours = o.hours; }
+}
+function localizeNews(n) {
+  if (!n._vi) n._vi = { title: n.title, sum: n.sum };
+  n.title = lang === 'en' && EN_NEWS[n.id] ? EN_NEWS[n.id] : n._vi.title;
+  n.sum = lang === 'en' && EN_NSUM[n.id] ? EN_NSUM[n.id] : n._vi.sum;
+}
+function fmtNum(n) { return Number(n).toLocaleString((LANGS.filter(function (l) { return l.id === lang; })[0] || LANGS[0]).loc); }
+function fmtDate(d) {
+  if (!d) return '';
+  if (lang === 'en') { var x = d.split('-'); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+x[1] - 1] + ' ' + +x[2] + ', ' + x[0]; }
+  return d.split('-').reverse().join('/');
+}
+window.I18N = {
+  LANGS: LANGS, get lang() { return lang; }, t: t, localize: localize, localizeNews: localizeNews, area: area, fmtNum: fmtNum, fmtDate: fmtDate,
+  tag: function (g) { return lang === 'en' ? (EN_NTAG[g] || g) : g; },
+  set: function (l) { if (!D[l]) return; lang = l; try { localStorage.setItem('pq_lang', l); } catch (e) {} document.documentElement.lang = l; },
+  decimal: function (s) { return lang === 'en' ? s : s.replace('.', ','); }
+};
+document.documentElement.lang = lang;
+})();

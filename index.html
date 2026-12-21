@@ -19,26 +19,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <div id="app">
 
   <!-- MÀN 01 · BẢN ĐỒ -->
   <section id="v-map" class="view">
-    <div id="map" aria-label="Bản đồ Đặc khu Phú Quốc"></div>
+    <div id="map" data-ta="map.aria" aria-label="Bản đồ Đặc khu Phú Quốc"></div>
     <div class="top">
-      <div class="brand"><span class="logo" id="logo"></span><b>KHÁM PHÁ PHÚ QUỐC</b></div>
-      <button class="searchbar" id="goSearch" aria-label="Mở tìm kiếm"><span data-i="search" data-s="20"></span><span class="ph">Tìm khách sạn, nhà hàng, bãi biển…</span></button>
-      <div class="chips nb" id="chips" role="group" aria-label="Danh mục dịch vụ"></div>
+      <div class="brand"><span class="logo" id="logo"></span><b data-t="brand">KHÁM PHÁ PHÚ QUỐC</b></div>
+      <button class="searchbar" id="goSearch" data-ta="search.open" aria-label="Mở tìm kiếm"><span data-i="search" data-s="20"></span><span class="ph" data-t="search.ph">Tìm khách sạn, nhà hàng, bãi biển…</span></button>
+      <div class="chips nb" id="chips" role="group" data-ta="chips.aria" aria-label="Danh mục dịch vụ"></div>
     </div>
     <div class="ctrls">
-      <button class="fab" id="locate" aria-label="Vị trí của tôi"><span data-i="locate" data-s="22"></span></button>
-      <div class="zoom"><button id="zin" aria-label="Phóng to"><span data-i="plus" data-s="20"></span></button><button id="zout" aria-label="Thu nhỏ"><span data-i="minus" data-s="20"></span></button></div>
+      <button class="fab" id="locate" data-ta="locate" aria-label="Vị trí của tôi"><span data-i="locate" data-s="22"></span></button>
+      <div class="zoom"><button id="zin" data-ta="zin" aria-label="Phóng to"><span data-i="plus" data-s="20"></span></button><button id="zout" data-ta="zout" aria-label="Thu nhỏ"><span data-i="minus" data-s="20"></span></button></div>
     </div>
     <div id="near" class="near"></div>
     <div id="sheet" class="sheet" aria-live="polite">
-      <div id="grab" class="grab" role="separator" aria-label="Kéo để mở rộng hoặc thu gọn"><i></i></div>
+      <div id="grab" class="grab" role="separator" data-ta="grab" aria-label="Kéo để mở rộng hoặc thu gọn"><i></i></div>
       <div id="sheetBody" class="sheetbody"></div>
     </div>
   </section>
@@ -46,13 +46,13 @@
   <!-- MÀN 02 · TÌM KIẾM -->
   <section id="v-search" class="view page" hidden>
     <header class="shead">
-      <div class="kicker">Bạn muốn khám phá điều gì?</div>
+      <div class="kicker" data-t="search.kicker">Bạn muốn khám phá điều gì?</div>
       <label class="sinput"><span data-i="search" data-s="20"></span>
-        <input id="q" type="search" placeholder="Tìm địa điểm, dịch vụ, khu vực…" autocomplete="off" aria-label="Tìm kiếm địa điểm">
-        <button id="qclear" class="qclear" aria-label="Xoá từ khoá" hidden><span data-i="close" data-s="18"></span></button>
+        <input id="q" type="search" placeholder="Tìm địa điểm, dịch vụ, khu vực…" data-tph="search.input" autocomplete="off" data-ta="search.input.aria" aria-label="Tìm kiếm địa điểm">
+        <button id="qclear" class="qclear" data-ta="search.clear" aria-label="Xoá từ khoá" hidden><span data-i="close" data-s="18"></span></button>
       </label>
-      <div class="chips2 nb" id="schips" role="group" aria-label="Lọc theo danh mục"></div>
-      <div class="chips2 nb"><span class="lbl">Khoảng cách</span><span id="sdist" class="row"></span></div>
+      <div class="chips2 nb" id="schips" role="group" data-ta="filter.cat" aria-label="Lọc theo danh mục"></div>
+      <div class="chips2 nb"><span class="lbl" data-t="distance">Khoảng cách</span><span id="sdist" class="row"></span></div>
     </header>
     <div class="sbody nb" id="sbody"></div>
   </section>
@@ -62,38 +62,37 @@
 
   <!-- TIN TỨC & BÀI VIẾT -->
   <section id="v-news" class="view page nb" hidden>
-    <div class="ehead"><button class="nback" id="newsBack" aria-label="Quay lại"><span data-i="back" data-s="20"></span> Trang chủ</button><div class="kicker">TIN TỨC &amp; CẨM NANG</div><h1>Chuyện trên đảo</h1><p class="nsub" id="nsub"></p></div>
-    <div class="chips2 nb" id="ntabs" role="group" aria-label="Lọc bài viết"></div>
+    <div class="ehead"><button class="nback" id="newsBack" data-ta="back" aria-label="Quay lại"><span data-i="back" data-s="20"></span> <span data-t="home">Trang chủ</span></button><div class="kicker" data-t="news.kicker">TIN TỨC &amp; CẨM NANG</div><h1 data-t="news.h1">Chuyện trên đảo</h1><p class="nsub" id="nsub"></p></div>
+    <div class="chips2 nb" id="ntabs" role="group" data-ta="news.filter" aria-label="Lọc bài viết"></div>
     <div id="nbody" class="nlist"></div>
   </section>
 
-  <nav id="nav" aria-label="Điều hướng chính">
-    <button data-tab="home"><span class="ni" data-i="home" data-s="22"></span>Trang chủ</button>
-    <button data-tab="map"><span class="ni" data-i="map" data-s="22"></span>Bản đồ</button>
-    <button data-tab="search"><span class="ni" data-i="search" data-s="22"></span>Tìm kiếm</button>
-    <button id="acct" data-tab="me"><span class="ni" data-i="user" data-s="22"></span><span id="acctl">Cá nhân</span></button>
+  <nav id="nav" data-ta="nav.aria" aria-label="Điều hướng chính">
+    <button data-tab="home"><span class="ni" data-i="home" data-s="22"></span><span data-t="nav.home">Trang chủ</span></button>
+    <button data-tab="map"><span class="ni" data-i="map" data-s="22"></span><span data-t="nav.map">Bản đồ</span></button>
+    <button data-tab="search"><span class="ni" data-i="search" data-s="22"></span><span data-t="nav.search">Tìm kiếm</span></button>
+    <button id="acct" data-tab="me"><span class="ni" data-i="user" data-s="22"></span><span id="acctl" data-t="nav.me">Cá nhân</span></button>
   </nav>
 
   <!-- MÀN 03 · CHI TIẾT -->
-  <section id="detail" class="detail" hidden aria-label="Chi tiết địa điểm"></section>
+  <section id="detail" class="detail" hidden data-ta="detail.aria" aria-label="Chi tiết địa điểm"></section>
   <section id="v-me" class="view page nb" hidden>
-    <div class="mehead"><div class="kicker">CÁ NHÂN</div><h1 id="amt"></h1></div>
+    <div class="mehead"><div class="kicker" data-t="me.kicker">CÁ NHÂN</div><h1 id="amt"></h1></div>
     <div id="amb" class="mebody"></div>
-    <div class="mebody"><details class="priv"><summary>Quyền riêng tư và dữ liệu</summary>
-      <p>Số điện thoại chỉ dùng để đăng nhập qua mã OTP (dịch vụ Firebase Authentication của Google). Chúng tôi không dùng số này để quảng cáo hay chia sẻ cho bên thứ ba.</p>
-      <p>Danh sách địa điểm yêu thích lưu ngay trên thiết bị của bạn (localStorage) và không đồng bộ giữa các máy. Xoá dữ liệu trình duyệt sẽ xoá danh sách này.</p>
-      <p>Vị trí của bạn chỉ được hỏi khi bấm nút định vị và không được lưu lại. Địa điểm, giá, giờ mở cửa và số điện thoại trong ứng dụng hiện là dữ liệu mẫu chưa xác minh.</p>
-      <p>Hỗ trợ hoặc yêu cầu xoá dữ liệu: gửi vấn đề tại <a href="https://github.com/lawson-ng/phuquoc-map/issues" target="_blank" rel="noopener">trang góp ý của dự án</a>.</p>
+    <div class="mebody"><div class="langsec"><div class="dh" data-t="lang.t">Ngôn ngữ</div><div class="langseg" id="langseg" role="group" data-ta="lang.switch" aria-label="Đổi ngôn ngữ"></div></div>
+    <details class="priv"><summary data-t="priv.sum">Quyền riêng tư và dữ liệu</summary>
+      <p data-th="priv.1"></p><p data-th="priv.2"></p><p data-th="priv.3"></p><p data-th="priv.4"></p>
     </details></div>
   </section>
   <div id="recaptcha-container"></div>
   <div id="toast" role="status" hidden></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=24"></script>
-<script src="news.js?v=24"></script>
-<script src="firebase-config.js?v=24"></script>
-<script type="module" src="auth.js?v=24"></script>
-<script src="app.js?v=24"></script>
+<script src="i18n.js?v=25"></script>
+<script src="data.js?v=25"></script>
+<script src="news.js?v=25"></script>
+<script src="firebase-config.js?v=25"></script>
+<script type="module" src="auth.js?v=25"></script>
+<script src="app.js?v=25"></script>
 </body>
 </html>

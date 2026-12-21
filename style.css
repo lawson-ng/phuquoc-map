@@ -469,3 +469,14 @@ button.demo-call{opacity:.85}
 .fvx{flex:none;width:44px;height:44px;border-radius:22px;color:var(--mut);display:flex;align-items:center;justify-content:center}
 .mecard.emp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:var(--mut);font-size:13px}
 .mecard.emp svg{color:var(--acc)}.mecard.emp b{color:var(--ink);font-size:15px}
+
+/* v25 · đa ngôn ngữ */
+.langbtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:17px;background:var(--shell);color:var(--pd);font:700 12px/1 'Be Vietnam Pro',system-ui,sans-serif;letter-spacing:.6px;cursor:pointer}
+.langbtn span{opacity:.45}.langbtn span.on{opacity:1;color:var(--p)}
+.langbtn span+span::before{content:"";}
+.langbtn:focus-visible,.langseg button:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.langsec{padding:18px 16px 4px}
+.langsec .dh{margin:0 0 10px}
+.langseg{display:flex;gap:8px;flex-wrap:wrap}
+.langseg button{flex:1;min-width:110px;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--shell);color:var(--ink);font:600 14px/1 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
+.langseg button.on{background:var(--sea);border-color:var(--p);color:var(--pd)}
