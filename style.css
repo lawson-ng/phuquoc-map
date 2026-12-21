@@ -484,3 +484,15 @@ button.demo-call{opacity:.85}
 .langbtn{position:relative}
 .langbtn select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--pd);font:700 12px/1 'Be Vietnam Pro',system-ui,sans-serif;letter-spacing:.6px;padding:0 2px;cursor:pointer;outline:none}
 .langbtn:focus-within{outline:2px solid var(--p);outline-offset:2px}
+
+/* v27 · font Cyrillic / Hangul: Be Vietnam Pro + Fraunces không có glyph, thêm Noto theo từng glyph (unicode-range nên chỉ tải khi cần) */
+html:lang(ru),html:lang(ru) body,html:lang(ru) button,html:lang(ru) input,html:lang(ru) select{font-family:'Be Vietnam Pro','Noto Sans',system-ui,sans-serif}
+html:lang(ko),html:lang(ko) body,html:lang(ko) button,html:lang(ko) input,html:lang(ko) select{font-family:'Be Vietnam Pro','Noto Sans KR','Noto Sans',system-ui,sans-serif}
+html:lang(ru){--serif:'Fraunces','Noto Serif',Georgia,serif}
+html:lang(ko){--serif:'Fraunces','Noto Serif KR','Noto Serif',Georgia,serif}
+html:lang(ru) body,html:lang(ko) body{overflow-wrap:break-word}
+html:lang(ko) body{word-break:keep-all;line-height:1.55}
+html:lang(ru) h1,html:lang(ru) h2,html:lang(ru) h3{hyphens:auto}
+html:lang(ko) h1,html:lang(ko) h2{letter-spacing:-.02em}
+.facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}
+.fact{min-width:0;overflow-wrap:anywhere}

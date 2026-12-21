@@ -11,7 +11,7 @@ var CM = {}; CATS.forEach(function (c) { CM[c.id] = c; });
 /* áp ngôn ngữ cho dữ liệu: nhãn danh mục + nội dung địa điểm + tin */
 function relocalize() {
   CATS.forEach(function (c) { c.label = tr('cat.' + c.id); c.one = tr('cat1.' + c.id); });
-  P.forEach(function (p) { I.localize(p); p.catLabel = CM[p.cat].one; p.areaL = I.area(p.area); p.hay = norm(p._vi.name + ' ' + p._vi.sub + ' ' + p._vi.addr + ' ' + p.name + ' ' + p.sub + ' ' + p.addr + ' ' + p.area + ' ' + p.areaL + ' ' + CM[p.cat].label + ' ' + tr('cat.' + p.cat)); });
+  P.forEach(function (p) { I.localize(p); p.catLabel = CM[p.cat].one; p.areaL = I.area(p.area); p.hay = norm(p._vi.name + ' ' + p._vi.sub + ' ' + p._vi.addr + ' ' + p._vi.desc + ' ' + p.desc + ' ' + p.name + ' ' + p.sub + ' ' + p.addr + ' ' + p.area + ' ' + p.areaL + ' ' + CM[p.cat].label + ' ' + tr('cat.' + p.cat)); });
   (window.NEWS || []).forEach(I.localizeNews);
 }
 relocalize();
@@ -508,7 +508,7 @@ document.addEventListener('click', function (e) { var b = e.target.closest('[dat
 
 function route() {
   var h = location.hash.replace(/^#\/?/, ''), m = h.match(/^place\/(\w+)/);
-  if (m && BY[m[1]]) { renderDetail(m[1]); st.detail = m[1]; return; }
+  if (m && BY[m[1]]) { renderDetail(m[1]); st.detail = m[1]; document.title = BY[m[1]].name + ' – ' + tr('brand.name'); return; }
   st.detail = null; $('detail').hidden = true;
   if (st.tab === 'home') st.homeY = $('v-home').scrollTop;
   st.tab = h === 'search' || h === 'news' || h === 'map' || h === 'me' ? h : 'home';
@@ -532,6 +532,7 @@ function applyStatic() {
   document.querySelectorAll('[data-th]').forEach(function (el) { el.innerHTML = tr(el.dataset.th); });
   document.querySelectorAll('[data-tph]').forEach(function (el) { el.placeholder = tr(el.dataset.tph); });
   document.querySelectorAll('[data-ta]').forEach(function (el) { el.setAttribute('aria-label', tr(el.dataset.ta)); });
+  if (!st.detail) document.title = tr('doc.title');
   var md = document.querySelector('meta[name=description]'); if (md) md.content = tr('doc.desc');
   [['og:title', 'doc.title'], ['og:description', 'doc.desc']].forEach(function (x) { var m = document.querySelector('meta[property="' + x[0] + '"]'); if (m) m.content = tr(x[1]); });
   langSeg();
