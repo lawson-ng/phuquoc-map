@@ -21,28 +21,14 @@
       (place ? '<button class="cplace" data-open="' + place.id + '">' + Q.ico('pin', 20) + esc(place.name) + '</button>' : '') +
       '<footer><button data-c="like" aria-pressed="' + liked + '" aria-label="' + esc(Q.tr('c.like')) + '" class="' + (liked ? 'on' : '') + '">' + Q.ico('like', 26) + '<span>' + p.likedBy.length + '</span></button><button data-c="share">' + Q.ico('share', 26) + '<span>' + esc(Q.tr('share.title')) + '</span></button></footer></article>';
   }
-  /* bài mẫu của ban quản trị: tĩnh, ghi rõ nguồn, chỉ có chia sẻ */
-  function seedCard(s) {
-    var esc = Q.esc, place = Q.byId[s[2]], ph = place && place.photos && place.photos[0], text = s[3][window.I18N.lang] || s[3].en;
-    return '<article class="cpost seed' + (s[0] === focusId ? ' focus' : '') + '" data-id="' + s[0] + '"><header><span class="cav" aria-hidden="true">' + Q.ico('wave', 28) + '</span><span class="cwho"><b>' + esc(Q.tr('brand.name')) + '</b><small>' + esc(Q.tr('c.team')) + ' · ' + esc(Q.tr('c.' + s[1])) + '</small></span></header>' +
-      '<p>' + esc(text) + '</p>' + (ph ? '<img class="cpic" src="' + esc(ph.t) + '" alt="' + esc(place.name) + '" loading="lazy"><small class="ccr">' + esc(Q.tr('photo.by', { x: ph.by })) + ' · ' + esc(ph.lic) + '</small>' : '') +
-      (place ? '<button class="cplace" data-open="' + place.id + '">' + Q.ico('pin', 20) + esc(place.name) + '</button>' : '') +
-      '<footer><button data-c="share" data-seed="' + s[0] + '">' + Q.ico('share', 26) + '<span>' + esc(Q.tr('share.title')) + '</span></button></footer></article>';
-  }
-  function seeds() {
-    return (window.COMMUNITY_SEED || []).slice().sort(function (a, b) { return (b[0] === focusId) - (a[0] === focusId); });
-  }
   function render() {
     var el = $('cfeed'), h = '', hide = hidden(), list = posts.filter(function (p) { return hide.indexOf(p.uid) < 0; });
     if (!user()) h += '<div class="cnote"><span>' + Q.tr('c.login') + '</span><button data-c="login">' + Q.tr('a.google') + '</button></div>';
-    var sd = seeds(), pinned = sd.length && sd[0][0] === focusId ? sd.shift() : null;
-    if (pinned) h += seedCard(pinned);
     h += list.map(card).join('');
     if (state === 'load') h += '<p class="cmsg">' + Q.tr('c.loading') + '</p>';
     else if (state === 'off') h += '<div class="cmsg">' + Q.ico('chat', 64) + '<p>' + Q.tr('c.off') + '</p></div>';
-    else if (!list.length && !sd.length) h += '<div class="cmsg">' + Q.ico('chat', 64) + '<p>' + Q.tr('c.empty') + '</p></div>';
+    else if (!list.length) h += '<div class="cmsg">' + Q.ico('chat', 64) + '<p>' + Q.tr('c.empty') + '</p></div>';
     if (more && state === 'ok') h += '<button class="cmore" data-c="more">' + Q.tr('c.more') + '</button>';
-    else if (state !== 'load') h += sd.map(seedCard).join('');
     el.innerHTML = h;
     $('cnew').hidden = state === 'off';
   }
@@ -137,7 +123,6 @@
     var k = b.dataset.c, art = b.closest('[data-id]'), p = art && posts.filter(function (x) { return x.id === art.dataset.id; })[0];
     if (k === 'login') return Q.signIn();
     if (k === 'more') return load(true);
-    if (b.dataset.seed) { var s = seeds().filter(function (x) { return x[0] === b.dataset.seed; })[0]; return Q.openShare(s[0], (s[3][window.I18N.lang] || s[3].en).slice(0, 80), 'post'); }
     if (!p) return;
     if (k === 'like') return like(p, b);
     if (k === 'share') return Q.openShare(p.id, p.text.slice(0, 80), 'post');

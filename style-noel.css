@@ -717,8 +717,8 @@ img.i3d{display:inline-block;flex:none;object-fit:contain;vertical-align:middle}
 @media (max-width:360px){#nav button{font-size:9.5px;letter-spacing:-.04em}}
 #v-search .sbody{padding-top:0}
 #v-search .shead{padding-bottom:2px}
-.cpost.seed .cav{background:#fff;border:1px solid #EFE8E0}
-.ccr{display:block;margin-top:4px;font-size:10px;color:var(--mut)}
+#sMoreRes{display:block;margin:14px auto 0}
+.info .row a{color:var(--p);word-break:break-all}
 
 /* Noel: bảng màu dịu (đỏ dâu nhạt + xanh thông + kem) */
 :root{--ink:#303B40}

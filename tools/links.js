@@ -21,6 +21,6 @@ function page(id, title, desc, photo, hash) {
   fs.mkdirSync(path.join(root, 's', id), { recursive: true });
   fs.writeFileSync(path.join(root, 's', id, 'index.html'), html);
 }
-P.forEach(p => page(p.id, p.name, p.desc, p.photos && p.photos[0], 'place/' + p.id));
+P.filter(p => p.cur).forEach(p => page(p.id, p.name, p.desc, p.photos && p.photos[0], 'place/' + p.id));
 window.NEWS.forEach(n => { const p = BY[n.img]; page(n.id, n.title, n.sum || 'Bài viết từ ' + n.src, p && p.photos && p.photos[0], 'news/' + n.id); });
 console.log(P.length + window.NEWS.length, 'link');

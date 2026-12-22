@@ -55,11 +55,7 @@ function svgIco(n, s, extra) {
 function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function $(id) { return document.getElementById(id); }
 function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
-/* rating/reviews hiện là dữ liệu mẫu: chỉ hiển thị khi p.ratingVerified === true */
-function hasRate(p) { return !!(p.rating && p.ratingVerified === true); }
 function areaTag(p) { return p.photos && p.photos[0] && p.photos[0].area ? tr('areaPhoto') : ''; }
-function fmtR(r) { return I.decimal(r.toFixed(1)); }
-function star(s) { return svgIco('star', s, '#F59E0B').replace('stroke="currentColor"', 'stroke="#F59E0B"'); }
 
 /* ảnh minh hoạ theo danh mục (thay bằng p.photo khi có ảnh thật) */
 var PAL = {
@@ -108,14 +104,16 @@ var markers = {}, layer = L.layerGroup().addTo(map), meMarker = null;
 
 function pinIcon(p, sel) {
   var c = CM[p.cat];
-  return L.divIcon({ className: 'pinwrap', iconSize: [0, 0], html: '<div class="pin c-' + p.cat + (sel ? ' sel' : '') + (hasRate(p) ? '' : ' nr') + '">' + ico(c.ic, sel ? 16 : 15) + (hasRate(p) ? '<b>' + fmtR(p.rating) + '</b>' : '') + '</div>' });
+  return L.divIcon({ className: 'pinwrap', iconSize: [0, 0], html: '<div class="pin c-' + p.cat + (sel ? ' sel' : '') + ' nr">' + ico(c.ic, sel ? 16 : 15) + '</div>' });
 }
 /* gom cụm đơn giản theo khoảng cách màn hình */
 function drawMarkers() {
   layer.clearLayers(); markers = {};
   var z = map.getZoom(), pts = [], cl = [];
+  var vb = map.getBounds().pad(.25);
   P.forEach(function (p) {
     if (st.cat !== 'all' && p.cat !== st.cat) return;
+    if (p.id !== st.sel && !vb.contains([p.lat, p.lon])) return;
     var q = map.project([p.lat, p.lon], z);
     var c = null;
     if (p.id !== st.sel && z < 16) for (var i = 0; i < cl.length; i++) if (Math.hypot(cl[i].x - q.x, cl[i].y - q.y) < 40) { c = cl[i]; break; }
@@ -133,7 +131,7 @@ function drawMarkers() {
     }
   });
 }
-map.on('zoomend', drawMarkers);
+map.on('moveend', drawMarkers);
 map.on('click', function () { if (st.sheet !== 'hidden') closeSheet(); });
 $('zin').onclick = function () { map.zoomIn(); };
 $('zout').onclick = function () { map.zoomOut(); };
@@ -188,9 +186,9 @@ function renderSheet() {
   $('sheetBody').innerHTML =
     '<div class="scard">' + im(p) + '<div class="tx"><span class="tag">' + p.catLabel + '</span>' +
     '<h3 class="ell">' + esc(p.name) + '</h3><div class="sub ell">' + esc(p.addr) + '</div>' +
-    '<div class="rate">' + (hasRate(p) ? star(14) + '<b>' + fmtR(p.rating) + '</b><span class="sub">(' + I.fmtNum(p.reviews) + ')</span><span class="sub">·</span>' : '') + '<span class="sub">' + kmTxt(km(p)) + ' ' + fromTxt() + '</span></div></div></div>' +
+    '<div class="rate"><span class="sub">' + kmTxt(km(p)) + ' ' + fromTxt() + '</span></div></div></div>' +
     '<button class="btn" id="sMore">' + tr('more') + ' ' + ico('next', 18) + '</button>' +
-    '<div style="margin-top:12px"><div class="irow">' + ico('phone', 18) + '<span style="color:var(--p)">' + esc(p.phone) + ' <em class="mau">' + tr('sample.phone') + '</em></span></div><div class="irow">' + ico('clock', 18) + tr('hours.ref') + ' · ' + esc(p.hours[0].t) + ' <em class="mau">' + tr('sample.hours') + '</em></div></div>' +
+        '<div style="margin-top:12px">' + (p.phone ? '<div class="irow">' + ico('phone', 18) + '<span>' + esc(p.phone) + '</span></div>' : '') + (p.hours ? '<div class="irow">' + ico('clock', 18) + '<span>' + esc(p.hours) + '</span></div>' : '') + '</div>' +
     '<div class="acts">' + callBtn(p, 'abtn', 18) + '<a class="abtn" target="_blank" rel="noopener" href="' + dirUrl(p) + '">' + ico('nav', 18) + tr('directions') + '</a></div>';
   $('sMore').onclick = function () { openPlace(p.id); };
 }
@@ -232,10 +230,10 @@ $('near').onclick = function (e) { var b = e.target.closest('[data-id]'); if (b)
 function card(p) { return { p: p, d: km(p) }; }
 function resultHTML(x) {
   var p = x.p;
-  return '<button class="rc" data-open="' + p.id + '">' + im(p) + '<div class="tx"><b class="ell">' + esc(p.name) + '</b><span class="sub ell">' + p.catLabel + ' · ' + esc(p.sub) + '</span><span class="sub ell">' + esc(p.addr) + '</span>' + (areaTag(p) ? '<span class="atag">' + areaTag(p) + '</span>' : '') +
-    '<span class="rate">' + (hasRate(p) ? star(13) + '<b>' + fmtR(p.rating) + '</b><span class="sub">·</span>' : '') + '<span class="dist">' + kmTxt(x.d) + '</span></span></div></button>';
+  return '<button class="rc" data-open="' + p.id + '">' + im(p) + '<div class="tx"><b class="ell">' + esc(p.name) + '</b><span class="sub ell">' + p.catLabel + (p.sub && p.sub !== p.catLabel ? ' · ' + esc(p.sub) : '') + '</span><span class="sub ell">' + esc(p.addr) + '</span>' + (areaTag(p) ? '<span class="atag">' + areaTag(p) + '</span>' : '') +
+    '<span class="rate"><span class="dist">' + kmTxt(x.d) + '</span></span></div></button>';
 }
-var SUGID = ['b1', 'f5', 'r1', 'h1', 'v3', 'f3'];
+var SUGID = ['b1', 'f3', 'b3', 'h1', 'v3', 'v4'];
 function filterSummary(l) {
   var parts = [];
   if (st.q.trim()) parts.push('“' + esc(st.q.trim()) + '”');
@@ -243,6 +241,8 @@ function filterSummary(l) {
   if (st.dist > 0) parts.push(tr('within', { x: ['', '1 km', '3 km', '5 km', '10 km'][st.dist] }));
   return '<div class="fsum"><span><b>' + tr(l === 1 ? 'results.1' : 'results', { n: l }) + '</b> · ' + parts.join(' · ') + '</span><button id="sReset">' + tr('clearf') + '</button></div>';
 }
+/* đổi từ khoá hoặc danh mục thì quay về đợt đầu */
+function shown() { var k = st.q + '|' + st.cat; if (k !== st.lk) { st.lk = k; st.limit = 40; } return st.limit; }
 function renderSearch() {
   var nq = norm(st.q.trim()), dl = [0, 1, 3, 5, 10][st.dist];
   var show = !!nq || st.cat !== 'all' || st.dist > 0, b = $('sbody');
@@ -250,7 +250,7 @@ function renderSearch() {
   if (show) {
     var l = P.filter(function (p) { return (st.cat === 'all' || p.cat === st.cat) && (!nq || p.hay.indexOf(nq) >= 0); }).map(card).filter(function (x) { return !dl || x.d <= dl; }).sort(function (a, b) { return a.d - b.d; });
     b.innerHTML = filterSummary(l.length) + '<div class="rh"><span>' + tr('sort', { f: fromTxt() }) + '</span></div>' +
-      (l.length ? '<div class="res">' + l.map(resultHTML).join('') + '</div>' : '<div class="empty">' + ico('search', 30) + '<b>' + tr('empty.t') + '</b>' + tr('empty.d') + '<br><button class="btn2" id="sReset2">' + tr('clearf') + '</button></div>');
+      (l.length ? '<div class="res">' + l.slice(0, shown(l.length)).map(resultHTML).join('') + '</div>' + (l.length > st.limit ? '<button class="btn2" id="sMoreRes">' + tr('more.res') + '</button>' : '') : '<div class="empty">' + ico('search', 30) + '<b>' + tr('empty.t') + '</b>' + tr('empty.d') + '<br><button class="btn2" id="sReset2">' + tr('clearf') + '</button></div>');
   } else {
     var rec = getRec();
     b.innerHTML = (rec.length ? '<div class="sec"><b>' + tr('recent') + '</b><button id="recClear">' + tr('clearall') + '</button></div><div class="rec">' + rec.map(function (t, i) {
@@ -270,6 +270,7 @@ $('sbody').onclick = function (e) {
   if ((t = e.target.closest('[data-q]'))) { st.q = t.dataset.q; $('q').value = st.q; return renderSearch(); }
   if ((t = e.target.closest('[data-pcat]'))) return setCat(t.dataset.pcat);
   if (e.target.closest('#recClear')) { setRec([]); renderSearch(); }
+  if (e.target.closest('#sMoreRes')) { st.limit += 40; return renderSearch(); }
   if (e.target.closest('#sReset') || e.target.closest('#sReset2')) resetSearch();
 };
 
@@ -278,10 +279,8 @@ var NEWS = window.NEWS || [];
 function fmtD(d) { return I.fmtDate(d); }
 function toTop(el) { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { el.scrollTop = 0; return; } var y0 = el.scrollTop, t0 = performance.now(); (function f(t) { var k = Math.min(1, (t - t0) / 280); el.scrollTop = y0 * (1 - k * (2 - k)); if (k < 1) requestAnimationFrame(f); })(t0); }
 function callBtn(p, cls, sz) {
-  if (p.verified === true) return '<a class="' + cls + '" href="tel:' + p.phone.replace(/\s/g, '') + '">' + ico('phone', sz) + tr('call') + '</a>';
-  return '<button class="' + cls + ' demo-call" data-demo-call="1" aria-label="' + esc(tr('contact.aria')) + '">' + ico('phone', sz) + tr('contact.s') + '</button>';
+  return p.phone ? '<a class="' + cls + '" href="tel:' + p.phone.replace(/[^+0-9]/g, '') + '">' + ico('phone', sz) + tr('call') + '</a>' : '';
 }
-document.addEventListener('click', function (e) { if (e.target.closest('[data-demo-call]')) toast(tr('contact.toast')); });
 function kind(n) { if (n.type === 'news') return 'news'; return n.tag === 'Lịch trình' ? 'itin' : 'guide'; }
 function kindL(n) { return tr('news.kind.' + kind(n)); }
 function langL(n) { return n.lang === 'en' ? tr('news.langen') : tr('news.langvi'); }
@@ -317,8 +316,8 @@ $('ntabs').onclick = function (e) { var t = e.target.closest('[data-nt]'); if (t
 $('newsBack').onclick = function () { go('home'); };
 
 /* ================= trang chủ ================= */
-var AREAS = [['Bắc đảo', 'v1', 'n'], ['Dương Đông', 'f3', 'd'], ['Hàm Ninh', 'f5', 'h'], ['Bãi Trường', 'b3', 'b'], ['An Thới', 'b1', 'a']];
-var ITIN = [['it.1', ['b1', 'v3', 'v5']], ['it.2', ['c2', 'v4', 'f3']], ['it.3', ['c4', 'f5']]];
+var AREAS = [['Bắc đảo', 'v1', 'n'], ['Dương Đông', 'f3', 'd'], ['Hàm Ninh', 'on3482735047', 'h'], ['Bãi Trường', 'b3', 'b'], ['An Thới', 'b1', 'a']];
+var ITIN = [['it.1', ['b1', 'v3', 'v5']], ['it.2', ['v4', 'f3']], ['it.3', ['on3482735047', 'on6358477319']]];
 var HOME = { places: ['b1', 'v1', 'v3'], news: 'n1', guides: ['g1', 'g3'] };
 function timg2(x) { return '<img src="' + x.u + '" alt="" loading="lazy" decoding="async" width="960" height="640">'; }
 function short(t) { var s = (t || '').split(/(?<=[.!])\s/)[0]; return s.length > 90 ? s.slice(0, 87).replace(/\s\S*$/, '') + '…' : s; }
@@ -339,7 +338,7 @@ function renderHome() {
   var news = NEWS.filter(function (n) { return n.id === HOME.news; })[0];
   var smalls = HOME.guides.map(function (i) { return NEWS.filter(function (n) { return n.id === i; })[0]; });
   var QC = [['hotel', tr('qc.hotel'), 'bed'], ['food', tr('qc.food'), 'fork'], ['beach', tr('qc.beach'), 'umb'], ['fun', tr('qc.fun'), 'star']];
-  var NEED = [['cat', 'cafe', tr('need.cafe'), 'c2'], ['cat', 'rent', tr('need.rent'), 'r1'], ['cat', 'util', tr('need.util'), 'u1'], ['area', 'Dương Đông', tr('home.center'), 'f3']];
+  var NEED = [['cat', 'cafe', tr('need.cafe'), 'b4'], ['cat', 'rent', tr('need.rent'), 'u3'], ['cat', 'util', tr('need.util'), 'u1'], ['area', 'Dương Đông', tr('home.center'), 'f3']];
   $('hbody').innerHTML =
     '<header class="hhd"><button class="menubtn" data-menu aria-label="' + esc(tr('menu.open')) + '">' + ico('menu', 22) + '</button><div class="brand2"><span class="logo">' + ico('wave', 15) + '</span><b>' + tr('brand') + '</b></div>' + langBtn() + '</header>' +
     '<section class="hero"><img class="hbg" src="img/hero-aerial.jpg" alt="' + esc(tr('hero.alt')) + '" fetchpriority="high" decoding="async"><div class="hshade"></div><h1>' + tr('hero.a') + '<b>' + tr('hero.b') + '</b></h1>' +
@@ -388,7 +387,7 @@ function openPlace(id) {
 }
 function closeDetail() { if (st.pushed) { st.pushed = false; history.back(); } else location.hash = st.tab === 'home' ? '#/' : '#/' + st.tab; }
 function renderDetail(id) {
-  var p = BY[id], d = $('detail'), ph = hasPhoto(p) ? p.photos : [], today = p.hours && p.hours[0] ? p.hours[0].t : '—';
+  var p = BY[id], d = $('detail'), ph = hasPhoto(p) ? p.photos : [];
   var gal = ph.slice(1, 4);
   var gcls = gal.length >= 2 ? '' : gal.length === 1 ? ' g2' : ' g1';
   if (gal.length === 0 && ph.length) gal = [ph[0]];
@@ -398,19 +397,16 @@ function renderDetail(id) {
     '<div class="ttl"><div class="kick">' + esc(p.catLabel) + ' · ' + esc(p.areaL) + '</div><h1>' + esc(p.name) + '</h1></div>' +
     '<span class="cnt">' + (ph.length ? (ph[0].area ? tr('areaPhoto') : tr('d.real')) + ' · ' + tr('d.nph', { n: ph.length }) + (ph.filter(function (x) { return x.area; }).length && !ph[0].area ? tr('d.mixed') : '') : '') + '</span></div>' +
     '<div class="dbody"><div class="facts"><div class="fact ok"><small>' + tr('distance') + '</small><b>' + kmTxt(km(p)) + '</b><i>' + (me.real ? tr('d.fromyou') : tr('d.fromdd')) + '</i></div>' +
-    '<div class="fact smp"><small>' + tr('d.price') + '</small><b>' + esc(p.price) + '</b><i>' + tr('d.unv') + '</i></div>' +
-    '<div class="fact smp"><small>' + tr('hours.ref') + '</small><b>' + esc(today) + '</b><i>' + tr('d.unv') + '</i></div></div>' +
-    '<span class="demo">' + tr('d.demo') + '</span>' +
-    '<div class="dh">' + tr('d.about') + '</div><p style="margin:0">' + esc(p.desc) + '</p>' +
-    (hasRate(p) ? '<div class="rate" style="margin-top:10px">' + star(16) + '<b>' + fmtR(p.rating) + '</b><span class="sub">' + tr('d.reviews', { n: I.fmtNum(p.reviews) }) + '</span></div>' : '') + '</div>' +
+    (p.hours ? '<div class="fact"><small>' + tr('d.hours') + '</small><b>' + esc(p.hours) + '</b><i>OpenStreetMap</i></div>' : '') + '</div>' +
+    (p.desc ? '<div class="dh">' + tr('d.about') + '</div><p style="margin:0">' + esc(p.desc) + '</p>' : '') + '</div>' +
     (ph.length ? '<div class="dh pad">' + tr('d.photos') + '</div><div class="gal' + gcls + '">' + (gal.length >= 2 ? gal : gal).map(function (x, k) { return '<span class="gi"><img src="' + (k === 0 && gal.length >= 2 ? x.u : x.t) + '" alt="' + esc(p.name) + (x.area ? tr('areaAlt') : '') + tr('d.photoN', { n: k + 2 }) + '" loading="lazy" decoding="async">' + (x.area ? '<span class="atag a2">' + tr('areaPhoto') + '</span>' : '') + '</span>'; }).join('') + '</div>' + credits(p) : '') +
     '<div style="padding:0 16px"><div class="dh">' + tr('d.contact') + '</div><div class="info">' +
     '<div class="row">' + ico('pin', 18) + '<span><span class="k">' + tr('d.addr') + '</span>' + esc(p.addr) + tr('d.zone') + '</span></div>' +
-    '<div class="row">' + ico('phone', 18) + '<span><span class="k">' + tr('d.phoneUnv') + '</span>' + esc(p.phone) + ' <em class="mau">' + tr('sample.phone') + '</em></span></div></div>' +
-    '<div class="dh">' + tr('d.hours') + ' <em class="mau">' + tr('d.sm') + '</em></div>' + p.hours.map(function (h) { return '<div class="hr"><span>' + esc(h.d) + '</span><b>' + esc(h.t) + '</b></div>'; }).join('') +
+    (p.phone ? '<div class="row">' + ico('phone', 18) + '<span><span class="k">' + tr('d.phone') + '</span><a href="tel:' + p.phone.replace(/[^+0-9]/g, '') + '">' + esc(p.phone) + '</a></span></div>' : '') +
+    (p.web ? '<div class="row">' + ico('globe', 18) + '<span><span class="k">' + tr('d.web') + '</span><a href="' + esc(p.web) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(p.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 44)) + '</a></span></div>' : '') + '</div>' +
     '<div class="dh">' + tr('d.loc') + '</div><div class="mini" id="miniMap"><button class="ml" id="dOnMap">' + ico('map', 16) + tr('d.onmap') + '</button></div>' +
     '<p class="note">' + tr('d.note') + '</p><div style="height:20px"></div></div></div>' +
-    '<div class="dbar"><a class="pri" target="_blank" rel="noopener" href="' + dirUrl(p) + '" title="' + esc(tr('d.dirTitle')) + '">' + ico('nav', 19) + tr('directions') + '</a>' + (p.verified === true ? callBtn(p, 'sec2', 19) : '') + '<button class="ter" id="dShare2">' + ico('share', 19) + tr('d.share') + '</button></div>';
+    '<div class="dbar"><a class="pri" target="_blank" rel="noopener" href="' + dirUrl(p) + '" title="' + esc(tr('d.dirTitle')) + '">' + ico('nav', 19) + tr('directions') + '</a>' + callBtn(p, 'sec2', 19) + '<button class="ter" id="dShare2">' + ico('share', 19) + tr('d.share') + '</button></div>';
   d.hidden = false; d.querySelector('.dscroll').scrollTop = 0;
   $('dBack').onclick = closeDetail;
   $('dFav').onclick = function () { toggleFav(id); };
@@ -431,7 +427,7 @@ function renderDetail(id) {
   } else buildMini();
 }
 /* ---- chia sẻ bằng link ngắn s/<id> (trang tạo bởi tools/links.js) ---- */
-function shortUrl(id) { return location.origin + location.pathname.replace(/index\.html$/, '') + 's/' + id; }
+function shortUrl(id) { if (BY[id] && !BY[id].cur) return location.origin + location.pathname.replace(/index\.html$/, '') + '#/place/' + id; return location.origin + location.pathname.replace(/index\.html$/, '') + 's/' + id; }
 function copyText(t, input) {
   var done = function () { toast(tr('share.copied')); };
   var old = function () { input.select(); try { if (document.execCommand('copy')) return done(); } catch (e) {} toast(tr('share.manual')); };

@@ -21,12 +21,11 @@ for (const L of I.LANGS) {
   // khoá có trong vi nhưng giá trị rơi về en/vi: so với en
   const en = (I.set('en'), viKeys.map(k => I.t(k))); I.set(L.id);
   viKeys.forEach((k, i) => { if (L.id !== 'en' && I.t(k) === en[i] && /[a-zA-Z]{4,}/.test(en[i]) && !/^(cat|sug|sugq|ar|need|brand|lang)\./.test(k) && !/^(d\.demo)$/.test(k) && !/<a /.test(en[i])) fail(`[${L.id}] khoá ${k} trùng bản tiếng Anh: "${en[i].slice(0, 40)}"`); });
-  P.forEach(p => { I.localize(p); const o = p._vi;
+  P.filter(p => p.cur).forEach(p => { I.localize(p); const o = p._vi;
     if (p.desc === o.desc) fail(`[${L.id}] ${p.id} chưa dịch mô tả`);
     if (p.sub === o.sub) fail(`[${L.id}] ${p.id} chưa dịch sub "${o.sub}"`);
-    p.hours.forEach((h, i) => { if (h.d === o.hours[i].d) fail(`[${L.id}] ${p.id} giờ chưa dịch "${h.d}"`); if (h.t === o.hours[i].t && /[À-ỹà-ỹ]/.test(h.t)) fail(`[${L.id}] ${p.id} giờ chưa dịch "${h.t}"`); });
-    if (/đ\b|đ\//.test(p.price)) fail(`[${L.id}] ${p.id} giá còn "đ": ${p.price}`);
   });
+  [...new Set(P.filter(p => !p.cur).map(p => p.sub))].forEach(k => { if (I.t('t.' + k) === 't.' + k) fail(`[${L.id}] thiếu loại ${k}`); });
   N.forEach(n => { I.localizeNews(n); if (n.title === n._vi.title) fail(`[${L.id}] tin ${n.id} chưa dịch tiêu đề`); if (n._vi.sum && n.sum === n._vi.sum) fail(`[${L.id}] tin ${n.id} chưa dịch tóm tắt`); });
   [...new Set(P.map(p => p.area))].forEach(a => { if (I.area(a) === a && !(KEEP_AREA.has(a) && L.id !== 'ko')) fail(`[${L.id}] khu vực "${a}" chưa dịch`); });
 }
