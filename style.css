@@ -578,3 +578,27 @@ html:lang(ko) h1,html:lang(ko) h2{letter-spacing:-.02em}
 @keyframes pop{from{opacity:0;transform:scale(.5)}}
 .hsheet .hsearch span{font-size:14px}
 @media (max-width:360px){.hsheet{padding-left:8px;padding-right:8px}.hsheet .qcs{gap:4px}.hsheet .qcs .qi{height:68px}.hsheet .qcs .qi img{width:52px;height:52px}.hsheet .qcs .ql{font-size:11px;letter-spacing:-.02em}.hsheet .hsearch{padding-left:14px;gap:8px}}
+
+/* ===== v37: icon 3D toàn app ===== */
+img.i3d{display:inline-block;flex:none;object-fit:contain;vertical-align:middle}
+.i3d.off{filter:grayscale(1);opacity:.55}
+#nav .ni .i3d{width:30px;height:30px;transition:transform .2s,filter .2s}
+#nav button:not(.on) .i3d{filter:grayscale(.85);opacity:.7}
+#nav button.on .i3d{transform:translateY(-2px) scale(1.12)}
+.chips button .i3d{width:24px;height:24px}
+.pin{background:#fff;border-color:var(--pc,#1D4ED8);color:var(--pd)}
+.pin .i3d{width:24px;height:24px}
+.pin.sel{background:#fff;color:var(--pd)}
+.logo .i3d,#v-home .logo .i3d{width:24px;height:24px}
+.logo{background:#fff}
+#v-home .logo{background:rgba(255,255,255,.92);border-color:#fff}
+.fab .i3d{width:28px;height:28px}
+.rb .i3d{width:28px;height:28px}
+.irow .i3d,.info .row .i3d{width:26px;height:26px}
+.perks .i3d{width:40px;height:40px;padding:5px;border-radius:14px;background:var(--pl)}
+.empty .i3d,.mecard.emp .i3d{width:56px;height:56px;margin:0 auto 8px;display:block}
+.dbar .i3d,.abtn .i3d{width:26px;height:26px}
+.pop button{height:92px;border-radius:22px;gap:4px}
+.pop span.ic{width:52px;height:52px;background:none}
+.pop span.ic .i3d{width:50px;height:50px}
+#nav button:not(.on) .i3d{filter:saturate(.7);opacity:.92}

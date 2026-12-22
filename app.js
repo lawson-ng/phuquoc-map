@@ -42,7 +42,13 @@ var IC = {
   trend: 'M3 17l6-6 4 4 8-8M15 7h6v6',
   wave: 'M2 14c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 4v5M9.5 6.5L12 4l2.5 2.5'
 };
+/* icon 3D (ChatGPT) – còn lại (lui, đóng, cộng, trừ, sao đánh giá) giữ nét SVG cho rõ */
+var I3 = { home: 'ic-home', map: 'ic-map', search: 'ic-search', user: 'ic-user', cup: 'ic-cup', bike: 'ic-bike', grid: 'ic-util', pin: 'ic-pin', heart: 'ic-heart', share: 'ic-share', nav: 'ic-nav', locate: 'ic-locate', phone: 'ic-phone', clock: 'ic-clock', wave: 'ic-wave', bed: 'cat-hotel', fork: 'cat-food', umb: 'cat-beach', star: 'cat-fun' };
 function ico(n, s, extra) {
+  if (I3[n]) return '<img class="i3d' + (n === 'heart' && extra === 'none' ? ' off' : '') + '" src="img/' + I3[n] + '.png" width="' + s + '" height="' + s + '" alt="" aria-hidden="true">';
+  return svgIco(n, s, extra);
+}
+function svgIco(n, s, extra) {
   return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="' + (extra || 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + IC[n] + '"/></svg>';
 }
 function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -52,7 +58,7 @@ function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace
 function hasRate(p) { return !!(p.rating && p.ratingVerified === true); }
 function areaTag(p) { return p.photos && p.photos[0] && p.photos[0].area ? tr('areaPhoto') : ''; }
 function fmtR(r) { return I.decimal(r.toFixed(1)); }
-function star(s) { return ico('star', s, '#F59E0B').replace('stroke="currentColor"', 'stroke="#F59E0B"'); }
+function star(s) { return svgIco('star', s, '#F59E0B').replace('stroke="currentColor"', 'stroke="#F59E0B"'); }
 
 /* ảnh minh hoạ theo danh mục (thay bằng p.photo khi có ảnh thật) */
 var PAL = {
