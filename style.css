@@ -496,3 +496,13 @@ html:lang(ru) h1,html:lang(ru) h2,html:lang(ru) h3{hyphens:auto}
 html:lang(ko) h1,html:lang(ko) h2{letter-spacing:-.02em}
 .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}
 .fact{min-width:0;overflow-wrap:anywhere}
+
+/* v29 · thống kê & đồng ý cookie */
+.gabar{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + 24px + env(safe-area-inset-bottom));z-index:2000;max-width:420px;margin:0 auto;padding:14px;background:var(--shell);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(18,63,70,.22);font-size:13px;line-height:19px;color:var(--ink)}
+.gabar[hidden],.gabox[hidden]{display:none}
+.gabar p{margin:0 0 10px}
+.gabar div{display:flex;gap:8px}
+.gabar button{flex:1;text-align:center;justify-content:center;min-height:44px;border-radius:12px;border:1px solid var(--pd);background:var(--shell);color:var(--pd);font:700 13px/1 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
+.gabar button:focus-visible,.gabox input:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.gabox{display:flex;align-items:center;gap:10px;min-height:48px;margin:0 0 10px;font-size:14px}
+.gabox input{width:20px;height:20px;accent-color:var(--p);flex:none}

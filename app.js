@@ -3,6 +3,7 @@
 
 /* ================= dữ liệu & tiện ích ================= */
 var I = window.I18N, tr = I.t;
+var GA = window.PQStats || { page: function () {}, event: function () {}, search: function () {} };
 var P = window.PLACES, BY = {};
 P.forEach(function (p, i) { p.idx = i; BY[p.id] = p; });
 
@@ -254,7 +255,7 @@ function renderSearch() {
   }
 }
 function resetSearch() { st.q = ''; $('q').value = ''; st.dist = 0; setCat('all'); }
-$('q').addEventListener('input', function (e) { st.q = e.target.value; renderSearch(); });
+$('q').addEventListener('input', function (e) { st.q = e.target.value; renderSearch(); GA.search(st.q); });
 $('qclear').onclick = function () { st.q = ''; $('q').value = ''; renderSearch(); $('q').focus(); };
 $('sdist').onclick = function (e) { var b = e.target.closest('[data-d]'); if (b) { st.dist = +b.dataset.d; renderSearch(); } };
 $('sbody').onclick = function (e) {
@@ -423,6 +424,7 @@ function renderDetail(id) {
   } else buildMini();
 }
 function share(p) {
+  GA.event('share', { content_type: 'place', item_id: p.id });
   var url = location.origin + location.pathname + '#/place/' + p.id;
   if (navigator.share) navigator.share({ title: p.name, text: p.name + tr('share.suffix'), url: url }).catch(function () {});
   else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast(tr('share.copied')); }, function () { toast(url); });
@@ -439,6 +441,7 @@ function toggleFav(id) {
   if (!curUser()) { openAuth(tr('fav.login')); return false; }
   var f = getFav(), i = f.indexOf(id); if (i > -1) f.splice(i, 1); else f.unshift(id);
   try { localStorage.setItem(favKey(), JSON.stringify(f)); } catch (e) {}
+  GA.event(i > -1 ? 'remove_from_wishlist' : 'add_to_wishlist', { place_id: id });
   toast(i > -1 ? tr('fav.rm') : tr('fav.add')); return true;
 }
 function maskPhone(p) { return p ? p.replace('+84', '0').replace(/^(\d{3})\d{4}(\d{3})$/, '$1 ••• •$2') : ''; }
@@ -492,7 +495,7 @@ $('amb').addEventListener('click', function (e) {
   if (e.target.closest('#averify')) {
     var code = ($('aotp').value || '').replace(/\D/g, ''); if (code.length !== 6) { au.err = tr('err.six'); return renderAuth(); }
     au.busy = true; au.err = ''; renderAuth();
-    return PA.confirm(code).then(function () { au.busy = false; closeAuth(); au.step = 'acct'; renderAuth(); toast(tr('a.ok')); }, function (er) { au.busy = false; au.err = authErr(er); renderAuth(); var i = $('aotp'); if (i) i.focus(); });
+    return PA.confirm(code).then(function () { au.busy = false; closeAuth(); au.step = 'acct'; renderAuth(); toast(tr('a.ok')); GA.event('login', { method: 'phone' }); }, function (er) { au.busy = false; au.err = authErr(er); renderAuth(); var i = $('aotp'); if (i) i.focus(); });
   }
   if (e.target.closest('#aout')) return PA.signOut().then(function () { closeAuth(); au.step = 'phone'; au.msg = ''; renderAuth(); toast(tr('a.outok')); });
   if ((t = e.target.closest('[data-favrm]'))) { toggleFav(t.dataset.favrm); au.step = 'acct'; return renderAuth(); }
@@ -508,7 +511,7 @@ document.addEventListener('click', function (e) { var b = e.target.closest('[dat
 
 function route() {
   var h = location.hash.replace(/^#\/?/, ''), m = h.match(/^place\/(\w+)/);
-  if (m && BY[m[1]]) { renderDetail(m[1]); st.detail = m[1]; document.title = BY[m[1]].name + ' – ' + tr('brand.name'); return; }
+  if (m && BY[m[1]]) { renderDetail(m[1]); st.detail = m[1]; document.title = BY[m[1]].name + ' – ' + tr('brand.name'); GA.page('place/' + m[1], BY[m[1]]._vi.name); return; }
   st.detail = null; $('detail').hidden = true;
   if (st.tab === 'home') st.homeY = $('v-home').scrollTop;
   st.tab = h === 'search' || h === 'news' || h === 'map' || h === 'me' ? h : 'home';
@@ -521,6 +524,7 @@ function route() {
   if (st.tab === 'news') { renderNews(); $('v-news').scrollTop = 0; }
   if (st.tab === 'search') { renderSearch(); setTimeout(function () { if (!st.q) $('q').focus(); }, 50); }
   document.title = tr('brand.name') + ' – ' + tr('doc.' + st.tab);
+  GA.page(st.tab === 'home' ? '' : st.tab, document.title);
 }
 window.addEventListener('hashchange', route);
 
@@ -538,7 +542,7 @@ function applyStatic() {
   langSeg();
 }
 function setLang(l) {
-  if (l === I.lang) return; I.set(l); relocalize(); applyStatic();
+  if (l === I.lang) return; I.set(l); GA.event('change_language', { language: l }); relocalize(); applyStatic();
   $('chips').innerHTML = chipsHTML('map'); $('schips').innerHTML = chipsHTML('s');
   drawMarkers(); renderNear(); renderSheet(); renderHome(); updAcctBtn(); route();
   if (st.tab === 'search') renderSearch();

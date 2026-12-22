@@ -24,7 +24,7 @@ var ui = {
   'priv.1': '전화번호는 일회용 코드(OTP) 로그인에만 사용됩니다(Google Firebase Authentication). 광고에 쓰거나 제3자에게 제공하지 않습니다.',
   'priv.2': '저장한 장소는 이 기기(localStorage)에만 보관되며 기기 간 동기화되지 않습니다. 브라우저 데이터를 지우면 목록도 삭제됩니다.',
   'priv.3': '위치는 위치 버튼을 눌렀을 때만 요청되며 저장되지 않습니다. 앱 안의 장소, 가격, 운영 시간, 전화번호는 현재 검증되지 않은 샘플 데이터입니다.',
-  'priv.4': '문의 또는 데이터 삭제 요청: <a href="https://github.com/lawson-ng/phuquoc-map/issues" target="_blank" rel="noopener">프로젝트 피드백 페이지</a>에 남겨 주세요.',
+  'ga.title': '방문 통계', 'ga.msg': '앱 개선을 위해 Google Analytics가 익명으로 방문을 집계하도록 허용할까요? 쿠키를 사용합니다.', 'ga.yes': '허용', 'ga.no': '거부', 'ga.toggle': '방문 통계 허용 (Google Analytics)', 'priv.5': '동의하면 Google Analytics가 쿠키를 사용해 본 페이지, 검색어, 언어, 기기 종류, 대략적인 지역 등 이용 통계를 수집합니다. 전화번호는 전송하지 않습니다. 내 정보 탭에서 언제든 끌 수 있습니다.', 'priv.4': '문의 또는 데이터 삭제 요청: <a href="https://github.com/lawson-ng/phuquoc-map/issues" target="_blank" rel="noopener">프로젝트 피드백 페이지</a>에 남겨 주세요.',
   'lang.t': '언어', 'lang.switch': '언어 변경', 'lang.cur': '현재 언어: {n}',
   'detail.aria': '장소 상세',
   'areaPhoto': '주변 지역 사진', 'areaAlt': ' (주변 지역 사진)',

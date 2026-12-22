@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif:wght@600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 </head>
 <body>
 <div id="app">
@@ -80,21 +80,27 @@
     <div class="mehead"><div class="kicker" data-t="me.kicker">CÁ NHÂN</div><h1 id="amt"></h1></div>
     <div id="amb" class="mebody"></div>
     <div class="mebody"><div class="langsec"><div class="dh" data-t="lang.t">Ngôn ngữ</div><div class="langseg" id="langseg" role="group" data-ta="lang.switch" aria-label="Đổi ngôn ngữ"></div></div>
+    <label class="gabox" id="gabox" hidden><input type="checkbox" id="gachk"><span data-t="ga.toggle"></span></label>
     <details class="priv"><summary data-t="priv.sum">Quyền riêng tư và dữ liệu</summary>
-      <p data-th="priv.1"></p><p data-th="priv.2"></p><p data-th="priv.3"></p><p data-th="priv.4"></p>
+      <p data-th="priv.1"></p><p data-th="priv.2"></p><p data-th="priv.3"></p><p data-th="priv.5"></p><p data-th="priv.4"></p>
     </details></div>
   </section>
   <div id="recaptcha-container"></div>
   <div id="toast" role="status" hidden></div>
+  <div id="gabar" class="gabar" role="region" data-ta="ga.title" aria-label="Thống kê truy cập" hidden>
+    <p data-t="ga.msg"></p>
+    <div><button id="gano" data-t="ga.no"></button><button id="gayes" data-t="ga.yes"></button></div>
+  </div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="i18n.js?v=28"></script>
-<script src="i18n-ru.js?v=28"></script>
-<script src="i18n-ko.js?v=28"></script>
-<script src="data.js?v=28"></script>
-<script src="news.js?v=28"></script>
-<script src="firebase-config.js?v=28"></script>
-<script type="module" src="auth.js?v=28"></script>
-<script src="app.js?v=28"></script>
+<script src="i18n.js?v=29"></script>
+<script src="i18n-ru.js?v=29"></script>
+<script src="i18n-ko.js?v=29"></script>
+<script src="data.js?v=29"></script>
+<script src="news.js?v=29"></script>
+<script src="firebase-config.js?v=29"></script>
+<script type="module" src="auth.js?v=29"></script>
+<script src="analytics.js?v=29"></script>
+<script src="app.js?v=29"></script>
 </body>
 </html>
