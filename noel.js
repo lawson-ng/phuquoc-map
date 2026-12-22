@@ -4,8 +4,9 @@
   var NOEL_END = new Date(2027, 0, 1); // hết ngày 31/12/2026
   var css = document.getElementById('noel-css');
   if (new Date() >= NOEL_END) { if (css) css.remove(); return; }
+  document.documentElement.classList.add('noel');
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = '#8E0B20';
+  if (meta) meta.content = '#2F5D4E';
 
   function snow() {
     var app = document.getElementById('app');
