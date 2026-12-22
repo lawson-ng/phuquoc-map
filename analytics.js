@@ -3,7 +3,7 @@
    - Không gửi số điện thoại; từ khoá tìm kiếm trông giống số điện thoại/email bị bỏ. */
 (function () {
 'use strict';
-var GA_ID = '';
+var GA_ID = 'G-SN41GZJBKH';
 var KEY = 'pq_consent', loaded = false, last = '', pending = null;
 var $ = function (id) { return document.getElementById(id); };
 function consent() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
