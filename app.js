@@ -348,6 +348,7 @@ function renderHome() {
     '<div class="qcs">' + QC.map(function (q) { return '<button data-mapcat="' + q[0] + '"><span class="qi"><img src="img/cat-' + q[0] + '.png" alt="" width="60" height="60"></span><span class="ql">' + q[1] + '</span>' + '</button>'; }).join('') + '</div></div>' +
     '<div class="hsec"><h2>' + tr('home.feat') + '<i class="spark">' + ico('gold', 26) + '</i></h2><button data-go="search">' + tr('seeall') + '</button></div>' +
     '<div class="hs nb">' + feat.map(function (p) { return '<button class="fp" data-open="' + p.id + '">' + (hasPhoto(p) ? timg2(p.photos[0]) : '') + hotBadge() + '<span class="bchip">' + esc(p.catLabel) + ' · ' + esc(p.areaL) + '</span>' + (areaTag(p) ? '<span class="atag a2">' + areaTag(p) + '</span>' : '') + '<span class="t"><b>' + esc(p.name) + '</b><small>' + esc(short(p.desc)) + '</small></span></button>'; }).join('') + '</div>' +
+    window.PQVideos.section() +
     '<div class="hsec"><div><h2>' + tr('home.areas') + '</h2><p class="hsub">' + tr('home.areas.sub') + '</p></div></div>' +
     '<div class="hs nb">' + AREAS.map(function (r) { var pp = BY[r[1]], c = cnt(function (p) { return p.area === r[0]; }); return '<button class="ar" data-maparea="' + r[0] + '">' + (hasPhoto(pp) ? timg(pp.photos[0], '') : '') + '<span class="t"><b>' + I.area(r[0]) + '</b><small>' + tr('ar.' + r[2] + '.s') + ' · ' + tr('nplaces', { n: c }) + '</small></span></button>'; }).join('') + '</div>' +
     '<div class="hsec"><div><h2>' + tr('home.itin') + '</h2><p class="hsub">' + tr('home.itin.sub') + '</p></div></div>' +
@@ -367,6 +368,7 @@ document.addEventListener('error', function (e) { if (e.target.tagName === 'IMG'
 $('hbody').addEventListener('error', function (e) { if (e.target.tagName === 'IMG') e.target.style.display = 'none'; }, true);
 $('hbody').onclick = function (e) {
   var t;
+  if ((t = e.target.closest('[data-video]'))) return window.PQVideos.open(+t.dataset.video);
   if ((t = e.target.closest('[data-go]'))) return go(t.dataset.go);
   if ((t = e.target.closest('[data-mapcat]'))) return openMapCat(t.dataset.mapcat);
   if ((t = e.target.closest('[data-maparea]'))) return openMapArea(t.dataset.maparea);
