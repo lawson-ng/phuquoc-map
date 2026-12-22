@@ -327,19 +327,18 @@ function openMapArea(name) {
   setTimeout(function () { applySheet(); renderNear(); if (l.length > 1) map.flyToBounds(L.latLngBounds(l.map(function (p) { return [p.lat, p.lon]; })), { paddingTopLeft: [30, 170], paddingBottomRight: [30, 200], maxZoom: 15, duration: .6 }); else if (l.length) flyToOffset(l[0].lat, l[0].lon, 14, 0); drawMarkers(); }, 60);
 }
 function renderHome() {
-  var hero = BY.b1, hx = hero.photos[0];
-  var feat = pl(HOME.places);
+    var feat = pl(HOME.places);
   var news = NEWS.filter(function (n) { return n.id === HOME.news; })[0];
   var smalls = HOME.guides.map(function (i) { return NEWS.filter(function (n) { return n.id === i; })[0]; });
   var QC = [['hotel', tr('qc.hotel'), 'bed'], ['food', tr('qc.food'), 'fork'], ['beach', tr('qc.beach'), 'umb'], ['fun', tr('qc.fun'), 'star']];
   var NEED = [['cat', 'cafe', tr('need.cafe'), 'c2'], ['cat', 'rent', tr('need.rent'), 'r1'], ['cat', 'util', tr('need.util'), 'u1'], ['area', 'Dương Đông', tr('home.center'), 'f3']];
   $('hbody').innerHTML =
     '<header class="hhd"><div class="brand2"><span class="logo">' + ico('wave', 15) + '</span><b>' + tr('brand') + '</b></div>' + langBtn() + '</header>' +
-    '<section class="hero"><img class="hbg" src="' + hx.u + '" alt="' + esc(tr('home.hero.alt')) + '" fetchpriority="high" decoding="async"><div class="hshade"></div><h1>' + tr('home.hero1') + '</h1><p>' + tr('home.hero.sub') + '</p>' +
-    '<button class="hsearch" data-go="search" aria-label="' + esc(tr('search.open')) + '">' + ico('search', 20) + '<span>' + tr('search.ph') + '</span></button>' +
+    '<section class="hero"><img class="hbg" src="img/hero-aerial.jpg" alt="' + esc(tr('hero.alt')) + '" fetchpriority="high" decoding="async"><div class="hshade"></div><h1>' + tr('hero.a') + '<b>' + tr('hero.b') + '</b></h1>' +
     '<button class="hmap" data-go="map">' + ico('map', 16) + tr('home.map') + '<span aria-hidden="true">→</span></button>' +
-    '<span class="hcr">' + esc(tr('photo.by', { x: hx.by })) + ' · ' + esc(hx.lic) + '</span></section>' +
-    '<div class="qcs">' + QC.map(function (q) { return '<button data-mapcat="' + q[0] + '"><span class="qi">' + ico(q[2], 22) + '</span>' + q[1] + '</button>'; }).join('') + '</div>' +
+    '<span class="hcr">' + esc(tr('hero.ai')) + '</span></section>' +
+    '<div class="hsheet"><button class="hsearch" data-go="search" aria-label="' + esc(tr('search.open')) + '">' + ico('search', 20) + '<span>' + tr('search.ph') + '</span></button>' +
+    '<div class="qcs">' + QC.map(function (q) { return '<button data-mapcat="' + q[0] + '"><span class="qi">' + ico(q[2], 22) + '</span>' + q[1] + '</button>'; }).join('') + '</div></div>' +
     '<div class="hsec"><h2>' + tr('home.feat') + '</h2><button data-go="search">' + tr('seeall') + '</button></div>' +
     '<div class="hs nb">' + feat.map(function (p) { return '<button class="fp" data-open="' + p.id + '">' + (hasPhoto(p) ? timg2(p.photos[0]) : '') + '<span class="bchip">' + esc(p.catLabel) + ' · ' + esc(p.areaL) + '</span>' + (areaTag(p) ? '<span class="atag a2">' + areaTag(p) + '</span>' : '') + '<span class="t"><b>' + esc(p.name) + '</b><small>' + esc(short(p.desc)) + '</small></span></button>'; }).join('') + '</div>' +
     '<div class="hsec"><div><h2>' + tr('home.areas') + '</h2><p class="hsub">' + tr('home.areas.sub') + '</p></div></div>' +
@@ -387,7 +386,7 @@ function renderDetail(id) {
   if (gal.length === 0 && ph.length) gal = [ph[0]];
   d.innerHTML =
     '<div class="dscroll nb"><div class="cover" style="background:' + (ph.length ? '' : art(p, 0, true)) + '">' + (ph.length ? '<img class="cimg" src="' + ph[0].u + '" alt="' + esc(p.name) + '" fetchpriority="high" decoding="async">' : '') + '<div class="shade"></div>' +
-    '<button class="rb" style="left:16px" id="dBack" aria-label="' + esc(tr('back')) + '">' + ico('back', 22) + '</button><button class="rb" style="right:68px" id="dFav" aria-label="' + esc(tr('d.save')) + '" aria-pressed="' + isFav(id) + '">' + ico('heart', 22, isFav(id) ? '#E66A4E' : 'none') + '</button><button class="rb" style="right:16px" id="dShare" aria-label="' + esc(tr('d.share')) + '">' + ico('share', 20) + '</button>' +
+    '<button class="rb" style="left:16px" id="dBack" aria-label="' + esc(tr('back')) + '">' + ico('back', 22) + '</button><button class="rb" style="right:68px" id="dFav" aria-label="' + esc(tr('d.save')) + '" aria-pressed="' + isFav(id) + '">' + ico('heart', 22, isFav(id) ? '#1D4ED8' : 'none') + '</button><button class="rb" style="right:16px" id="dShare" aria-label="' + esc(tr('d.share')) + '">' + ico('share', 20) + '</button>' +
     '<div class="ttl"><div class="kick">' + esc(p.catLabel) + ' · ' + esc(p.areaL) + '</div><h1>' + esc(p.name) + '</h1></div>' +
     '<span class="cnt">' + (ph.length ? (ph[0].area ? tr('areaPhoto') : tr('d.real')) + ' · ' + tr('d.nph', { n: ph.length }) + (ph.filter(function (x) { return x.area; }).length && !ph[0].area ? tr('d.mixed') : '') : '') + '</span></div>' +
     '<div class="dbody"><div class="facts"><div class="fact ok"><small>' + tr('distance') + '</small><b>' + kmTxt(km(p)) + '</b><i>' + (me.real ? tr('d.fromyou') : tr('d.fromdd')) + '</i></div>' +
@@ -406,7 +405,7 @@ function renderDetail(id) {
     '<div class="dbar"><a class="pri" target="_blank" rel="noopener" href="' + dirUrl(p) + '" title="' + esc(tr('d.dirTitle')) + '">' + ico('nav', 19) + tr('directions') + '</a>' + (p.verified === true ? callBtn(p, 'sec2', 19) : '') + '<button class="ter" id="dShare2">' + ico('share', 19) + tr('d.share') + '</button></div>';
   d.hidden = false; d.querySelector('.dscroll').scrollTop = 0;
   $('dBack').onclick = closeDetail;
-  $('dFav').onclick = function () { if (toggleFav(id)) $('dFav').innerHTML = ico('heart', 22, isFav(id) ? '#E66A4E' : 'none'); $('dFav').setAttribute('aria-pressed', isFav(id)); };
+  $('dFav').onclick = function () { if (toggleFav(id)) $('dFav').innerHTML = ico('heart', 22, isFav(id) ? '#1D4ED8' : 'none'); $('dFav').setAttribute('aria-pressed', isFav(id)); };
   $('dShare').onclick = $('dShare2').onclick = function () { share(p); };
   $('dOnMap').onclick = function () { st.cat = 'all'; $('chips').innerHTML = chipsHTML('map'); closeDetail(); setTimeout(function () { go('map'); selectPlace(p.id); }, 80); };
   if (mini) { mini.remove(); mini = null; }
@@ -470,7 +469,7 @@ function renderAuth() {
   }
 }
 function updAcctBtn() { var u = curUser(); $('acctl').textContent = tr('nav.me'); $('acct').setAttribute('aria-label', u ? tr('nav.meUser', { p: u.name }) : tr('nav.meIn')); }
-document.addEventListener('pqauth', function () { PA = window.PQAuth; updAcctBtn(); if (st.tab === 'me') renderAuth(); if (st.detail) { var fb = $('dFav'); if (fb) fb.innerHTML = ico('heart', 22, isFav(st.detail) ? '#E66A4E' : 'none'); } });
+document.addEventListener('pqauth', function () { PA = window.PQAuth; updAcctBtn(); if (st.tab === 'me') renderAuth(); if (st.detail) { var fb = $('dFav'); if (fb) fb.innerHTML = ico('heart', 22, isFav(st.detail) ? '#1D4ED8' : 'none'); } });
 function signIn() {
   var job = PA.signIn(window.I18N.lang);
   au.busy = true; au.err = ''; renderAuth();
