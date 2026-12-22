@@ -512,8 +512,8 @@ function route() {
 window.addEventListener('hashchange', route);
 
 /* ================= ngôn ngữ ================= */
-function langBtn() { return '<label class="langbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><select id="langsel" aria-label="' + esc(tr('lang.switch')) + '">' + I.LANGS.map(function (l) { return '<option value="' + l.id + '"' + (l.id === I.lang ? ' selected' : '') + '>' + l.code + '</option>'; }).join('') + '</select></label>'; }
-function langSeg() { var el = $('langseg'); el.innerHTML = I.LANGS.map(function (l) { return '<button data-setlang="' + l.id + '" class="' + (l.id === I.lang ? 'on' : '') + '" aria-pressed="' + (l.id === I.lang) + '" lang="' + l.id + '">' + l.name + '</button>'; }).join(''); }
+function langBtn() { return '<label class="langbtn"><select id="langsel" aria-label="' + esc(tr('lang.switch')) + '">' + I.LANGS.map(function (l) { return '<option value="' + l.id + '"' + (l.id === I.lang ? ' selected' : '') + '>' + l.flag + ' ' + l.name + '</option>'; }).join('') + '</select></label>'; }
+function langSeg() { var el = $('langseg'); el.innerHTML = I.LANGS.map(function (l) { return '<button data-setlang="' + l.id + '" class="' + (l.id === I.lang ? 'on' : '') + '" aria-pressed="' + (l.id === I.lang) + '" lang="' + l.id + '"><span aria-hidden="true">' + l.flag + '</span>' + l.name + '</button>'; }).join(''); }
 function applyStatic() {
   document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = tr(el.dataset.t); });
   document.querySelectorAll('[data-th]').forEach(function (el) { el.innerHTML = tr(el.dataset.th); });

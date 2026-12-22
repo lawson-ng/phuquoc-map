@@ -2,7 +2,7 @@
    Thiếu khoá → rơi về tiếng Anh rồi tiếng Việt. */
 (function () {
 'use strict';
-var LANGS = [{ id: 'vi', code: 'VI', name: 'Tiếng Việt', loc: 'vi-VN' }, { id: 'en', code: 'EN', name: 'English', loc: 'en-US' }];
+var LANGS = [{ id: 'vi', code: 'VI', flag: '🇻🇳', name: 'Tiếng Việt', loc: 'vi-VN' }, { id: 'en', code: 'EN', flag: '🇬🇧', name: 'English', loc: 'en-US' }];
 var D = {
 vi: {
   'cat.all': 'Tất cả', 'cat.hotel': 'Khách sạn', 'cat.food': 'Nhà hàng', 'cat.cafe': 'Cà phê', 'cat.fun': 'Vui chơi', 'cat.beach': 'Bãi biển', 'cat.rent': 'Thuê xe', 'cat.util': 'Tiện ích',
@@ -238,7 +238,7 @@ window.I18N = {
   tag: function (g) { var x = X(); return x && x.ntag[g] || g; },
   set: function (l) { if (!D[l]) return; lang = l; try { localStorage.setItem('pq_lang', l); } catch (e) {} document.documentElement.lang = l; },
   decimal: function (s) { var x = X(); return s.replace('.', x ? x.dec : ','); },
-  register: function (id, m, ui, data) { LANGS.push({ id: id, code: m.code, name: m.name, loc: m.loc }); D[id] = ui; DATA[id] = data; lang = detect(); document.documentElement.lang = lang; },
+  register: function (id, m, ui, data) { LANGS.push({ id: id, code: m.code, flag: m.flag, name: m.name, loc: m.loc }); D[id] = ui; DATA[id] = data; lang = detect(); document.documentElement.lang = lang; },
   money: money
 };
 document.documentElement.lang = lang;

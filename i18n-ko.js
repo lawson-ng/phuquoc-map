@@ -121,5 +121,5 @@ var data = {
   date: function (x) { return x[0] + '년 ' + +x[1] + '월 ' + +x[2] + '일'; },
   dec: '.'
 };
-I18N.register('ko', { code: 'KO', name: '한국어', loc: 'ko-KR' }, ui, data);
+I18N.register('ko', { code: 'KO', flag: '🇰🇷', name: '한국어', loc: 'ko-KR' }, ui, data);
 })();

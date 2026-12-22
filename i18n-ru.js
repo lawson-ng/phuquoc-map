@@ -121,5 +121,5 @@ var data = {
   date: function (x, m) { return +x[2] + ' ' + m[+x[1] - 1] + ' ' + x[0]; },
   dec: ','
 };
-I18N.register('ru', { code: 'RU', name: 'Русский', loc: 'ru-RU' }, ui, data);
+I18N.register('ru', { code: 'RU', flag: '🇷🇺', name: 'Русский', loc: 'ru-RU' }, ui, data);
 })();

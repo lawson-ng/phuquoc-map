@@ -517,3 +517,8 @@ html:lang(ko) h1,html:lang(ko) h2{letter-spacing:-.02em}
 .langsec{padding:22px 0 4px}
 .langseg{display:grid;grid-template-columns:1fr 1fr}
 .langseg button{display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px}
+/* v33 cờ + tên ngôn ngữ đầy đủ */
+.langseg button{gap:8px}
+.langbtn select{font-size:13px;letter-spacing:0;text-align:center}
+.hhd{gap:8px}.brand2{min-width:0}.langbtn{flex:none}
+.brand2{font-size:11px;letter-spacing:.6px}
