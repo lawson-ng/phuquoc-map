@@ -44,7 +44,7 @@ var IC = {
   wave: 'M2 14c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 4v5M9.5 6.5L12 4l2.5 2.5'
 };
 /* icon 3D (ChatGPT) – còn lại (lui, đóng, cộng, trừ, sao đánh giá) giữ nét SVG cho rõ */
-var I3 = { home: 'ic-home', map: 'ic-map', search: 'ic-search', user: 'ic-user', cup: 'ic-cup', bike: 'ic-bike', grid: 'ic-util', pin: 'ic-pin', heart: 'ic-heart', share: 'ic-share', nav: 'ic-nav', locate: 'ic-locate', phone: 'ic-phone', clock: 'ic-clock', wave: 'ic-wave', bed: 'cat-hotel', fork: 'cat-food', umb: 'cat-beach', star: 'cat-fun', flame: 'ic-flame', gold: 'ic-gold', bookmark: 'ic-bookmark', globe: 'ic-globe', shield: 'ic-shield', logout: 'ic-logout', holly: 'ic-holly', gift: 'ic-gift', info: 'ic-info', chat: 'ic-chat', camera: 'ic-camera', like: 'ic-like', flag: 'ic-flag' };
+var I3 = { home: 'ic-home', map: 'ic-map', search: 'ic-search', user: 'ic-user', cup: 'ic-cup', bike: 'ic-bike', grid: 'ic-util', pin: 'ic-pin', heart: 'ic-heart', share: 'ic-forward', nav: 'ic-nav', locate: 'ic-locate', phone: 'ic-phone', clock: 'ic-clock', wave: 'ic-wave', bed: 'cat-hotel', fork: 'cat-food', umb: 'cat-beach', star: 'cat-fun', flame: 'ic-flame', gold: 'ic-gold', bookmark: 'ic-bookmark', globe: 'ic-globe', shield: 'ic-shield', logout: 'ic-logout', holly: 'ic-holly', gift: 'ic-gift', info: 'ic-info', chat: 'ic-chat', camera: 'ic-camera', like: 'ic-thumb', comment: 'ic-comment', photo: 'ic-photo', flag: 'ic-flag' };
 function ico(n, s, extra) {
   if (I3[n]) return '<img class="i3d' + (n === 'heart' && extra === 'none' ? ' off' : '') + '" src="img/' + I3[n] + '.png" width="' + s + '" height="' + s + '" alt="" aria-hidden="true">';
   return svgIco(n, s, extra);
@@ -601,7 +601,9 @@ window.addEventListener('hashchange', closeMenu);
 
 /* ================= điều hướng ================= */
 function go(tab) { location.hash = tab === 'home' ? '#/' : '#/' + tab; }
-document.querySelectorAll('#nav button[data-tab]').forEach(function (b) { b.onclick = function () { st.pushed = false; if (b.dataset.tab === 'home') { st.homeReset = true; if (st.tab === 'home' && !st.detail) { toTop($('v-home')); st.homeReset = false; } } go(b.dataset.tab); }; });
+/* bấm hai lần liền vào một tab để tải lại */
+var lastTap = {};
+document.querySelectorAll('#nav button[data-tab]').forEach(function (b) { b.onclick = function () { var t = Date.now(); if (lastTap.b === b && t - lastTap.t < 600) return location.reload(); lastTap = { b: b, t: t }; st.pushed = false; if (b.dataset.tab === 'home') { st.homeReset = true; if (st.tab === 'home' && !st.detail) { toTop($('v-home')); st.homeReset = false; } } go(b.dataset.tab); }; });
 $('goSearch').onclick = function () { go('search'); };
 document.addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b && !$('sbody').contains(b) && !$('hbody').contains(b)) openPlace(b.dataset.open); });
 

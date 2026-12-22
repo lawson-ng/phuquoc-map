@@ -25,6 +25,28 @@ service cloud.firestore {
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
     }
     // mỗi tài khoản tối đa 1 bài/phút
+    // bình luận và trả lời
+    match /posts/{id}/comments/{cid} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && exists(/databases/$(database)/documents/posts/$(id))
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'parent', 'created'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name == request.auth.token.get('name', request.auth.token.get('email', ''))
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+        && request.resource.data.parent is string && request.resource.data.parent.size() <= 40
+        && request.resource.data.created == request.time
+        && getAfter(/databases/$(database)/documents/crate/$(request.auth.uid)).data.at == request.time;
+      allow delete: if request.auth != null
+        && (resource.data.uid == request.auth.uid || get(/databases/$(database)/documents/posts/$(id)).data.uid == request.auth.uid);
+    }
+    // giãn cách bình luận: 10 giây
+    match /crate/{uid} {
+      allow read: if false;
+      allow create: if request.auth != null && request.auth.uid == uid && request.resource.data.at == request.time;
+      allow update: if request.auth != null && request.auth.uid == uid && request.resource.data.at == request.time
+        && request.time > resource.data.at + duration.value(10, 's');
+    }
     match /rate/{uid} {
       allow read: if false;
       allow create: if request.auth != null && request.auth.uid == uid && request.resource.data.at == request.time;
