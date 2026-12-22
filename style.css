@@ -513,3 +513,7 @@ html:lang(ko) h1,html:lang(ko) h2{letter-spacing:-.02em}
 .agoo i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#1a73e8;font:700 16px/1 Arial,sans-serif;font-style:normal}
 .prof>span:last-child{min-width:0;overflow-wrap:anywhere}
 .prof small{display:block}
+/* v32 khối ngôn ngữ: thẳng lề, lưới 2×2, chữ ở giữa */
+.langsec{padding:22px 0 4px}
+.langseg{display:grid;grid-template-columns:1fr 1fr}
+.langseg button{display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px}
