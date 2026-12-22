@@ -44,7 +44,7 @@ var IC = {
   wave: 'M2 14c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 4v5M9.5 6.5L12 4l2.5 2.5'
 };
 /* icon 3D (ChatGPT) – còn lại (lui, đóng, cộng, trừ, sao đánh giá) giữ nét SVG cho rõ */
-var I3 = { home: 'ic-home', map: 'ic-map', search: 'ic-search', user: 'ic-user', cup: 'ic-cup', bike: 'ic-bike', grid: 'ic-util', pin: 'ic-pin', heart: 'ic-heart', share: 'ic-share', nav: 'ic-nav', locate: 'ic-locate', phone: 'ic-phone', clock: 'ic-clock', wave: 'ic-wave', bed: 'cat-hotel', fork: 'cat-food', umb: 'cat-beach', star: 'cat-fun', flame: 'ic-flame', gold: 'ic-gold', bookmark: 'ic-bookmark', globe: 'ic-globe', shield: 'ic-shield', logout: 'ic-logout', holly: 'ic-holly', gift: 'ic-gift', info: 'ic-info' };
+var I3 = { home: 'ic-home', map: 'ic-map', search: 'ic-search', user: 'ic-user', cup: 'ic-cup', bike: 'ic-bike', grid: 'ic-util', pin: 'ic-pin', heart: 'ic-heart', share: 'ic-share', nav: 'ic-nav', locate: 'ic-locate', phone: 'ic-phone', clock: 'ic-clock', wave: 'ic-wave', bed: 'cat-hotel', fork: 'cat-food', umb: 'cat-beach', star: 'cat-fun', flame: 'ic-flame', gold: 'ic-gold', bookmark: 'ic-bookmark', globe: 'ic-globe', shield: 'ic-shield', logout: 'ic-logout', holly: 'ic-holly', gift: 'ic-gift', info: 'ic-info', chat: 'ic-chat', camera: 'ic-camera', like: 'ic-like', flag: 'ic-flag' };
 function ico(n, s, extra) {
   if (I3[n]) return '<img class="i3d' + (n === 'heart' && extra === 'none' ? ' off' : '') + '" src="img/' + I3[n] + '.png" width="' + s + '" height="' + s + '" alt="" aria-hidden="true">';
   return svgIco(n, s, extra);
@@ -441,7 +441,7 @@ function copyText(t, input) {
 }
 function openShare(id, title, type) {
   closeShare();
-  var url = id ? shortUrl(id) : shortUrl('').replace(/s\/$/, ''), el = document.createElement('div'), back = document.activeElement;
+  var base = shortUrl('').replace(/s\/$/, ''), url = !id ? base : type === 'post' ? base + '#/community/' + id : shortUrl(id), el = document.createElement('div'), back = document.activeElement;
   el.id = 'sharebox';
   el.innerHTML = '<div class="shbg"></div><div class="shp" role="dialog" aria-modal="true" aria-labelledby="shh"><h3 id="shh">' + tr('share.title') + '</h3><p>' + esc(title) + '</p>' +
     '<input readonly value="' + esc(url) + '" aria-label="' + esc(tr('share.title')) + '">' +
@@ -551,7 +551,8 @@ function renderAuth() {
   }
 }
 function updAcctBtn() { var u = curUser(); $('acctl').textContent = tr('nav.me'); $('acct').setAttribute('aria-label', u ? tr('nav.meUser', { p: u.name }) : tr('nav.meIn')); }
-document.addEventListener('pqauth', function () { PA = window.PQAuth; updAcctBtn(); syncSaved(); refreshSaved(); });
+document.addEventListener('pqauth', function () { PA = window.PQAuth; updAcctBtn(); syncSaved(); refreshSaved(); if (st.tab === 'community' && !st.detail) window.PQCommunity.render(); });
+window.PQ = { tr: function (k, o) { return tr(k, o); }, esc: esc, ico: ico, toast: toast, openShare: openShare, signIn: function () { openAuth(''); }, user: curUser, places: P, byId: BY, go: go };
 function signIn() {
   var job = PA.signIn(window.I18N.lang);
   au.busy = true; au.err = ''; renderAuth();
@@ -580,7 +581,7 @@ function openMenu() {
     '<div class="drhd"><span class="drlogo">' + ico('wave', 34) + '</span><b>' + tr('brand') + '</b><i class="holly">' + ico('holly', 44) + '</i><button class="drx" data-mclose aria-label="' + esc(tr('share.close')) + '">' + ico('close', 18) + '</button>' +
     '<button class="dracc" data-mgo="me">' + ico('user', 30) + '<span><b>' + esc(u ? u.name : tr('a.google')) + '</b><small>' + esc(u ? u.email : tr('menu.guest')) + '</small></span></button></div>' +
     '<div class="drbody nb"><h3>' + tr('menu.explore') + '</h3><div class="drcats">' + CATS.slice(1).map(function (c) { return '<button data-mcat="' + c.id + '">' + ico(c.ic, 34) + '<span>' + c.label + '</span></button>'; }).join('') + '</div>' +
-    '<h3>' + tr('menu.discover') + '</h3>' + row('data-mgo="news"', 'flame', tr('home.news')) + row('data-mgo="me"', 'bookmark', tr('a.savedT'), n || '') +
+    '<h3>' + tr('menu.discover') + '</h3>' + row('data-mgo="community"', 'chat', tr('nav.community')) + row('data-mgo="news"', 'flame', tr('home.news')) + row('data-mgo="me"', 'bookmark', tr('a.savedT'), n || '') +
     '<h3>' + tr('menu.pref') + '</h3><div class="drlang" role="group" aria-label="' + esc(tr('lang.switch')) + '">' + I.LANGS.map(function (l) { return '<button data-mlang="' + l.id + '" class="' + (l.id === I.lang ? 'on' : '') + '" aria-pressed="' + (l.id === I.lang) + '" lang="' + l.id + '"><span aria-hidden="true">' + l.flag + '</span>' + l.name + '</button>'; }).join('') + '</div>' +
     row('data-mshare', 'gift', tr('menu.share')) + row('data-mpriv', 'shield', tr('priv.sum')) + (u ? row('data-mout', 'logout', tr('a.out')) : '') + '</div></aside>';
   el.back = back;
@@ -616,8 +617,10 @@ function route() {
   st.detail = null; $('detail').hidden = true;
   var nm = h.match(/^news\/(\w+)/); nfocus = nm ? nm[1] : null; if (nm) { h = 'news'; ntab = 'all'; }
   if (st.tab === 'home') st.homeY = $('v-home').scrollTop;
-  st.tab = h === 'search' || h === 'news' || h === 'map' || h === 'me' ? h : 'home';
-  ['map', 'search', 'home', 'news', 'me'].forEach(function (t) { $('v-' + t).hidden = t !== st.tab; });
+  var cm = h.match(/^community(?:\/([\w-]+))?$/); if (cm) h = 'community';
+  st.tab = h === 'search' || h === 'news' || h === 'map' || h === 'me' || h === 'community' ? h : 'home';
+  ['map', 'search', 'home', 'news', 'me', 'community'].forEach(function (t) { $('v-' + t).hidden = t !== st.tab; });
+  if (st.tab === 'community') window.PQCommunity.show(cm[1]);
   document.querySelectorAll('#nav button[data-tab]').forEach(function (b) { var on = b.dataset.tab === (st.tab === 'news' ? 'home' : st.tab); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (st.tab === 'map') { map.invalidateSize(); renderNear(); }
   if (st.tab === 'me') { renderAuth(); $('v-me').scrollTop = 0; }
@@ -646,7 +649,7 @@ function applyStatic() {
 function setLang(l) {
   if (l === I.lang) return; I.set(l); GA.event('change_language', { language: l }); relocalize(); applyStatic();
   $('chips').innerHTML = chipsHTML('map'); $('schips').innerHTML = chipsHTML('s');
-  drawMarkers(); renderNear(); renderSheet(); renderHome(); updAcctBtn(); route();
+  drawMarkers(); renderNear(); renderSheet(); renderHome(); updAcctBtn(); window.PQCommunity.reset(); route();
   if (st.tab === 'search') renderSearch();
   toast(tr('lang.cur', { n: I.LANGS.filter(function (x) { return x.id === l; })[0].name }));
 }
@@ -660,5 +663,5 @@ document.querySelectorAll('[data-i]').forEach(function (el) { el.innerHTML = ico
 $('logo').innerHTML = ico('wave', 15);
 $('chips').innerHTML = chipsHTML('map'); $('schips').innerHTML = chipsHTML('s');
 drawMarkers(); applySheet(); renderNear(); renderHome(); route(); updAcctBtn();
-if (location.hash.indexOf('#/place/') === 0) { st.tab = 'map'; ['search', 'home', 'news', 'me'].forEach(function (t) { $('v-' + t).hidden = true; }); $('v-map').hidden = false; }
+if (location.hash.indexOf('#/place/') === 0) { st.tab = 'map'; ['search', 'home', 'news', 'me', 'community'].forEach(function (t) { $('v-' + t).hidden = true; }); $('v-map').hidden = false; }
 })();

@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css?v=40">
-<link rel="stylesheet" id="noel-css" href="style-noel.css?v=40">
-<script src="noel.js?v=40"></script>
+<link rel="stylesheet" href="style.css?v=41">
+<link rel="stylesheet" id="noel-css" href="style-noel.css?v=41">
+<script src="noel.js?v=41"></script>
 </head>
 <body>
 <div id="app">
@@ -62,6 +62,13 @@
   <!-- TRANG CHỦ -->
   <section id="v-home" class="view page nb" hidden><div id="hbody"></div></section>
 
+  <!-- CỘNG ĐỒNG -->
+  <section id="v-community" class="view page nb" hidden>
+    <div class="chead"><button class="menubtn sub" data-menu data-ta="menu.open" aria-label="Mở menu"><span data-i="menu" data-s="22"></span></button><h1 data-t="c.title">Cộng đồng</h1><p data-t="c.sub"></p></div>
+    <div id="cfeed"></div>
+    <button id="cnew" type="button"><span data-i="camera" data-s="26"></span><span data-t="c.new">Đăng bài</span></button>
+  </section>
+
   <!-- TIN TỨC & BÀI VIẾT -->
   <section id="v-news" class="view page nb" hidden>
     <div class="ehead"><button class="menubtn sub" data-menu data-ta="menu.open" aria-label="Mở menu"><span data-i="menu" data-s="22"></span></button><button class="nback" id="newsBack" data-ta="back" aria-label="Quay lại"><span data-i="back" data-s="20"></span> <span data-t="home">Trang chủ</span></button><div class="kicker" data-t="news.kicker">TIN TỨC &amp; CẨM NANG</div><h1 data-t="news.h1">Chuyện trên đảo</h1><p class="nsub" id="nsub"></p></div>
@@ -73,6 +80,7 @@
     <button data-tab="home"><span class="ni" data-i="home" data-s="22"></span><span data-t="nav.home">Trang chủ</span></button>
     <button data-tab="map"><span class="ni" data-i="map" data-s="22"></span><span data-t="nav.map">Bản đồ</span></button>
     <button data-tab="search"><span class="ni" data-i="search" data-s="22"></span><span data-t="nav.search">Tìm kiếm</span></button>
+    <button data-tab="community"><span class="ni" data-i="chat" data-s="22"></span><span data-t="nav.community">Cộng đồng</span></button>
     <button id="acct" data-tab="me"><span class="ni" data-i="user" data-s="22"></span><span id="acctl" data-t="nav.me">Cá nhân</span></button>
   </nav>
 
@@ -94,14 +102,15 @@
   </div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="i18n.js?v=40"></script>
-<script src="i18n-ru.js?v=40"></script>
-<script src="i18n-ko.js?v=40"></script>
-<script src="data.js?v=40"></script>
-<script src="news.js?v=40"></script>
-<script src="firebase-config.js?v=40"></script>
-<script type="module" src="auth.js?v=40"></script>
-<script src="analytics.js?v=40"></script>
-<script src="app.js?v=40"></script>
+<script src="i18n.js?v=41"></script>
+<script src="i18n-ru.js?v=41"></script>
+<script src="i18n-ko.js?v=41"></script>
+<script src="data.js?v=41"></script>
+<script src="news.js?v=41"></script>
+<script src="firebase-config.js?v=41"></script>
+<script type="module" src="auth.js?v=41"></script>
+<script src="analytics.js?v=41"></script>
+<script src="community.js?v=41"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>
