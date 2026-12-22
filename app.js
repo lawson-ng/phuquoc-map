@@ -395,7 +395,7 @@ function renderDetail(id) {
   if (gal.length === 0 && ph.length) gal = [ph[0]];
   d.innerHTML =
     '<div class="dscroll nb"><div class="cover" style="background:' + (ph.length ? '' : art(p, 0, true)) + '">' + (ph.length ? '<img class="cimg" src="' + ph[0].u + '" alt="' + esc(p.name) + '" fetchpriority="high" decoding="async">' : '') + '<div class="shade"></div>' +
-    '<button class="rb" style="left:16px" id="dBack" aria-label="' + esc(tr('back')) + '">' + ico('back', 22) + '</button><button class="rb" style="right:68px" id="dFav" aria-label="' + esc(tr('d.save')) + '" aria-pressed="' + isFav(id) + '">' + ico('heart', 22, isFav(id) ? '#1D4ED8' : 'none') + '</button><button class="rb" style="right:16px" id="dShare" aria-label="' + esc(tr('d.share')) + '">' + ico('share', 20) + '</button>' +
+    '<button class="rb" style="left:16px" id="dBack" aria-label="' + esc(tr('back')) + '">' + ico('back', 22) + '</button><button class="rb" style="right:68px" id="dFav" aria-label="' + esc(tr('d.save')) + '" aria-pressed="' + isFav(id) + '">' + ico('heart', 22, isFav(id) ? 'var(--p)' : 'none') + '</button><button class="rb" style="right:16px" id="dShare" aria-label="' + esc(tr('d.share')) + '">' + ico('share', 20) + '</button>' +
     '<div class="ttl"><div class="kick">' + esc(p.catLabel) + ' · ' + esc(p.areaL) + '</div><h1>' + esc(p.name) + '</h1></div>' +
     '<span class="cnt">' + (ph.length ? (ph[0].area ? tr('areaPhoto') : tr('d.real')) + ' · ' + tr('d.nph', { n: ph.length }) + (ph.filter(function (x) { return x.area; }).length && !ph[0].area ? tr('d.mixed') : '') : '') + '</span></div>' +
     '<div class="dbody"><div class="facts"><div class="fact ok"><small>' + tr('distance') + '</small><b>' + kmTxt(km(p)) + '</b><i>' + (me.real ? tr('d.fromyou') : tr('d.fromdd')) + '</i></div>' +
@@ -507,11 +507,11 @@ function toggleFav(id) {
   toast(i > -1 ? tr('fav.rm') : tr('fav.add')); refreshSaved(); return true;
 }
 function refreshSaved() {
-  document.querySelectorAll('[data-save]').forEach(function (b) { var on = isFav(b.dataset.save); b.setAttribute('aria-pressed', on); b.innerHTML = ico('heart', 24, on ? '#1D4ED8' : 'none'); });
-  if (st.detail) { var fb = $('dFav'); if (fb) { fb.innerHTML = ico('heart', 22, isFav(st.detail) ? '#1D4ED8' : 'none'); fb.setAttribute('aria-pressed', isFav(st.detail)); } }
+  document.querySelectorAll('[data-save]').forEach(function (b) { var on = isFav(b.dataset.save); b.setAttribute('aria-pressed', on); b.innerHTML = ico('heart', 24, on ? 'var(--p)' : 'none'); });
+  if (st.detail) { var fb = $('dFav'); if (fb) { fb.innerHTML = ico('heart', 22, isFav(st.detail) ? 'var(--p)' : 'none'); fb.setAttribute('aria-pressed', isFav(st.detail)); } }
   if (st.tab === 'me') renderAuth();
 }
-function saveBtn(n) { var on = isFav(n.id); return '<button class="nsave" data-save="' + n.id + '" aria-pressed="' + on + '" aria-label="' + esc(tr('fav.item', { x: n.title })) + '">' + ico('heart', 24, on ? '#1D4ED8' : 'none') + '</button>'; }
+function saveBtn(n) { var on = isFav(n.id); return '<button class="nsave" data-save="' + n.id + '" aria-pressed="' + on + '" aria-label="' + esc(tr('fav.item', { x: n.title })) + '">' + ico('heart', 24, on ? 'var(--p)' : 'none') + '</button>'; }
 document.addEventListener('click', function (e) { var b = e.target.closest('[data-save]'); if (b) toggleFav(b.dataset.save); });
 function savedHTML() {
   var h = getFav().map(function (id) {

@@ -3,7 +3,8 @@
 (function () {
   var NOEL_END = new Date(2027, 0, 1); // hết ngày 31/12/2026
   var css = document.getElementById('noel-css');
-  if (new Date() >= NOEL_END) { if (css) css.remove(); return; }
+  // ?noel=0 để xem trước tông màu chính khi còn mùa Noel
+  if (new Date() >= NOEL_END || /[?&]noel=0\b/.test(location.search)) { if (css) css.remove(); return; }
   document.documentElement.classList.add('noel');
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = '#2F5D4E';
