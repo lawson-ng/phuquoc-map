@@ -431,8 +431,8 @@ function share(p) {
   else toast(url);
 }
 
-/* ================= tài khoản (đăng nhập số điện thoại) ================= */
-var PA = window.PQAuth || { enabled: false, user: null }, au = { step: 'phone', phone: '', err: '', busy: false, left: 0 }, auT = null;
+/* ================= tài khoản (đăng nhập Google) ================= */
+var PA = window.PQAuth || { enabled: false, user: null }, au = { err: '', msg: '', busy: false };
 function curUser() { return window.PQAuth && window.PQAuth.user; }
 function favKey() { return 'pq_fav_' + (curUser() ? curUser().uid : ''); }
 function getFav() { try { return JSON.parse(localStorage.getItem(favKey())) || []; } catch (e) { return []; } }
@@ -444,63 +444,46 @@ function toggleFav(id) {
   GA.event(i > -1 ? 'remove_from_wishlist' : 'add_to_wishlist', { place_id: id });
   toast(i > -1 ? tr('fav.rm') : tr('fav.add')); return true;
 }
-function maskPhone(p) { return p ? p.replace('+84', '0').replace(/^(\d{3})\d{4}(\d{3})$/, '$1 ••• •$2') : ''; }
 function authErr(e) {
   var c = e && e.code || '';
-  var K = { 'auth/invalid-phone-number': 'err.phone', 'auth/too-many-requests': 'err.many', 'auth/invalid-verification-code': 'err.code', 'auth/code-expired': 'err.exp', 'auth/quota-exceeded': 'err.quota', 'auth/network-request-failed': 'err.net', 'auth/captcha-check-failed': 'err.captcha', 'auth/billing-not-enabled': 'err.bill', 'auth/operation-not-allowed': 'err.op', 'auth/unauthorized-domain': 'err.dom' };
+  if (c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request' || c === 'auth/user-cancelled') return '';
+  var K = { 'auth/popup-blocked': 'err.popup', 'auth/operation-not-supported-in-this-environment': 'err.popup', 'auth/web-storage-unsupported': 'err.popup', 'auth/too-many-requests': 'err.many', 'auth/network-request-failed': 'err.net', 'auth/operation-not-allowed': 'err.op', 'auth/unauthorized-domain': 'err.dom' };
   return tr(K[c] || 'err.gen');
 }
 function openAuth(msg) {
   au.err = ''; au.busy = false; au.msg = msg || '';
-  au.step = curUser() ? 'acct' : 'phone';
   if (st.tab === 'me') renderAuth(); else go('me');
 }
-function closeAuth() { clearInterval(auT); }
-function startCount() { clearInterval(auT); au.left = 45; auT = setInterval(function () { au.left--; var b = $('resend'); if (b) { b.disabled = au.left > 0; b.textContent = au.left > 0 ? tr('a.resend', { n: au.left }) : tr('a.resend0'); } if (au.left <= 0) clearInterval(auT); }, 1000); }
 function renderAuth() {
   var b = $('amb'), t = $('amt'), err = au.err ? '<p class="aerr" role="alert">' + esc(au.err) + '</p>' : '';
   if (!PA.enabled) { t.textContent = tr('a.login'); b.innerHTML = '<div class="mecard"><p class="amsg" style="margin:0">' + tr('a.maint') + '</p></div>'; return; }
-  if (au.step === 'phone') {
-    t.textContent = tr('a.t.phone');
-    b.innerHTML = (au.msg ? '<p class="amsg warn">' + esc(au.msg) + '</p>' : '') + '<ul class="perks"><li>' + ico('heart', 18) + tr('a.perk1') + '</li><li>' + ico('pin', 18) + tr('a.perk2') + '</li><li>' + ico('phone', 18) + tr('a.perk3') + '</li></ul><div class="mecard">' +
-      '<label class="alb" for="aph">' + tr('a.phone') + '</label><div class="aph"><span>+84</span><input id="aph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="912 345 678" value="' + esc(au.phone) + '"></div>' + err +
-      '<button class="apri" id="asend"' + (au.busy ? ' disabled' : '') + '>' + (au.busy ? tr('a.sending') : tr('a.get')) + '</button><p class="note" style="margin:12px 0 0">' + tr('a.sms') + '</p></div>';
-  } else if (au.step === 'otp') {
-    t.textContent = tr('a.t.otp');
-    b.innerHTML = '<div class="mecard"><p class="amsg">' + tr('a.sent', { p: esc(maskPhone(au.e164)) }) + '</p><label class="alb" for="aotp">' + tr('a.code6') + '</label><input class="aotp" id="aotp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">' + err +
-      '<button class="apri" id="averify"' + (au.busy ? ' disabled' : '') + '>' + (au.busy ? tr('a.checking') : tr('a.confirm')) + '</button><div class="arow"><button class="alink" id="aback">' + tr('a.change') + '</button><button class="alink" id="resend" disabled>' + tr('a.resend', { n: au.left }) + '</button></div></div>';
+  if (!curUser()) {
+    t.textContent = tr('a.t.in');
+    b.innerHTML = (au.msg ? '<p class="amsg warn">' + esc(au.msg) + '</p>' : '') + '<ul class="perks"><li>' + ico('heart', 18) + tr('a.perk1') + '</li><li>' + ico('pin', 18) + tr('a.perk2') + '</li><li>' + ico('user', 18) + tr('a.perk3') + '</li></ul><div class="mecard">' + err +
+      '<button class="apri agoo" id="agoogle"' + (au.busy ? ' disabled' : '') + '><i aria-hidden="true">G</i>' + (au.busy ? tr('a.opening') : tr('a.google')) + '</button><p class="note" style="margin:12px 0 0">' + tr('a.gnote') + '</p></div>';
   } else {
     var f = getFav().map(function (i) { return BY[i]; }).filter(Boolean);
     t.textContent = tr('a.hello');
-    b.innerHTML = '<div class="mecard prof"><span class="av">' + ico('user', 24) + '</span><span><b>' + esc(maskPhone(curUser().phone)) + '</b><small>' + tr('a.saved', { n: f.length }) + '</small></span></div><div class="dh" style="margin:22px 0 10px">' + tr('a.savedT') + '</div>' +
+    b.innerHTML = '<div class="mecard prof"><span class="av">' + ico('user', 24) + '</span><span><b>' + esc(curUser().name) + '</b><small>' + esc(curUser().email) + '</small><small>' + tr('a.saved', { n: f.length }) + '</small></span></div><div class="dh" style="margin:22px 0 10px">' + tr('a.savedT') + '</div>' +
       (f.length ? '<div class="favl">' + f.map(function (p) { return '<div class="fv"><button data-favopen="' + p.id + '"><span class="fi">' + (hasPhoto(p) ? '<img src="' + p.photos[0].t + '" alt="" loading="lazy" decoding="async">' : '') + '</span><span><b>' + esc(p.name) + '</b><small>' + esc(p.catLabel) + ' · ' + esc(p.areaL) + '</small></span></button><button class="fvx" data-favrm="' + p.id + '" aria-label="' + esc(tr('a.unsave', { n: p.name })) + '">' + ico('close', 16) + '</button></div>'; }).join('') + '</div>' : '<div class="mecard emp">' + ico('heart', 28) + '<b>' + tr('a.noneT') + '</b><span>' + tr('a.noneD') + '</span><button class="btn2" data-gotab="search">' + tr('a.explore') + '</button></div>') +
       '<button class="asec" id="aout">' + tr('a.out') + '</button><p class="note" style="margin:10px 0 0">' + tr('a.keep') + '</p>';
   }
 }
-function updAcctBtn() { var u = curUser(); $('acctl').textContent = tr('nav.me'); $('acct').setAttribute('aria-label', u ? tr('nav.meUser', { p: maskPhone(u.phone) }) : tr('nav.meIn')); }
-document.addEventListener('pqauth', function () { PA = window.PQAuth; updAcctBtn(); if (st.tab === 'me' && au.step !== 'otp') { au.step = curUser() ? 'acct' : 'phone'; renderAuth(); } if (st.detail) { var fb = $('dFav'); if (fb) fb.innerHTML = ico('heart', 22, isFav(st.detail) ? '#E66A4E' : 'none'); } });
-$('amb').addEventListener('input', function (e) { if (e.target.id === 'aph') au.phone = e.target.value; });
-$('amb').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var b = $('asend') || $('averify'); if (b && !b.disabled) b.click(); } });
-function send() {
-  var e164 = PA.toE164(au.phone); if (!e164) { au.err = tr('err.phone'); return renderAuth(); }
-  au.busy = true; au.err = ''; au.e164 = e164; renderAuth();
-  PA.sendCode(e164).then(function () { au.busy = false; au.step = 'otp'; startCount(); renderAuth(); setTimeout(function () { var i = $('aotp'); if (i) i.focus(); }, 50); },
-    function (e) { au.busy = false; au.err = authErr(e); au.step = 'phone'; renderAuth(); });
+function updAcctBtn() { var u = curUser(); $('acctl').textContent = tr('nav.me'); $('acct').setAttribute('aria-label', u ? tr('nav.meUser', { p: u.name }) : tr('nav.meIn')); }
+document.addEventListener('pqauth', function () { PA = window.PQAuth; updAcctBtn(); if (st.tab === 'me') renderAuth(); if (st.detail) { var fb = $('dFav'); if (fb) fb.innerHTML = ico('heart', 22, isFav(st.detail) ? '#E66A4E' : 'none'); } });
+function signIn() {
+  var job = PA.signIn(window.I18N.lang);
+  au.busy = true; au.err = ''; renderAuth();
+  job.then(function () { au.busy = false; au.msg = ''; renderAuth(); toast(tr('a.ok')); GA.event('login', { method: 'google' }); },
+    function (e) { au.busy = false; au.err = authErr(e); renderAuth(); });
 }
 $('amb').addEventListener('click', function (e) {
   var t;
-  if (e.target.closest('#asend')) return send();
-  if (e.target.closest('#resend')) { au.step = 'phone'; return send(); }
-  if (e.target.closest('#aback')) { au.step = 'phone'; au.err = ''; clearInterval(auT); return renderAuth(); }
-  if (e.target.closest('#averify')) {
-    var code = ($('aotp').value || '').replace(/\D/g, ''); if (code.length !== 6) { au.err = tr('err.six'); return renderAuth(); }
-    au.busy = true; au.err = ''; renderAuth();
-    return PA.confirm(code).then(function () { au.busy = false; closeAuth(); au.step = 'acct'; renderAuth(); toast(tr('a.ok')); GA.event('login', { method: 'phone' }); }, function (er) { au.busy = false; au.err = authErr(er); renderAuth(); var i = $('aotp'); if (i) i.focus(); });
-  }
-  if (e.target.closest('#aout')) return PA.signOut().then(function () { closeAuth(); au.step = 'phone'; au.msg = ''; renderAuth(); toast(tr('a.outok')); });
-  if ((t = e.target.closest('[data-favrm]'))) { toggleFav(t.dataset.favrm); au.step = 'acct'; return renderAuth(); }
+  if (e.target.closest('#agoogle')) return signIn();
+  if (e.target.closest('#aout')) return PA.signOut().then(function () { au.msg = ''; renderAuth(); toast(tr('a.outok')); });
+  if ((t = e.target.closest('[data-favrm]'))) { toggleFav(t.dataset.favrm); return renderAuth(); }
   if ((t = e.target.closest('[data-gotab]'))) return go(t.dataset.gotab);
-  if ((t = e.target.closest('[data-favopen]'))) { closeAuth(); openPlace(t.dataset.favopen); }
+  if ((t = e.target.closest('[data-favopen]'))) { openPlace(t.dataset.favopen); }
 });
 
 /* ================= điều hướng ================= */
@@ -518,7 +501,7 @@ function route() {
   ['map', 'search', 'home', 'news', 'me'].forEach(function (t) { $('v-' + t).hidden = t !== st.tab; });
   document.querySelectorAll('#nav button[data-tab]').forEach(function (b) { var on = b.dataset.tab === (st.tab === 'news' ? 'home' : st.tab); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (st.tab === 'map') { map.invalidateSize(); renderNear(); }
-  if (st.tab === 'me') { au.step = curUser() ? 'acct' : (au.step === 'otp' ? 'otp' : 'phone'); renderAuth(); $('v-me').scrollTop = 0; }
+  if (st.tab === 'me') { renderAuth(); $('v-me').scrollTop = 0; }
   if (st.tab === 'home') $('v-home').scrollTop = st.homeReset ? 0 : (st.homeY || 0);
   st.homeReset = false;
   if (st.tab === 'news') { renderNews(); $('v-news').scrollTop = 0; }

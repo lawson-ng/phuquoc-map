@@ -1,28 +1,15 @@
-/* Đăng nhập bằng số điện thoại (Firebase Auth). Tải dạng module, phát sự kiện 'pqauth' khi trạng thái đổi. */
+/* Đăng nhập bằng Google (Firebase Auth). Tải dạng module, phát sự kiện 'pqauth' khi trạng thái đổi. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
 var A = window.PQAuth = { enabled: !!window.FIREBASE_CONFIG, user: null, ready: false };
 function emit() { document.dispatchEvent(new CustomEvent('pqauth')); }
 
 if (A.enabled) {
-  var app = initializeApp(window.FIREBASE_CONFIG), auth = getAuth(app), conf = null, rv = null;
-  auth.languageCode = 'vi';
-  onAuthStateChanged(auth, function (u) { A.user = u ? { uid: u.uid, phone: u.phoneNumber } : null; A.ready = true; emit(); });
-  /* 0912345678 / 912345678 / +84912345678 → +84912345678 */
-  A.toE164 = function (raw) {
-    var s = String(raw || '').replace(/[\s.\-()]/g, '');
-    if (/^\+84\d{9}$/.test(s)) return s;
-    if (/^0\d{9}$/.test(s)) return '+84' + s.slice(1);
-    if (/^84\d{9}$/.test(s)) return '+' + s;
-    if (/^[35789]\d{8}$/.test(s)) return '+84' + s;
-    return null;
-  };
-  A.sendCode = function (e164) {
-    if (rv) { try { rv.clear(); } catch (e) {} rv = null; }
-    rv = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
-    return signInWithPhoneNumber(auth, e164, rv).then(function (c) { conf = c; });
-  };
-  A.confirm = function (code) { if (!conf) return Promise.reject({ code: 'app/no-session' }); return conf.confirm(code); };
+  var app = initializeApp(window.FIREBASE_CONFIG), auth = getAuth(app), google = new GoogleAuthProvider();
+  google.setCustomParameters({ prompt: 'select_account' });
+  onAuthStateChanged(auth, function (u) { A.user = u ? { uid: u.uid, name: u.displayName || u.email || '', email: u.email || '' } : null; A.ready = true; emit(); });
+  /* Phải gọi ngay trong lượt bấm, nếu không trình duyệt chặn cửa sổ đăng nhập */
+  A.signIn = function (lang) { auth.languageCode = lang || 'vi'; return signInWithPopup(auth, google); };
   A.signOut = function () { return signOut(auth); };
 } else { A.ready = true; emit(); }
