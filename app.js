@@ -246,7 +246,6 @@ function filterSummary(l) {
 function renderSearch() {
   var nq = norm(st.q.trim()), dl = [0, 1, 3, 5, 10][st.dist];
   var show = !!nq || st.cat !== 'all' || st.dist > 0, b = $('sbody');
-  $('sdist').innerHTML = [tr('any'), '< 1 km', '< 3 km', '< 5 km', '< 10 km'].map(function (t, i) { return '<button data-d="' + i + '" class="' + (st.dist === i ? 'on' : '') + '" aria-pressed="' + (st.dist === i) + '">' + t + '</button>'; }).join('');
   $('qclear').hidden = !st.q;
   if (show) {
     var l = P.filter(function (p) { return (st.cat === 'all' || p.cat === st.cat) && (!nq || p.hay.indexOf(nq) >= 0); }).map(card).filter(function (x) { return !dl || x.d <= dl; }).sort(function (a, b) { return a.d - b.d; });
@@ -264,7 +263,6 @@ function renderSearch() {
 function resetSearch() { st.q = ''; $('q').value = ''; st.dist = 0; setCat('all'); }
 $('q').addEventListener('input', function (e) { st.q = e.target.value; renderSearch(); GA.search(st.q); });
 $('qclear').onclick = function () { st.q = ''; $('q').value = ''; renderSearch(); $('q').focus(); };
-$('sdist').onclick = function (e) { var b = e.target.closest('[data-d]'); if (b) { st.dist = +b.dataset.d; renderSearch(); } };
 $('sbody').onclick = function (e) {
   var t;
   if ((t = e.target.closest('[data-open]'))) return openPlace(t.dataset.open);
