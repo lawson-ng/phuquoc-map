@@ -559,3 +559,22 @@ html:lang(ko) h1,html:lang(ko) h2{letter-spacing:-.02em}
 .fp,.nc,.rc,.nr,.ar,.it,.mecard{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ===== v36: khối tìm kiếm + danh mục, icon 3D ===== */
+.hsheet{padding:14px 12px 12px;border-radius:32px;background:rgba(255,255,255,.95)}
+.hsheet .hsearch{height:56px;padding:0 7px 0 18px;background:#fff;border:1px solid #E1E8F4;box-shadow:0 6px 18px rgba(29,78,216,.12)}
+.hsheet .hsearch .go{flex:none;width:42px;height:42px;border-radius:50%;background:#1D4ED8;color:#fff;font-style:normal;font-size:18px;display:flex;align-items:center;justify-content:center}
+.hsheet .qcs{padding:14px 0 0;gap:8px}
+.hsheet .qcs button{height:auto;min-width:0;background:none;gap:7px;justify-content:flex-start;border-radius:22px}
+.hsheet .qcs button:active{background:none;color:var(--ink)}
+.hsheet .qcs .qi{width:100%;height:78px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#F4F8FF,#DCE8FF)}
+.hsheet .qcs button:nth-child(2) .qi{background:linear-gradient(180deg,#FFF8F2,#FFE4D1)}
+.hsheet .qcs button:nth-child(3) .qi{background:linear-gradient(180deg,#F1FDFD,#CDF1F1)}
+.hsheet .qcs button:nth-child(4) .qi{background:linear-gradient(180deg,#FBF7FF,#EBE0FF)}
+.hsheet .qcs .qi img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(16,35,63,.18));animation:pop .6s cubic-bezier(.2,1.5,.4,1) both;transition:transform .18s}
+.hsheet .qcs button:nth-child(2) img{animation-delay:.08s}.hsheet .qcs button:nth-child(3) img{animation-delay:.16s}.hsheet .qcs button:nth-child(4) img{animation-delay:.24s}
+.hsheet .qcs button:hover img{transform:translateY(-3px) scale(1.06)}
+.hsheet .qcs .ql{font-size:12px;font-weight:700;text-align:center;line-height:16px}
+@keyframes pop{from{opacity:0;transform:scale(.5)}}
+.hsheet .hsearch span{font-size:14px}
+@media (max-width:360px){.hsheet{padding-left:8px;padding-right:8px}.hsheet .qcs{gap:4px}.hsheet .qcs .qi{height:68px}.hsheet .qcs .qi img{width:52px;height:52px}.hsheet .qcs .ql{font-size:11px;letter-spacing:-.02em}.hsheet .hsearch{padding-left:14px;gap:8px}}

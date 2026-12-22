@@ -337,8 +337,8 @@ function renderHome() {
     '<section class="hero"><img class="hbg" src="img/hero-aerial.jpg" alt="' + esc(tr('hero.alt')) + '" fetchpriority="high" decoding="async"><div class="hshade"></div><h1>' + tr('hero.a') + '<b>' + tr('hero.b') + '</b></h1>' +
     '<button class="hmap" data-go="map">' + ico('map', 16) + tr('home.map') + '<span aria-hidden="true">→</span></button>' +
     '<span class="hcr">' + esc(tr('hero.ai')) + '</span></section>' +
-    '<div class="hsheet"><button class="hsearch" data-go="search" aria-label="' + esc(tr('search.open')) + '">' + ico('search', 20) + '<span>' + tr('search.ph') + '</span></button>' +
-    '<div class="qcs">' + QC.map(function (q) { return '<button data-mapcat="' + q[0] + '"><span class="qi">' + ico(q[2], 22) + '</span>' + q[1] + '</button>'; }).join('') + '</div></div>' +
+    '<div class="hsheet"><button class="hsearch" data-go="search" aria-label="' + esc(tr('search.open')) + '">' + ico('search', 20) + '<span>' + tr('search.ph') + '</span><i class="go" aria-hidden="true">→</i></button>' +
+    '<div class="qcs">' + QC.map(function (q) { return '<button data-mapcat="' + q[0] + '"><span class="qi"><img src="img/cat-' + q[0] + '.png" alt="" width="60" height="60"></span><span class="ql">' + q[1] + '</span>' + '</button>'; }).join('') + '</div></div>' +
     '<div class="hsec"><h2>' + tr('home.feat') + '</h2><button data-go="search">' + tr('seeall') + '</button></div>' +
     '<div class="hs nb">' + feat.map(function (p) { return '<button class="fp" data-open="' + p.id + '">' + (hasPhoto(p) ? timg2(p.photos[0]) : '') + '<span class="bchip">' + esc(p.catLabel) + ' · ' + esc(p.areaL) + '</span>' + (areaTag(p) ? '<span class="atag a2">' + areaTag(p) + '</span>' : '') + '<span class="t"><b>' + esc(p.name) + '</b><small>' + esc(short(p.desc)) + '</small></span></button>'; }).join('') + '</div>' +
     '<div class="hsec"><div><h2>' + tr('home.areas') + '</h2><p class="hsub">' + tr('home.areas.sub') + '</p></div></div>' +
