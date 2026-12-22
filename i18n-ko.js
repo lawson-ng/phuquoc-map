@@ -60,7 +60,7 @@ var ui = {
   'd.phoneUnv': '전화 · 미검증', 'd.hours': '운영 시간', 'd.sm': '(샘플)', 'd.loc': '위치', 'd.onmap': '지도에서 열기',
   'd.note': '이 정보는 참고용이며 MVP용 샘플 데이터입니다. 지도 위치와 길찾기 버튼은 현장에서 검증되지 않은 좌표를 사용하므로 방문 전에 확인해 주세요.',
   'd.dirTitle': '대략적인 좌표, 미검증', 'd.areaNote': '주변 지역 사진입니다(해당 장소의 사진은 아직 없음). ', 'd.credits': '사진: ',
-  'share.suffix': ' – 푸꾸옥 여행', 'share.copied': '공유 링크를 복사했습니다',
+  'share.title': '공유', 'share.copy': '링크 복사', 'share.more': '다른 앱으로 보내기', 'share.close': '닫기', 'share.manual': '링크를 길게 눌러 복사하세요', 'share.item': '공유: {x}', 'share.suffix': ' – 푸꾸옥 여행', 'share.copied': '공유 링크를 복사했습니다',
   'fav.login': '로그인하고 즐겨찾는 장소를 저장하세요', 'fav.rm': '저장 목록에서 삭제했습니다', 'fav.add': '장소를 저장했습니다',
   'err.many': '시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.', 'err.net': '네트워크에 연결되어 있지 않습니다.', 'err.popup': '브라우저가 로그인 창을 차단했습니다. Safari 또는 Chrome에서 열고 팝업을 허용하세요.',
   'err.op': 'Google 로그인이 켜져 있지 않습니다.', 'err.dom': '이 도메인은 Firebase에서 허용되지 않았습니다.', 'err.gen': '오류가 발생했습니다. 다시 시도해 주세요.',

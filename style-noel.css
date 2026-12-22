@@ -604,6 +604,26 @@ img.i3d{display:inline-block;flex:none;object-fit:contain;vertical-align:middle}
 .pop span.ic .i3d{width:50px;height:50px}
 #nav button:not(.on) .i3d{filter:saturate(.7);opacity:.92}
 
+/* ===== v39: chia sẻ ===== */
+.nwrap{position:relative;border-radius:22px}
+.nwrap>a{height:100%}
+.nshare{position:absolute;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #EFD9D6;box-shadow:0 2px 8px rgba(70,10,20,.16);display:flex;align-items:center;justify-content:center}
+.nwrap.card .nshare{top:10px;right:10px}
+.nwrap.row .nshare{right:8px;bottom:8px}
+.nwrap.row .nb2{padding-right:44px}
+.nwrap.focus{box-shadow:0 0 0 3px #C8102E}
+#sharebox{position:absolute;inset:0;z-index:50;display:flex;align-items:flex-end}
+#sharebox .shbg{position:absolute;inset:0;background:rgba(60,4,12,.5)}
+#sharebox .shp{position:relative;width:100%;background:#fff;border-radius:30px 30px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;animation:up .3s ease-out both}
+#sharebox h3{margin:0;font-size:20px;font-weight:800}
+#sharebox p{margin:0;font-size:13px;color:var(--mut);line-height:19px}
+#sharebox input{width:100%;height:46px;border-radius:14px;border:1.5px dashed #D99AA0;background:#FBF3F0;padding:0 12px;font:inherit;font-size:13px;color:var(--ink)}
+#sharebox button{min-height:50px;border-radius:30px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700}
+#sharebox .shcopy{background:#C8102E;color:#fff}
+#sharebox .shmore{border:1.5px solid #EFD9D6}
+#sharebox .shx{color:var(--mut);min-height:44px}
+#app:has(#sharebox) #toast{bottom:auto;top:24px;white-space:nowrap}
+
 /* Noel */
 .hero .hshade{background:linear-gradient(180deg,rgba(110,4,22,.72) 0%,rgba(150,10,35,.25) 46%,rgba(150,10,35,.06) 70%,rgba(110,4,22,.45) 100%)}
 .hsheet{border-top:3px solid #C8102E}

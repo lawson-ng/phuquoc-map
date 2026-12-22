@@ -295,23 +295,25 @@ function newsThumb(n) {
 }
 function newsRow(n, sum) {
   var p = BY[n.img], x = p && p.photos && p.photos[0];
-  return '<a class="nr" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer"><span class="nth">' + (x ? timg(x, tr('news.illus', { x: p.name })) : '') + '</span><span class="nb2"><span class="tg">' + esc(kindL(n)) + '</span><b>' + esc(n.title) + '</b>' + (sum && n.sum ? '<span class="nsum">' + esc(n.sum) + '</span>' : '') + '<small>' + metaTxt(n) + ' ↗</small>' + (x ? '<small class="cr2">' + esc(tr('news.illus', { x: x.by })) + ' · ' + esc(x.lic) + '</small>' : '') + '</span></a>';
+  return '<div class="nwrap row" data-nid="' + n.id + '"><a class="nr" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer"><span class="nth">' + (x ? timg(x, tr('news.illus', { x: p.name })) : '') + '</span><span class="nb2"><span class="tg">' + esc(kindL(n)) + '</span><b>' + esc(n.title) + '</b>' + (sum && n.sum ? '<span class="nsum">' + esc(n.sum) + '</span>' : '') + '<small>' + metaTxt(n) + ' ↗</small>' + (x ? '<small class="cr2">' + esc(tr('news.illus', { x: x.by })) + ' · ' + esc(x.lic) + '</small>' : '') + '</span></a>' + shareBtn(n) + '</div>';
 }
 function newsCard(n, h, lead) {
-  return '<a class="nw ' + n.type + (h ? ' h' : '') + (lead ? ' lead' : '') + '" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">' + newsThumb(n) + '<div class="bd"><span class="tg">' + esc(kindL(n)) + '</span><b class="tt">' + esc(n.title) + '</b>' +
+  return '<div class="nwrap card" data-nid="' + n.id + '"><a class="nw ' + n.type + (h ? ' h' : '') + (lead ? ' lead' : '') + '" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">' + newsThumb(n) + '<div class="bd"><span class="tg">' + esc(kindL(n)) + '</span><b class="tt">' + esc(n.title) + '</b>' +
     (n.sum && !h ? '<p class="sm">' + esc(n.sum) + '</p>' : '') +
-    '<div class="ft"><span>' + esc(n.src) + '</span><span>· ' + (n.date ? fmtD(n.date) : tr('news.nodate')) + '</span><i>' + langL(n) + '</i><span>↗</span></div></div></a>';
+    '<div class="ft"><span>' + esc(n.src) + '</span><span>· ' + (n.date ? fmtD(n.date) : tr('news.nodate')) + '</span><i>' + langL(n) + '</i><span>↗</span></div></div></a>' + shareBtn(n) + '</div>';
 }
-var ntab = 'all';
+var ntab = 'all', nfocus = null;
 function renderNews() {
   var T = [['all', tr('news.all')], ['news', tr('news.kind.news')], ['guide', tr('news.kind.guide')], ['itin', tr('news.kind.itin')]];
   $('ntabs').innerHTML = T.map(function (t) { return '<button class="chip2' + (ntab === t[0] ? ' on' : '') + '" data-nt="' + t[0] + '" aria-pressed="' + (ntab === t[0]) + '">' + t[1] + '</button>'; }).join('');
   var l = NEWS.filter(function (n) { return ntab === 'all' || kind(n) === ntab; }).sort(function (a, b) { return (b.date || '0').localeCompare(a.date || '0'); });
+  if (nfocus) l.sort(function (a, b) { return (b.id === nfocus) - (a.id === nfocus); });
   var latest = NEWS.map(function (n) { return n.date || ''; }).sort().pop();
   $('nsub').textContent = tr('news.sub', { d: fmtD(latest) });
   $('nbody').innerHTML = (l.length ? newsCard(l[0], false, true) : '') + '<div class="nrows">' + l.slice(1).map(function (n) { return newsRow(n, true); }).join('') + '</div><p class="note">' + tr('news.note') + '</p>';
+  var f = nfocus && $('nbody').querySelector('[data-nid="' + nfocus + '"]'); if (f) f.classList.add('focus');
 }
-$('ntabs').onclick = function (e) { var t = e.target.closest('[data-nt]'); if (t) { ntab = t.dataset.nt; renderNews(); } };
+$('ntabs').onclick = function (e) { var t = e.target.closest('[data-nt]'); if (t) { nfocus = null; ntab = t.dataset.nt; renderNews(); } };
 $('newsBack').onclick = function () { go('home'); };
 
 /* ================= trang chủ ================= */
@@ -428,13 +430,41 @@ function renderDetail(id) {
     miniIO.observe(mel);
   } else buildMini();
 }
-function share(p) {
-  GA.event('share', { content_type: 'place', item_id: p.id });
-  var url = location.origin + location.pathname + '#/place/' + p.id;
-  if (navigator.share) navigator.share({ title: p.name, text: p.name + tr('share.suffix'), url: url }).catch(function () {});
-  else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast(tr('share.copied')); }, function () { toast(url); });
-  else toast(url);
+/* ---- chia sẻ bằng link ngắn s/<id> (trang tạo bởi tools/links.js) ---- */
+function shortUrl(id) { return location.origin + location.pathname.replace(/index\.html$/, '') + 's/' + id; }
+function copyText(t, input) {
+  var done = function () { toast(tr('share.copied')); };
+  var old = function () { input.select(); try { if (document.execCommand('copy')) return done(); } catch (e) {} toast(tr('share.manual')); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, old); else old();
 }
+function openShare(id, title, type) {
+  closeShare();
+  var url = shortUrl(id), el = document.createElement('div'), back = document.activeElement;
+  el.id = 'sharebox';
+  el.innerHTML = '<div class="shbg"></div><div class="shp" role="dialog" aria-modal="true" aria-labelledby="shh"><h3 id="shh">' + tr('share.title') + '</h3><p>' + esc(title) + '</p>' +
+    '<input readonly value="' + esc(url) + '" aria-label="' + esc(tr('share.title')) + '">' +
+    '<button class="shcopy">' + tr('share.copy') + '</button>' +
+    (navigator.share ? '<button class="shmore">' + ico('share', 24) + tr('share.more') + '</button>' : '') +
+    '<button class="shx">' + tr('share.close') + '</button></div>';
+  el.back = back;
+  $('app').appendChild(el);
+  var input = el.querySelector('input');
+  el.querySelector('.shcopy').onclick = function () { copyText(url, input); GA.event('share', { method: 'copy', content_type: type, item_id: id }); };
+  var more = el.querySelector('.shmore');
+  if (more) more.onclick = function () { GA.event('share', { method: 'native', content_type: type, item_id: id }); navigator.share({ title: title, url: url }).catch(function () {}); };
+  el.querySelector('.shx').onclick = el.querySelector('.shbg').onclick = closeShare;
+  el.onkeydown = function (e) { if (e.key === 'Escape') { e.stopPropagation(); closeShare(); } };
+  el.querySelector('.shcopy').focus();
+}
+function closeShare() { var el = $('sharebox'); if (!el) return; el.remove(); if (el.back && el.back.focus) el.back.focus(); }
+window.addEventListener('hashchange', closeShare);
+function share(p) { openShare(p.id, p.name, 'place'); }
+function shareBtn(n) { return '<button class="nshare" data-share="' + n.id + '" aria-label="' + esc(tr('share.item', { x: n.title })) + '">' + ico('share', 24) + '</button>'; }
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-share]'); if (!b) return;
+  var n = NEWS.filter(function (x) { return x.id === b.dataset.share; })[0];
+  if (n) openShare(n.id, n.title, 'news');
+});
 
 /* ================= tài khoản (đăng nhập Google) ================= */
 var PA = window.PQAuth || { enabled: false, user: null }, au = { err: '', msg: '', busy: false };
@@ -501,6 +531,7 @@ function route() {
   var h = location.hash.replace(/^#\/?/, ''), m = h.match(/^place\/(\w+)/);
   if (m && BY[m[1]]) { renderDetail(m[1]); st.detail = m[1]; document.title = BY[m[1]].name + ' – ' + tr('brand.name'); GA.page('place/' + m[1], BY[m[1]]._vi.name); return; }
   st.detail = null; $('detail').hidden = true;
+  var nm = h.match(/^news\/(\w+)/); nfocus = nm ? nm[1] : null; if (nm) { h = 'news'; ntab = 'all'; }
   if (st.tab === 'home') st.homeY = $('v-home').scrollTop;
   st.tab = h === 'search' || h === 'news' || h === 'map' || h === 'me' ? h : 'home';
   ['map', 'search', 'home', 'news', 'me'].forEach(function (t) { $('v-' + t).hidden = t !== st.tab; });
