@@ -776,7 +776,7 @@ input,textarea,select,#csheet textarea,#csheet select,.cform input{font-size:18p
 .vslide iframe.on{opacity:1}
 .vhit{background:transparent;padding:0;cursor:pointer;z-index:2}
 .vhit:active{transform:none}
-.vctl{position:absolute;left:50%;bottom:10px;width:var(--w);transform:translateX(-50%);display:flex;justify-content:space-between;padding:0 10px;z-index:3;pointer-events:none}
+.vctl{position:absolute;left:50%;bottom:54px;width:var(--w);transform:translateX(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 10px;z-index:3;pointer-events:none}
 .vctl button{pointer-events:auto;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .vcap{text-align:center;padding:10px 24px 0}
 .vcap b{display:block;font-size:14px;line-height:19px}
