@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-var SEL = '.hsheet .qcs button, .fp, .ar, .nd, .vd', cur = null, since = 0, timer = 0;
+var SEL = '.hsheet .qcs button, .fp, .ar, .nd', cur = null, since = 0, timer = 0;
 function tilt(e) {
   var r = cur.getBoundingClientRect();
   var x = Math.max(-.5, Math.min(.5, (e.clientX - r.left) / r.width - .5));

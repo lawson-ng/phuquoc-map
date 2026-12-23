@@ -368,7 +368,6 @@ document.addEventListener('error', function (e) { if (e.target.tagName === 'IMG'
 $('hbody').addEventListener('error', function (e) { if (e.target.tagName === 'IMG') e.target.style.display = 'none'; }, true);
 $('hbody').onclick = function (e) {
   var t;
-  if ((t = e.target.closest('[data-video]'))) return window.PQVideos.open(+t.dataset.video);
   if ((t = e.target.closest('[data-go]'))) return go(t.dataset.go);
   if ((t = e.target.closest('[data-mapcat]'))) return openMapCat(t.dataset.mapcat);
   if ((t = e.target.closest('[data-maparea]'))) return openMapArea(t.dataset.maparea);
