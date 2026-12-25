@@ -360,6 +360,7 @@ function renderHome() {
       var area = n[0] === 'area', cat = area ? null : n[1], pp = BY[n[3]], c = area ? cnt(function (p) { return p.area === n[1]; }) : cnt(function (p) { return p.cat === cat; });
       return '<button class="nd" ' + (area ? 'data-maparea="' + n[1] + '"' : 'data-mapcat="' + cat + '"') + '>' + (hasPhoto(pp) ? timg(pp.photos[0], '') : '') + '<span class="t"><b>' + (area ? I.area(n[1]) : n[2]) + '</b><small>' + (area ? n[2] : '') + (area ? ' · ' : '') + tr('nplaces', { n: c }) + '</small></span></button>';
     }).join('') + '</div>' +
+    window.PQBiz.section() +
     '<footer class="hft"><b>' + tr('brand.name') + '</b><p>' + tr('foot.1') + '</p>' +
     '<p>' + tr('foot.2') + '</p>' +
     '<p>' + tr('foot.3') + '</p></footer>';
@@ -377,7 +378,7 @@ $('hbody').onclick = function (e) {
 /* ================= chi tiết ================= */
 var mini = null, miniIO = null;
 function credits(p) {
-  if (!hasPhoto(p)) return '';
+  if (!hasPhoto(p) || p.photos[0].own) return '';
   var area = p.photos[0].area ? tr('d.areaNote') : '';
   return '<p class="note" style="padding:0 16px">' + area + tr('d.credits') + p.photos.map(function (x, i) { var f = x.src.indexOf('flickr') > -1 ? 'Flickr' : 'Wikimedia Commons'; return '<a href="' + x.src + '" target="_blank" rel="noopener" style="text-decoration:underline">' + (i + 1) + '. ' + esc(x.by) + ' (' + esc(x.lic) + ', ' + f + ')</a>'; }).join('; ') + '.</p>';
 }
@@ -408,6 +409,7 @@ function renderDetail(id) {
     '<div class="dh">' + tr('d.loc') + '</div><div class="mini" id="miniMap"><button class="ml" id="dOnMap">' + ico('map', 16) + tr('d.onmap') + '</button></div>' +
     '<p class="note">' + tr('d.note') + '</p><div style="height:20px"></div></div></div>' +
     '<div class="dbar"><a class="pri" target="_blank" rel="noopener" href="' + dirUrl(p) + '" title="' + esc(tr('d.dirTitle')) + '">' + ico('nav', 19) + tr('directions') + '</a>' + callBtn(p, 'sec2', 19) + '<button class="ter" id="dShare2">' + ico('share', 19) + tr('d.share') + '</button></div>';
+  if (window.PQBiz) window.PQBiz.detail(p, d);
   d.hidden = false; d.querySelector('.dscroll').scrollTop = 0;
   $('dBack').onclick = closeDetail;
   $('dFav').onclick = function () { toggleFav(id); };
@@ -578,7 +580,7 @@ function openMenu() {
     '<div class="drbody nb"><h3>' + tr('menu.explore') + '</h3><div class="drcats">' + CATS.slice(1).map(function (c) { return '<button data-mcat="' + c.id + '">' + ico(c.ic, 34) + '<span>' + c.label + '</span></button>'; }).join('') + '</div>' +
     '<h3>' + tr('menu.discover') + '</h3>' + row('data-mgo="community"', 'chat', tr('nav.community')) + row('data-mgo="news"', 'flame', tr('home.news')) + row('data-mgo="me"', 'bookmark', tr('a.savedT'), n || '') +
     '<h3>' + tr('menu.pref') + '</h3><div class="drlang" role="group" aria-label="' + esc(tr('lang.switch')) + '">' + I.LANGS.map(function (l) { return '<button data-mlang="' + l.id + '" class="' + (l.id === I.lang ? 'on' : '') + '" aria-pressed="' + (l.id === I.lang) + '" lang="' + l.id + '"><span aria-hidden="true">' + l.flag + '</span>' + l.name + '</button>'; }).join('') + '</div>' +
-    row('data-mshare', 'gift', tr('menu.share')) + row('data-mpriv', 'shield', tr('priv.sum')) + (u ? row('data-mout', 'logout', tr('a.out')) : '') + '</div></aside>';
+    row('data-join', 'flag', window.PQBiz.label()) + row('data-mshare', 'gift', tr('menu.share')) + row('data-mpriv', 'shield', tr('priv.sum')) + (u ? row('data-mout', 'logout', tr('a.out')) : '') + '</div></aside>';
   el.back = back;
   el.onkeydown = function (e) { if (e.key === 'Escape') { e.stopPropagation(); closeMenu(); } };
   el.onclick = function (e) {

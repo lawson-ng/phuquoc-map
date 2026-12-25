@@ -802,3 +802,36 @@ input,textarea,select,#csheet textarea,#csheet select,.cform input{font-size:18p
 @keyframes sway3d{0%,60%,100%{rotate:y 0deg}70%{rotate:y 32deg}85%{rotate:y -32deg}}
 @media (prefers-reduced-motion:reduce){.hsheet .qcs .qi img{animation:none}}
 
+
+/* Trang quán, mã QR, đưa quán lên app */
+.bzshop{margin-bottom:14px}
+.bzok-badge{display:inline-block;background:#E6F6F0;color:#0B6B57;font-size:12px;font-weight:700;border-radius:12px;padding:4px 10px}
+.bzshop p{margin:8px 0 0}
+.bzprice{list-style:none;margin:0;padding:0}
+.bzprice li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #EEE8E5;font-size:14px}
+.bzprice b{white-space:nowrap;color:var(--pd)}
+.bzrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.bzbtn{flex:1;min-width:110px;min-height:44px;border:1.5px solid var(--p);border-radius:22px;background:var(--p);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;padding:0 14px}
+.bzbtn.alt{background:#fff;color:var(--pd)}
+.bztools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bztools button{min-height:40px;border-radius:20px;background:#F4F2F0;padding:0 14px;font-size:13px;font-weight:600;cursor:pointer}
+.bzlist{display:flex;flex-direction:column;gap:8px;padding:0 16px}
+.bzlist button{text-align:left;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 2px 8px var(--sh)}
+.bzlist b{display:block;font-size:14px}.bzlist small{display:block;font-size:12px;color:var(--mut)}
+.bzcard{display:block;width:calc(100% - 32px);margin:22px 16px 0;text-align:left;border-radius:20px;padding:16px;background:#fff;border:1.5px solid var(--p);cursor:pointer}
+.bzcard b{display:block;font-size:16px;line-height:21px}.bzcard span{display:block;font-size:13px;color:var(--mut);margin-top:4px}.bzcard em{display:block;font-style:normal;font-weight:700;color:var(--pd);margin-top:10px;font-size:14px}
+.bzbox{position:fixed;inset:0;z-index:2800;background:rgba(38,27,22,.55);display:flex;align-items:flex-end;justify-content:center}
+.bzpanel{width:100%;max-width:480px;max-height:92%;overflow-y:auto;background:#fff;color:var(--ink);border-radius:24px 24px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+.bzhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bzhead h2{margin:0;font-size:18px}
+.bzx{flex:none;width:44px;height:44px;border-radius:14px;background:#F4F2F0;font-size:16px;cursor:pointer}
+.bznote{font-size:13px;line-height:18px;color:var(--mut)}
+.bzname{text-align:center;font-weight:700;margin:6px 0}
+.bzqr{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:120px}
+.bzqr img{width:240px;height:240px;image-rendering:pixelated}
+.bzqr .bzbtn{flex:none;min-width:160px}
+.bzform label{display:block;font-size:12px;font-weight:700;margin-top:10px}
+.bzform input,.bzform select,.bzform textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:1px solid #DBCDC8;border-radius:12px;padding:10px 12px;font:inherit;font-weight:400;font-size:16px;background:#fff;color:var(--ink)}
+.bzform .bzok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px}
+.bzform .bzok input{width:20px;height:20px;flex:none;margin:0}
+.bzerr{color:#B42318;font-size:13px;margin:8px 0 0;min-height:1em}
