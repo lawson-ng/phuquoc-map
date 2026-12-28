@@ -835,3 +835,27 @@ input,textarea,select,#csheet textarea,#csheet select,.cform input{font-size:18p
 .bzform .bzok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px}
 .bzform .bzok input{width:20px;height:20px;flex:none;margin:0}
 .bzerr{color:#B42318;font-size:13px;margin:8px 0 0;min-height:1em}
+
+/* Việc làm */
+.jbbox{position:fixed;inset:0;z-index:2700;background:#FAF7F5;color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.jbin{max-width:480px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.jbhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.jbhead h1{margin:0;font-size:22px}
+.jbx{flex:none;width:44px;height:44px;border-radius:14px;background:#fff;box-shadow:0 2px 8px var(--sh);font-size:16px;cursor:pointer}
+.jbnote{font-size:13px;line-height:18px;color:var(--mut);margin:8px 0}
+.jbwarn{font-size:12px;font-weight:600;background:#FFF0D6;color:#6B4200;border-radius:12px;padding:8px 12px;margin:0 0 12px}
+.jbq{display:block;width:100%;box-sizing:border-box;border:1px solid #DBCDC8;border-radius:22px;padding:11px 16px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.jbchips{display:flex;gap:8px;overflow-x:auto;margin:10px -16px 0;padding:0 16px}
+.jbchips button{flex:none;min-height:36px;border-radius:18px;background:#fff;box-shadow:0 1px 5px var(--sh);padding:0 14px;font-size:12px;font-weight:600;cursor:pointer}
+.jbchips button[aria-pressed=true]{background:var(--p);color:#fff}
+.jbcount{font-size:12px;color:var(--mut);margin:12px 0 8px}
+.jbretry{text-decoration:underline;font-weight:700;color:var(--pd);cursor:pointer}
+.jblist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.jblist a{display:flex;gap:12px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 2px 8px var(--sh);text-decoration:none;color:inherit}
+.jblist img,.jblist i{flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover;background:#F4F2F0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px}
+.jblist a>span{flex:1;min-width:0}
+.jblist b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:18px}
+.jblist small{display:block;margin-top:4px;font-size:11px;color:var(--mut)}
+.jbmore{display:block;width:100%;min-height:44px;margin-top:12px;border-radius:22px;border:1.5px solid var(--p);background:#fff;color:var(--pd);font-weight:700;cursor:pointer}
+.jbmore[hidden]{display:none}
+.jbsrc{display:block;text-align:center;margin-top:16px;font-size:13px;color:var(--pd)}
