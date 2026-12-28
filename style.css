@@ -879,3 +879,17 @@ input,textarea,select,#csheet textarea,#csheet select,.cform input{font-size:18p
 @keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -6px;rotate:2deg}}
 @keyframes hop{0%,100%{translate:0 0}50%{translate:0 -22px}}
 @media (prefers-reduced-motion:reduce){.msc-hero img,.msc-fab{animation:none!important}}
+
+/* Chi tiết việc làm */
+.jdbox{position:fixed;inset:0;z-index:2710;background:#FAF7F5;color:var(--ink);display:flex;flex-direction:column}
+.jdscroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.jdbody h1{font-size:19px;line-height:25px;margin:12px 0 4px}
+.jdart{font-size:14px;line-height:21px;overflow-wrap:anywhere;background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 8px var(--sh)}
+.jdart img{display:block;max-width:100%;height:auto;border-radius:10px;margin:8px 0}
+.jdart h3,.jdart h4{font-size:15px;margin:12px 0 6px}
+.jdart p{margin:8px 0}.jdart ul,.jdart ol{padding-left:20px;margin:8px 0}
+.jdart a{color:var(--pd);text-decoration:underline}
+.jdart br+br+br{display:none}
+.jdbar{display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 14px var(--sh)}
+.jdbar:empty{display:none}
+.jdbar .bzbtn{min-width:0;padding:0 8px}
