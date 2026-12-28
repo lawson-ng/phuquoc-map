@@ -550,7 +550,7 @@ function renderAuth() {
 }
 function updAcctBtn() { var u = curUser(); $('acctl').textContent = tr('nav.me'); $('acct').setAttribute('aria-label', u ? tr('nav.meUser', { p: u.name }) : tr('nav.meIn')); }
 document.addEventListener('pqauth', function () { PA = window.PQAuth; updAcctBtn(); syncSaved(); refreshSaved(); if (st.tab === 'community' && !st.detail) window.PQCommunity.render(); });
-window.PQ = { tr: function (k, o) { return tr(k, o); }, esc: esc, ico: ico, toast: toast, openShare: openShare, signIn: function () { openAuth(''); }, user: curUser, places: P, byId: BY, go: go };
+window.PQ = { openCat: openMapCat, tr: function (k, o) { return tr(k, o); }, esc: esc, ico: ico, toast: toast, openShare: openShare, signIn: function () { openAuth(''); }, user: curUser, places: P, byId: BY, go: go };
 function signIn() {
   var job = PA.signIn(window.I18N.lang);
   au.busy = true; au.err = ''; renderAuth();
